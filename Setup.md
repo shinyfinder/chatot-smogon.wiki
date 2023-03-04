@@ -1,0 +1,64 @@
+# Setup
+
+Note that the bot is hosted on a Linux system. While the code and be run on any OS, ultimately that is the one used in production on the Smogon servers.  While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
+
+Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.16.9.0 or later installed of [NodeJs](https://nodejs.org/en/). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
+
+`npm install -g pnpm`
+
+Once you have installed Node and pnpm, you'll want to obtain a copy of the code from this repo. Obtain a copy of the source code by downloading the [zip](./archive/refs/heads/main.zip) of the repository or, if you have git installed, via the command line in your desired destination folder:
+
+`git clone https://github.com/shinyfinder/chatot.git`
+
+If you download the zip, extract the file into your desired directory. 
+
+## Installation of dependencies
+
+Installing the packages required by the bot is easy. Within the command line, in the same directory as the `package.json` file, run
+
+`pnpm install`
+
+The program will automatically install all of the required packages.
+
+## Setting up the bot environment
+
+### Environment Variables
+Make a copy of the provided file `.sample-env` and rename the copy to `.env`. Thie file contains the environment variables required for the bot to run. **Never give out the values in this file!** Please refer to the discord.js documentation for [setting up your bot application](https://discordjs.guide/preparations/setting-up-a-bot-application.html) and [adding the bot to your server(s)](https://discordjs.guide/preparations/adding-your-bot-to-servers.html) to obtain these values.
+
+Additions to the environment variables will need to be reflected in [config.ts](.blob/main/src/config.ts). These values are accessed within the bot as `config.VARIABLE_NAME`.
+
+### Postgres
+Many of the functions of the bot rely on access to a PostgreSQL (PG/Postgres) database. Postgres is an open source database system that extends the usage of SQL. If you aren't sure what that meaans, don't worry about it. If you're familiar with JS, you've likely come across JSON files, which are files commonly used to store data locally. Postgres is an alternative storage method in which data is stored in tables. Think of it like a big spreadsheet. The tables in this database are how the bot stores data between command executions and startups. As you work with it, you'll quickly find it a superior method to managing large datasets and filtering data.
+
+Installation and usage of Postgres is beyond the scope of this guide. However, you can find guides to these tasks across the internet, such as this one to [download](https://www.postgresql.org/download/) and the [official manual](https://www.postgresql.org/docs/current/). The easiest method is to create a PG server on the localhost on the default port. It will run in the background alongside the bot. 
+
+Once you have PG installed, create a database for the bot. The defaults are a username of postgres, hosted localhost on port 5432. Whatever values you choose, enter this information into your `.env`. 
+
+The schema (database definitions) are defined in the `/src/sql/schema.sql` file. Once you have the PG server up and running, use the psql command line tool to create the schema and tables necessary for the bot. You can copy and paste the values in this file.
+
+You can see that you have a table setup corretly by trying to query it within the psql command line. For example,
+
+`SELECT * FROM chatot.raters;`
+
+Will show you all of the rows and columns in that table (there will not be any rows because we haven't stored anything yet).
+
+
+
+By this point it is assumed you have already made a development server and bot application within the Discord developer portal, as linked above. If you are just trying to run a local copy, you can proceed to the Utilizing the Bot section. If you plan on contributing to development, read on.
+
+## Setting up a developer environment
+
+It is **strongly** recommended (read: required) to use [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) and a robust IDE such as [VS Code](https://code.visualstudio.com/) when contributing to development. This section will assume you are using both. Proper usage of these tools is beyond the scope of this wiki, but some common commands in git you will need are
+
+```
+git pull
+git add .
+git commit -m 'commit message goes here'
+git push origin main
+git stash
+git stash pop
+```
+
+For Windows users using WSL, Microsoft has a tutorial for [setting up a WSL development environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment). They have put a lot of effort into making the integration of Windows, Linux, and VS Code seamless, so following their guide is the best advice. Docker and GPU acceleration are not required, but you can look into that if you wish.
+
+The only VS Code extension not covered in the above guide is ESLint. To ensure your additions to the code are consistent with the existing rules, it is recommended to install the ESLint extension if you are contributing to development. Linters analyze your code for format errors and best practices. While not required, it is nice to have and ensures a consistent experience no matter who contributes to development. Remember that linters are a guide and can be too strict for your needs. Sometimes you need to overrule them.
