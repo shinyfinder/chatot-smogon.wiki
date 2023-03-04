@@ -34,7 +34,7 @@ Running the deploy and delete scripts have 3 primary configurations:
 2. -guild commandName1 commandName2 ...
 3. -global
 
-By setting the `-guild` flag without specifying any commands, every command defined with `global: false` will be pushed to the server ID in `.env`. Similarly, the `-global` flag will register every command defined with `global: true` as a global command. By optionally specifcying a command name after the `-guild` flag, only the specified command(s) and the ones currently registered to the server will be redeployed. The current guild commands must be redeployed each time as a result of needing to use `rest.put`; otherwise, only the command you specify will be deployed and the other guild commands will be unregistered from the server.
+By setting the `-guild` flag without specifying any commands, every *current* guild command defined with `global: false` will be pushed to the server ID in `.env`. Similarly, the `-global` flag will register every command defined with `global: true` as a global command. By optionally specifcying a command name after the `-guild` flag, only the specified command(s) and the ones currently registered to the server will be redeployed. The current guild commands must be redeployed each time as a result of needing to use `rest.put`; otherwise, only the command you specify will be deployed and the other guild commands will be unregistered from the server.
 
 When deploying commands, specifying a command after `-global` will have no effect (all global commands will be deployed). The delete script gives you more control by allowing you to also specify a global command name, adding a fourth configuration to the above.
 
