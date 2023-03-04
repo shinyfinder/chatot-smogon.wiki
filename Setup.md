@@ -1,5 +1,3 @@
-# Setup
-
 Note that the bot is hosted on a Linux system. While the code and be run on any OS, ultimately that is the one used in production on the Smogon servers.  While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
 
 Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.16.9.0 or later installed of [NodeJs](https://nodejs.org/en/). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
