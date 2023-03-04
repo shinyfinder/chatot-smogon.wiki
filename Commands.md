@@ -2,6 +2,10 @@
 
 In the following list of commands, <> denote required fields while [] denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
 
+Chatot relies on slash commands. If you aren't familiar with them, slash commands are integrated into your Discord clients and can be accessed at any time by using the '/' key. Once you select a command, Discord will prompt you for the required information and give you a list of optional fields. You can either click on them or hit tab/arrow keys to navigate through them (I haven't tried it on mobile, but I imagine it's pretty straightforward). Tab is your friend. It will take a little bit of time to get used to them if you aren't already, but I'm sure you'll find they offer many QoL improvements over the prefix system.
+
+If you don't see a command listed when you type '/', you don't have permissions to use it. See the[Command permissions](.//Management#command-permissions) section on instructions on changing permissions for each command.
+
 ### ban
 `/ban <user> [timeframe] [reason] [dm]`
 

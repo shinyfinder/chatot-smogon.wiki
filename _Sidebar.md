@@ -8,6 +8,7 @@
 1. [Using the bot](https://github.com/shinyfinder/chatot-smogon/wiki/Management)
     * [Managing commands](https://github.com/shinyfinder/chatot-smogon/wiki/Management#managing-commands)
     * [Starting the bot](https://github.com/shinyfinder/chatot-smogon/wiki/Management#starting-the-bot)
+    * [Command Permissions](https://github.com/shinyfinder/chatot-smogon/wiki/Management#command-permissions)
     * [Code Organization](https://github.com/shinyfinder/chatot-smogon/wiki/Management#code-organization)
 1. [Commands](https://github.com/shinyfinder/chatot-smogon/wiki/Commands)
     * [Command Usage](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#command-usage)

@@ -25,7 +25,7 @@ Make a copy of the provided file `.sample-env` and rename the copy to `.env`. Th
 
 For full functionality, the bot needs access to all 3 privileged intents (guild pressences, guild members, and message content).
 
-Additions to the environment variables will need to be reflected in [config.ts](.blob/main/src/config.ts). These values are accessed within the bot as `config.VARIABLE_NAME`.
+Additions to the environment variables will need to be reflected in [config.ts](https://github.com/shinyfinder/chatot-smogon/blob/main/src/config.ts). These values are accessed within the bot as `config.VARIABLE_NAME`.
 
 ### Postgres
 Many of the functions of the bot rely on access to a PostgreSQL (PG/Postgres) database. Postgres is an open source database system that extends the usage of SQL. If you aren't sure what that meaans, don't worry about it. If you're familiar with JS, you've likely come across JSON files, which are files commonly used to store data locally. Postgres is an alternative storage method in which data is stored in tables. Think of it like a big spreadsheet. The tables in this database are how the bot stores data between command executions and startups. As you work with it, you'll quickly find it a superior method to managing large datasets and filtering data.
