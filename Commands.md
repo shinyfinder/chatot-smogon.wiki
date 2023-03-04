@@ -151,3 +151,9 @@ Linecounts and average character counts are summed across all of the RMT channel
 `status`: Online status of the user (presence)
 
 By default, users will be pinged whenever a new RMT is posted to the RMT channels regardless of their online status. This command gives raters the ability to subscribe to the pings depending on their online status. For example, they can be pinged only when they are idle, offline, or even not at all.
+
+
+
+## RMT Monitoring
+
+Although not a command, another primary feature of the bot is to monitor the RMT channels in the main Smogon server and alert raters whenever there is a new team posted. The primary logic for this command is in `/src/helpers/rmt-monitor.ts`. By default, raters are notified every 6 hours, unless they unsubscribed using the `/rmtpings` command.
