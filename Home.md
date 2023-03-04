@@ -1,4 +1,3 @@
-# Chatot
 Welcome to the wiki for Chatot. The goal of this wiki is to be a guide to the project, establishing its goals, usage, and process of contributing. 
 
 As Smogon's Discord presence grows, there will inevitably be features that the community desires to make the user experience consistent across each platform and the ability to moderate these communities efficiently. As such, the community needs a robust, solid foundation to build upon for years to come. That is where Chatot comes into play.
