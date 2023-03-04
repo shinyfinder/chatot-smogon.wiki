@@ -25,6 +25,8 @@ The program will automatically install all of the required packages.
 ### Environment Variables
 Make a copy of the provided file `.sample-env` and rename the copy to `.env`. Thie file contains the environment variables required for the bot to run. **Never give out the values in this file!** Please refer to the discord.js documentation for [setting up your bot application](https://discordjs.guide/preparations/setting-up-a-bot-application.html) and [adding the bot to your server(s)](https://discordjs.guide/preparations/adding-your-bot-to-servers.html) to obtain these values.
 
+For full functionality, the bot needs access to all 3 privileged intents (guild pressences, guild members, and message content).
+
 Additions to the environment variables will need to be reflected in [config.ts](.blob/main/src/config.ts). These values are accessed within the bot as `config.VARIABLE_NAME`.
 
 ### Postgres
