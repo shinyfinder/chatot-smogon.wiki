@@ -4,7 +4,7 @@ Whether you are planning on running a local copy or contributing to development,
 
 `npm install -g pnpm`
 
-Once you have installed Node and pnpm, you'll want to obtain a copy of the code from this repo. Obtain a copy of the source code by downloading the [zip](./archive/refs/heads/main.zip) of the repository or, if you have git installed, via the command line in your desired destination folder:
+Once you have installed Node and pnpm, you'll want to obtain a copy of the code from this repo. Obtain a copy of the source code by downloading the [zip](https://github.com/shinyfinder/chatot-smogon/blob/main/archive/refs/heads/main.zip) of the repository or, if you have git installed, via the command line in your desired destination folder:
 
 `git clone https://github.com/shinyfinder/chatot.git`
 
