@@ -20,3 +20,4 @@
         * [rmt](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#rmt)
         * [rmtpings](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#rmtpings)
     * [RMT Monitoring](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#rmt-monitoring)
+1. [Resources](https://github.com/shinyfinder/chatot-smogon/wiki/Resources)
