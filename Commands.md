@@ -26,6 +26,27 @@ If you don't see a command listed when you type '/', you don't have permissions 
 > You have been banned from [guild name] for the following reason: 
 
 
+### gban
+```
+/gban user <user> [reason]
+/gban group
+```
+
+**Additional required permissions**: Ban user
+
+**Description**: Bans specified user(s) from every server the bot is in
+
+**Scope**: Guild
+
+`user`: Username (id) of the person to ban
+
+`reason`: Optional reason for the audit log/modlog embed. Defaults to 'Banned from forums'
+
+This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' 
+
+When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line.
+
+In both cases, a confirmation message is presented to the initiator to confirm their intended actions. If [modlogging](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned.
 
 
 ### kick
@@ -151,6 +172,19 @@ Linecounts and average character counts are summed across all of the RMT channel
 
 By default, users will be pinged whenever a new RMT is posted to the RMT channels regardless of their online status. This command gives raters the ability to subscribe to the pings depending on their online status. For example, they can be pinged only when they are idle, offline, or even not at all.
 
+
+
+### timestamp
+`/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>
+
+**Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
+
+**Scope**: Global
+
+`offset`: The UTC/GMT offset of the time you entered. Accepts positive/negative/decimal numbers
+`format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
+
+Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
 
 
 ## RMT Monitoring
