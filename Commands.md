@@ -26,6 +26,37 @@ If you don't see a command listed when you type '/', you don't have permissions 
 > You have been banned from [guild name] for the following reason: 
 
 
+### custom
+```
+/custom add
+/custom remove <name>
+/custom edit <name>
+/custom list
+```
+
+**Description**: Manages the database of custom prefix commands registered to the server
+
+**Scope**: Global
+
+`name`: Unique identifier for the command (prefix + name is how you execute it), specified by the user on creation
+
+Custom commands allow users to create prefix commands for their server. Creation requires specifying a prefix (most special characters), a name, and the text to print. Users are able to define custom snippets of text they can readily post with the bot. A modal (popup) is used when adding or editing a registered custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Using `custom list` will print the list of registered prefix+identifiers. Custom commands can be used anywhere *and by anyone* in the guild in which they are registered, so try not to create commands that will be abused.
+
+
+
+
+
+### directory
+`/directory`
+
+**Desription**: Prints a link to the Smogon Discord server directory.
+
+**Scope**: Global
+
+
+
+
+
 ### gban
 ```
 /gban user <user> [reason]
@@ -123,23 +154,6 @@ Using the `modlog on` subcommand again in a different channel will begin logging
 Add and remove are self evident. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
 
 
-
-
-### rfaq
-```
-/rfaq add
-/rfaq remove <name>
-/rfaq edit
-/rfaq list [name]
-```
-
-**Description**: Manages the database of rfaqs
-
-**Scope**: Global
-
-`name`: Unique identifier for the rfaq, specified by the user on creation
-
-The rfaq system is similar to that on PS, albeit with a slightly different syntax. Users are able to define custom snippets of text they can readily post with the bot. A modal (popup) is used when adding or editing a registered rfaq, allowing users to format the text as they'd like (formatting options are the same as a normal discord text box, except that you are free to enter line breaks). Using `rfaq list` without specifying a name will print the list of registered identifiers. RFAQs can be used anywhere in the guild in which they are registered.
 
 
 
