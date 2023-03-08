@@ -40,7 +40,7 @@ When deploying commands, specifying a command after `-global` will have no effec
 
 ## Command Permissions
 
-By default, commands are launched as used by Admins (those with the administrator flag) only, but access can be setup like most other permissions within the Discord settings: Server Settings > Integrations > scroll a bit to find Bots and Apps. Click on "manage" on the bot. Once there, you can click on a command and setup what users/roles you'd like to be able to use it for your server. It will look like everyone can use it. It's annoying. Blame discord. If you want to check if you have it setup right, use the "view server as role" feature available from the Roles menu to check. If that role doesn't have access to the command, it won't show up in the chat menu when you type '/'.
+Access to commands can be setup like most other permissions within the Discord settings: Server Settings > Integrations > scroll a bit to find Bots and Apps. Click on "manage" on the bot. Once there, you can click on a command and setup what users/roles you'd like to be able to use it for your server. It will look like everyone can use it. It's annoying. Blame discord. Care has been taken to ensure that there are minimum logical permissions for each, even if the Discord client does not show you them. When in doubt, theck the [commands](./Commands.md) page of this wiki. If you want to check if you have it setup right, use the "view server as role" feature available from the Roles menu to check. If that role doesn't have access to the command, it won't show up in the chat menu when you type '/'.
 
 You need to have manage server permissions to acces this menu.
 

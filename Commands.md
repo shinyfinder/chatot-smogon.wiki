@@ -15,6 +15,8 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Scope**: Global
 
+**Minimum permissions**: Ban members
+
 `user`: Username (id) of the person to be banned. The user does not need to be in the server.
 
 `timeframe`: Time over which the users messages are to be deleted (defaults to none deleted if not specified)
@@ -38,6 +40,8 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Scope**: Global
 
+**Minimum permissions**: Manage Guild (Server) & Manage Roles
+
 `name`: Unique identifier for the command (prefix + name is how you execute it), specified by the user on creation
 
 Custom commands allow users to create prefix commands for their server. Creation requires specifying a prefix (most special characters), a name, and the text to print. Users are able to define custom snippets of text they can readily post with the bot. A modal (popup) is used when adding or editing a registered custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Using `custom list` will print the list of registered prefix+identifiers. Custom commands can be used anywhere *and by anyone* in the guild in which they are registered, so try not to create commands that will be abused.
@@ -53,7 +57,7 @@ Custom commands allow users to create prefix commands for their server. Creation
 
 **Scope**: Global
 
-
+**Minimum permissions**: None (usable to everyone)
 
 
 
@@ -69,6 +73,8 @@ Custom commands allow users to create prefix commands for their server. Creation
 
 **Scope**: Guild
 
+**Minimum permissions**: Admin
+
 `user`: Username (id) of the person to ban
 
 `reason`: Optional reason for the audit log/modlog embed. Defaults to 'Banned from forums'
@@ -77,7 +83,7 @@ This command allows you to ban a single user (`/gban user`) or a group of users 
 
 When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line.
 
-In both cases, a confirmation message is presented to the initiator to confirm their intended actions. If [modlogging](https://github.com/shinyfinder/chatot-smogon/wiki/Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned.
+In both cases, a confirmation message is presented to the initiator to confirm their intended actions. If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned.
 
 
 ### kick
@@ -88,6 +94,8 @@ In both cases, a confirmation message is presented to the initiator to confirm t
 **Description**: Kicks a user from the guild in which the command is used.
 
 **Scope**: Global
+
+**Minimum permissions**: Kick members
 
 `user`: Username (id) of the person to be kicked.
 
@@ -110,6 +118,8 @@ In both cases, a confirmation message is presented to the initiator to confirm t
 
 **Scope**: Global
 
+**Minimum permissions**: Ban members
+
 Only 1 logging channel is allowed per server. Logged actions are:
 
 - Ban / Unban
@@ -129,6 +139,7 @@ Using the `modlog on` subcommand again in a different channel will begin logging
 
 **Scope**: Global
 
+**Minimum permissions**: None (usable to everyone)
 
 
 
@@ -144,6 +155,8 @@ Using the `modlog on` subcommand again in a different channel will begin logging
 **Description**: Manages the database of RMT raters
 
 **Scope**: Guild
+
+**Minimum permissions**: Manage Roles
 
 `generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex)
 
@@ -166,11 +179,14 @@ Add and remove are self evident. Listing raters allows you to either list every 
 
 **Scope**: Guild
 
+**Minimum permissions**: Ban members
+
 `start`: Beggining timestamp to search over
 
 `end`: Ending timestamp to search over
 
 Linecounts and average character counts are summed across all of the RMT channels over the time period specified. A varity of (US) date formats are accepted , but something like `Jan 1 2022` will always work. The provided days are inclusive: the range searched is 00:00:00 on `start` through 23:59:59 on `end` using the timezone of the server the bot is hosted on (EST/EDT).
+
 
 
 
@@ -182,6 +198,8 @@ Linecounts and average character counts are summed across all of the RMT channel
 
 **Scope**: Guild
 
+**Minimum permissions**: Admin
+
 `status`: Online status of the user (presence)
 
 By default, users will be pinged whenever a new RMT is posted to the RMT channels regardless of their online status. This command gives raters the ability to subscribe to the pings depending on their online status. For example, they can be pinged only when they are idle, offline, or even not at all.
@@ -189,16 +207,30 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 
 ### timestamp
-`/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>
+`/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>`
 
 **Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
 
 **Scope**: Global
 
+**Minimum permissions**: None (usuable by everyone)
+
 `offset`: The UTC/GMT offset of the time you entered. Accepts positive/negative/decimal numbers
 `format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
 
 Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
+
+
+
+### wiki
+`/wiki`
+
+**Description**: Posts a link to this page
+
+**Scope**: Global
+
+**Minimum permissions**: None (usuable by everyone)
+
 
 
 ## RMT Monitoring
