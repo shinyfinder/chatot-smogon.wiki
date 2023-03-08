@@ -85,6 +85,8 @@ When banning a group of people with `/gban group`, a popup is opened where you c
 
 In both cases, a confirmation message is presented to the initiator to confirm their intended actions. If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned.
 
+This command is only usable in the main Discord server by Senior Staff.
+
 
 ### kick
 `/kick <user> [reason] [dm]`
