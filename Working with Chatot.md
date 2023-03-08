@@ -1,6 +1,6 @@
 While the other pages in this wiki provide technical insight into the bot, this page is a guide for getting Chatot up and running in a Discord server. 
 
-# What is Chatot
+## What is Chatot
 
 Chatot is a Discord bot created for and managed by the Smogon community. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you're probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added to your server, its commands will show up here as well.
 
@@ -26,8 +26,14 @@ At this time, custom commands are usable by everyone and this cannot be configur
 
 This is confusing, I know. I'm sorry.
 
-### Utilizing Chatot
+## Utilizing Chatot
 
 Once you have the permissions setup, the hard part is done. Chatot comes with a varity of commands, the extent of when you can find on the [commands](./Commands) page. Note that only commands marked with scope: global will be available to you when the bot first joins. If you want additional commands from the list, contact chaos and/or shiny finder.
 
 To begin, type `/` in the chat. This will bring up a list of commands that you can use (only commands you have the permission to use will be shown to you). You can start typing and hit tab to complete the autocomplete. You'll likely find yourself using tab quite a bit to navigate through the fields. Want to see if it's working? Try `/ping`! 
+
+## TLDR
+
+1. Click [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=274878033094&scope=bot%20applications.commands).
+1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
+1. Use via `/`
