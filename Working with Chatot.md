@@ -2,7 +2,7 @@ While the other pages in this wiki provide technical insight into the bot, this 
 
 # What is Chatot
 
-Chatot is a Discord bot created for and managed by the Smogon connunity. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you're probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added to your server, its commands will show up here as well.
+Chatot is a Discord bot created for and managed by the Smogon community. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you're probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added to your server, its commands will show up here as well.
 
 ## Inviting the bot to your server
 
