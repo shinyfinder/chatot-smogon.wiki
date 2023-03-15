@@ -6,6 +6,25 @@ Chatot relies on slash commands. If you aren't familiar with them, slash command
 
 If you don't see a command listed when you type '/', you don't have permissions to use it. See the[Command permissions](.//Management#command-permissions) section on instructions on changing permissions for each command.
 
+
+
+### addemoji
+`/addemoji <url> <name>`
+
+**Additional required permissions**: Manage emojis
+
+**Description**: Adds an image to the server as an emoji under the specified name
+
+**Scope**: Global
+
+**Minimum permissions**: Manage stickers and emojis
+
+`url`: Link to the emoji image
+
+`name`: Name the emoji shows up as
+
+
+
 ### ban
 `/ban <user> [timeframe] [reason] [dm]`
 
@@ -109,10 +128,10 @@ This command is only usable in the main Discord server by Senior Staff.
 
 
 
-### modlog
+### logging
 ```
-/modlog on
-/modlog off
+/logging on
+/logging off
 ```
 **Additional required permissions**: Send embeds
 
@@ -131,6 +150,30 @@ Only 1 logging channel is allowed per server. Logged actions are:
 - Message delete (by mods)
 
 Using the `modlog on` subcommand again in a different channel will begin logging in the new channel instead of the old one.
+
+
+
+
+
+### modlog
+`/modlog <user>`
+
+**Additional required permissions**: Send embeds
+
+**Description**: Posts a list of guild-level actions against a specified user.
+
+**Scope**: Global
+
+**Minimum permissions**: Ban members
+
+`user`: Username (id) of the person to be looked up.
+
+Logged actions are:
+
+- Ban / Unban
+- Kick
+- Timeout / Untimeout
+
 
 
 
@@ -205,6 +248,21 @@ Linecounts and average character counts are summed across all of the RMT channel
 `status`: Online status of the user (presence)
 
 By default, users will be pinged whenever a new RMT is posted to the RMT channels regardless of their online status. This command gives raters the ability to subscribe to the pings depending on their online status. For example, they can be pinged only when they are idle, offline, or even not at all.
+
+
+
+### servers
+`/servers`
+
+**Additional required permissions**: None
+
+**Description**: Lists the servers the bot is in
+
+**Scope**: Guild
+
+**Minimum permissions**: Ban members
+
+
 
 
 
