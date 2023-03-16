@@ -6,7 +6,7 @@ Chatot is a Discord bot created for and managed by the Smogon community. The bot
 
 ## Inviting the bot to your server
 
-To invite Chatot to a server, you must have the "Manage Server" permission flag in it. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=274878033094&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server. The invite link comes pre-set with some core permissions, but these can be modified at any time within Discord after the bot has joined. Authorize the bot to join and it'll show up in your userlist. 
+To invite Chatot to a server, you must have the "Manage Server" permission flag in it. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=275951774918&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server. The invite link comes pre-set with some core permissions, but these can be modified at any time within Discord after the bot has joined. Authorize the bot to join and it'll show up in your userlist. Alternatively, you can open the bot's user profile (left click or right click > Profile) within Discord and click Add to Server. 
 
 ## Managing permissions
 
