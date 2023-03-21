@@ -25,6 +25,7 @@
         * [rmt](./Commands#rmt)
         * [rmtpings](./Commands#rmtpings)
         * [servers](./Commands#servers)
+        * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
         * [wiki](./Commands#wiki)
     * [RMT Monitoring](./Commands#rmt-monitoring)

@@ -265,6 +265,29 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 
 
+### timeout
+`/timeout <user> <timeframe> [reason] [dm]`
+
+**Additional required permissions**: Timeout (moderate) members
+
+**Description**: Times out a user from the guild in which the command is used.
+
+**Scope**: Global
+
+**Minimum permissions**: Moderate/Timeout members
+
+`user`: Username (id) of the person to be kicked.
+
+`timeframe`: How long to time them out for
+
+`reason`: Reason for the audit log (not sent to the user)
+
+`dm`: Message to be sent to the user. The assumed syntax is
+
+> You have been kicked from [guild name] for the following reason: 
+
+Durations span 1 min - 1 week. The same default times as Discord are used and add 6, 12, and 18 hour options. This command also grants the ability to DM the user when timing them out.
+
 
 ### timestamp
 `/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>`
