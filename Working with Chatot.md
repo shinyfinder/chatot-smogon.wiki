@@ -20,21 +20,39 @@ As stated above, the invite link automatically grants the bot the permissions it
 
 Command permissions work on an override system. Assuming you have the Manage Server permissions, you may tweak the bot's base permissions on the Server Settings > Integrations > click Manage next to Chatot screen. Henceforth, this screen will be referred to as Integrations > Chatot and is shown below.
 
-![Integrations Chatot screen](./images/IntegrationChatot.png|integrations-chatot-screen)
+![Integrations Chatot screen](./images/IntegrationChatot.PNG)
+ 
+ By default, @everyone can use the commands everywhere. Overrides for these permissions can be set by clicking on the individual command from the Integrations > Chatot menu. The permissions set in the window that appears are applied *on top of* those set on the Integrations > Chatot page. Commands are coded with logical restrictions where possible. They can be viewed within Discord by clicking on the individual command. For example, the following screen appears when you click on the `/ban` command. 
 
- By default, @everyone can use the commands everywhere. Overrides for these permissions can be set by clicking on the individual command from the Integrations > Chatot menu. The permissions set in the window that appears are applied *on top of* those set on the Integrations > Chatot page. Commands are coded with logical restrictions where possible and are outline on the [Commands](./Commands) page. Let's look at a few cases.
+![Default ban command screen](./images/BaseBan.PNG) 
+ 
+ The informational alert in this screen indicates that members need a set of server permissions to use the command. By clicking View within this alert, you can see which ones. In the case here, `/ban` requires Ban Member permissions, as you'd expect. The required permissions for each command are detailed on the [Commands](./Commands.md) page. This screen is also where you can set overrides for the command. Let's look at a few cases.
 
-Taking the default settings as an example, on a bot-level (applies to every command), @everyone can use every command in every channel. The `/ban` command has a minimum permission set of Ban Members codded in. This means that anyone with the @everyone role (all members) *and* and ability to ban members can use the `/ban` command in every channel the bot is in. Let's say you don't want everyone to be able to use the bot by default, only members with the @botuser role. You can change this by disabling @everyone from the Integrations > Chatot menu and adding an override for the @botuser role. In this configuration, only users with the @botuser role *and* the Ban Members permission can use `/ban`. If the @botuser role has Ban Member permissions, then everyone with the role can use the command; however, if the role does not have Ban Member permissions, then no one with the @botuser role can use `/ban` (unless a user gains the required permission flag through another role) because the command by default only allows members with the Ban Members permission flag to use it.
+Taking the default settings as an example, on a bot-level (applies to every command), @everyone can use every command in every channel. The `/ban` command has a minimum permission set of Ban Members codded in. This means that anyone with the @everyone role (all members) *and* ability to ban members can use the `/ban` command in every channel. Let's say you don't want everyone to be able to use the bot by default, only members with the @botuser role. You can change this by disabling @everyone from the Integrations > Chatot menu and adding an override for the @botuser role (click the Add Roles or Members button then choose your desired role(s)). This setup is shown below.
 
-Let's go back to the default example: @everyone, everywhere. Now, let's add the @botuser role to the `/ban` command itself rather than the bot integration. In this setup, @everyone can use the bot, but the `/ban` command now has a role override to allow @botusers to use it. In this configuration, anyone with the @everyone role *and* the Ban Members permission **OR** the @botuser role can use `/ban`. It does not matter whether a user with the @botuser role has Ban Member permissions; anyone with that role can use the `/ban` command.
+![Botuser base permission setup](./images/BotuserBase.PNG)
 
-The same logic applies to channel overrides. To summarize, useage of the bot can be restricted to certain roles and channels within the Integrations > Chatot menu. These settings are applied to each command. Each command can be setup with certain overrides that work on top of these global settings and in many cases are coded with overrides, such as the `/ban` command requiring the Ban Members permission to use it. The overrides set for each command are independent of each other, meaning even though the command may require certain permissions to use by default, you can manually override them by granting access to additional roles or channels on the command itself. 
+ In this configuration, only users with the @botuser role *and* the Ban Members permission can use `/ban`, because the permission overrides on the ban command are applied on top of those in the screen above. If the @botuser role has Ban Member permissions, then everyone with the role can use the command; however, if the role does not have Ban Member permissions, then no one with the @botuser role can use `/ban` (unless a user gains the required permission flag through another role) because the command by default only allows members with the Ban Members permission flag to use it.
 
-It is highly recommended that you use the "view server as role" feature under the Roles menu to ensure access is setup properly. Roles which do not have access to the command will not have it appear when you type `/` into the chat. Note that if you disallow @everyone from using the bot on the Integrations > Chatot menu, no one will be able to use any command; you will need to setup explicit exceptions for each one. If you wish to remove a custom override that you applied, hover over the entry and click the trashcan that appears next to the check/x toggle.
+Let's go back to the default example: @everyone, everywhere. Now, let's add the @botuser role to the `/ban` command itself rather than the bot integration. This setup is depicted in the following images.
+
+![Base permission setup](./images/DefaultBase.PNG)![Botuser override](./images/BotuserOverride.PNG)
+
+In this setup, @everyone can use the bot, but the `/ban` command now has a role override to allow @botusers to use it. In this configuration, anyone with the @everyone role *and* the Ban Members permission **OR** the @botuser role can use `/ban`. It does not matter whether a user with the @botuser role has Ban Member permissions; anyone with that role can use the `/ban` command.
+
+The same logic applies to channel overrides. To summarize, useage of the bot can be restricted to certain roles and channels within the Integrations > Chatot menu. These settings are applied to each command. Each command can be setup with certain overrides that work on top of these global settings and in many cases are coded with overrides, such as the `/ban` command requiring the Ban Members permission to use it. The overrides set for each command are independent of each other, meaning even though the command may require certain permissions to use by default, you can manually override them by granting access to additional roles or channels on the command itself. The 3 configurations described above are summarized in the table below.
+
+| Base Configuration  | Command Base Permissions | Command Overrides | Who Can Use It |
+| ------------- | ------------- | ------------- | ------------- |
+| Default (@everyone/everywhere)  | Ban Members  | None | Members with Ban Members perm |
+| @botuser (@everyone disabled)  | Ban Members  | None | Members with Ban Members perm **and** @botuser role |
+| Default (@everyone/everywhere) | Ban Members | @botuser | Members with Ban Members perm **or** @botuser role |
+
+It is highly recommended that you use the "View Server as Role" feature under the Roles menu to ensure access is setup properly. Roles which do not have access to the command will not have it appear when you type `/` into the chat. Note that if you disallow @everyone from using the bot on the Integrations > Chatot menu, no one will be able to use any command; you will need to setup explicit exceptions for each command or provide a role for the base permissions. If you wish to remove a custom override that you applied, hover over the entry and click the trashcan that appears next to the checkmark/X toggle.
 
 At this time, custom commands are usable by everyone and this cannot be configured. This is not to be confused with the `/custom` command, which is restrictable. `/directory`, `/ping`, `/timestamp`, and `/wiki` do not come with pre-coded restrictions, meaning everyone can use them by default.
 
-This is confusing, I know. I'm sorry.
+This is confusing, but as you play with it I'm sure it'll start to make sense.
 
 ## Utilizing Chatot
 
