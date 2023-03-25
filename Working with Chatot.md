@@ -20,7 +20,7 @@ As stated above, the invite link automatically grants the bot the permissions it
 
 Command permissions work on an override system. Assuming you have the Manage Server permissions, you may tweak the bot's base permissions on the Server Settings > Integrations > click Manage next to Chatot screen. Henceforth, this screen will be referred to as Integrations > Chatot and is shown below.
 
-[[/images/IntegrationChatot.png|integrations-chatot-screen]]
+![Integrations Chatot screen](./images/IntegrationChatot.png|integrations-chatot-screen)
 
  By default, @everyone can use the commands everywhere. Overrides for these permissions can be set by clicking on the individual command from the Integrations > Chatot menu. The permissions set in the window that appears are applied *on top of* those set on the Integrations > Chatot page. Commands are coded with logical restrictions where possible and are outline on the [Commands](./Commands) page. Let's look at a few cases.
 
