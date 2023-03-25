@@ -251,6 +251,30 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 
 
+
+### role
+```
+/role add <role> [user1-6]
+/role remove <role> [user1-6]
+/role mass add <role> 
+/role mass remove <role>
+/role clear <role> [user1-6]
+```
+
+**Description**: Mananges the roles assigned to a member
+
+**Scope**: Global
+
+**Minimum permissions**: Manage Roles
+
+`role`: Role to add/remove from users
+`user`: Affected users
+
+`/role` provides a way to manage the roles asigned to a group of users. If only a few members need to be modified, the add/remove subcommands can be used. At this time, 1-6 users can be specified using this subcommand. If a larger set of users need to be targeted, the mass add/remove subcommands are provided. These subcommands prompt the user with a modal (popup) in which they can enter any number of user IDs, each on their own line. To quickly remember a role from all members, the `role clear` subcommand is provided.
+
+
+
+
 ### servers
 `/servers`
 

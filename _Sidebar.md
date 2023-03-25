@@ -24,6 +24,7 @@
         * [rater](./Commands#rater)
         * [rmt](./Commands#rmt)
         * [rmtpings](./Commands#rmtpings)
+        * [role](./Commands#role)
         * [servers](./Commands#servers)
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
