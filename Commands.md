@@ -65,7 +65,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 Custom commands allow users to create prefix commands for their server. Creation requires specifying a prefix (most special characters), a name, and the text to print. Users are able to define custom snippets of text they can readily post with the bot. A modal (popup) is used when adding or editing a registered custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Using `custom list` will print the list of registered prefix+identifiers. Custom commands can be used anywhere *and by anyone* in the guild in which they are registered, so try not to create commands that will be abused.
 
-
+For customs to work, Chatot must have read and post message permissions in the channel in which the custom command is used.
 
 
 
@@ -100,9 +100,17 @@ Custom commands allow users to create prefix commands for their server. Creation
 
 This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' 
 
-When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line.
+When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs.
 
-In both cases, a confirmation message is presented to the initiator to confirm their intended actions. If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned.
+For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a sbusequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post
+
+> I have banned the user from every server I am in.
+
+in the channel in which the command was initiated. If the bot was unable to ban a user from one of its servers, it will instead respond with which servers it had trouble in and something along the lines of the following message
+
+> I attempted to ban the provided id(s) from every server I am in, but there were some issues in some.
+
+If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted.
 
 This command is only usable in the main Discord server by Senior Staff.
 

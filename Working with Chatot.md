@@ -16,6 +16,8 @@ Permissions for Chatot are two-fold: permissions for the bot itself, and permiss
 
 As stated above, the invite link automatically grants the bot the permissions it needs to execute its commands. If you'd like to see why some of these permissions are needed, you can browse through the [commands page](./Commands). If at any time these need to be tweaked (i.e. you don't want it to do something, or the bot gets new features after having joined your server), you can do so from the Discord client. Upon joining, a new role is created for the bot (conveniently called Chatot). As with any other role, you can modify its permission set via Server Settings > Roles. You can also restrict access on a channel basis by modifying the channel permissions to include/exclude Chatot. 
 
+Remember to hoist the Chatot role (drag it further up the list) within the Roles menu to allow Chatot to effectively moderate members. Chatot can only moderate roles that are below it.
+
 ### Managing command permissions
 
 Command permissions work on an override system. Assuming you have the Manage Server permissions, you may tweak the bot's base permissions on the Server Settings > Integrations > click Manage next to Chatot screen. Henceforth, this screen will be referred to as Integrations > Chatot and is shown below.
@@ -62,6 +64,7 @@ To begin, type `/` in the chat. This will bring up a list of commands that you c
 
 ## TLDR
 
-1. Click the [invite link](./Working%20with%20Chatot#inviting-the-bot-to-your-server).
+1. Click the [invite link](./Working%20with%20Chatot#inviting-the-bot-to-your-server)
 1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
+1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list.
 1. Use via `/`
