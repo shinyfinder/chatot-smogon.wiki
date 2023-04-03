@@ -17,6 +17,7 @@
         * [custom](./Commands#custom)
         * [directory](./Commands#directory)
         * [gban](./Commands#gban)
+        * [keepalive](./Commands#keepalive)
         * [kick](./Commands#kick)
         * [logging](./Commands#logging)
         * [modlog](./Commands#modlog)
