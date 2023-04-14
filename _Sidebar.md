@@ -23,6 +23,7 @@
         * [modlog](./Commands#modlog)
         * [ping](./Commands#ping)
         * [rater](./Commands#rater)
+        * [reactrole](./Commands#reactrole)
         * [rmt](./Commands#rmt)
         * [rmtpings](./Commands#rmtpings)
         * [role](./Commands#role)
