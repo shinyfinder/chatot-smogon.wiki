@@ -247,7 +247,7 @@ Add and remove are self evident. Listing raters allows you to either list every 
 /reactrole remove <emoji>
 /reactrole clear
 ```
-**Additional required permissions**: Send embeds, manage messages, manage roles
+**Additional required permissions**: Send embeds, manage messages, manage roles, add reactions
 
 **Description**: Allows users to react to a message to receive a role
 
