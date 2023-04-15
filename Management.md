@@ -1,42 +1,11 @@
 ## Managing commands
-This bot uses slash commands (a subset of application commands). By default, the commands are registered to the guild (server) ID in your `.env` only. To register your commands, run the following line in the terminal:
+This bot uses slash commands (a subset of application commands). Deployment of these commands is handled during startup of the bot witihn the `/src/helpers/updateState.ts` file. This script detects any changes in your command definitions and (re)deploys them as appropriate. The deployment scope is defined within the command definitions themselves with the following flags:
 
 ```
-pnpm run build
-node dist/deploy-commands.js -guild
+global: <boolean>
+guilds: <string[]>
 ```
-
-Note the usage of the custom `build` script. Custom scripts can be defined within the `package.json`.
-
-If starting from scratch, you will need to run this command before first launch and whenever you add/edit command definitions (the fields of the SlashCommandBuilder; editing the execute section of the command does not require you to redeploy). If you wish to register your commands globally (for use in any server your bot is in, not just the one in your `.env`), use the global flag.
-
-`node dist/deploy-commands.js -global`
-
-If you want to delete a command from the guild specified in your `.env` file, run the following:
-
-`node dist/delete-commands.js -guild`
-
-The deploy and delete commands use command line arguments to specify their scope. Their usage assumes the syntax.
-
-`node path/to/script.js -[guild|global] ?[cmdName1 cmdName2 ...]`
-
-Providing an optional command name after the -guild scope pushes/deletes the specified command(s) to the guild specified in your `.env`, or in the case of global commands, in every guild. For example,
-
-`node dist/deploy-commands.js -guild ping`
-
-Will push the command named `ping` to the guild specified in your `.env`.
-
-Whether the command is set to be used globally or within a specific guild is specified in the command definition by setting the `global` attribute to true or false. 
-
-Running the deploy and delete scripts have 3 primary configurations:
-
-1. -guild
-2. -guild commandName1 commandName2 ...
-3. -global
-
-By setting the `-guild` flag without specifying any commands, every *current* guild command defined with `global: false` will be pushed to the server ID in `.env`. Similarly, the `-global` flag will register every command defined with `global: true` as a global command. By optionally specifcying a command name after the `-guild` flag, only the specified command(s) and the ones currently registered to the server will be redeployed. The current guild commands must be redeployed each time as a result of needing to use `rest.put`; otherwise, only the command you specify will be deployed and the other guild commands will be unregistered from the server.
-
-When deploying commands, specifying a command after `-global` will have no effect (all global commands will be deployed). The delete script gives you more control by allowing you to also specify a global command name, adding a fourth configuration to the above.
+Setting the global flag to `true` will cause the command to be deployed globally (i.e. to every server the bot is in). Setting the global flag to `false` and providing a list of server IDs as strings within the guilds array will instead deploy the command as a guild command (i.e. only to that guild) to the listed servers. Note that if the bot is in dev mode (its client id is equal to a value specifed in `/src/helpers/hashCommands.ts`), the specified guild array will be overwritten with the dev guild id specifed in the `.env`. 
 
 ## Command Permissions
 
@@ -45,15 +14,18 @@ Access to commands can be setup like most other permissions within the Discord s
 You need to have manage server permissions to acces this menu.
 
 ## Starting the bot
-Once your commands have been registered, start the bot from the terminal with the following:
+Start the bot from the terminal with the following:
 
-`pnpm start`
+```
+pnpm build
+pnpm start
+```
 
 You should see that the bot is now online in Discord. To confirm it is responding to commands, post the following within Discord:
 
 `/ping`
 
-The bot should respond with "Pong!". Remember that you must first deploy the commands before they can be used.
+The bot should respond with "Pong!".
 
 
 ## Code organization
