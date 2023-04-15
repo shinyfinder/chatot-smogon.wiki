@@ -176,7 +176,7 @@ Only 1 logging channel is allowed per server. Logged actions are:
 - Boost / Unboost
 - Message delete (by mods)
 
-Using the `modlog on` subcommand again in a different channel will begin logging in the new channel instead of the old one.
+Using the `modlog on` subcommand again in a different channel will begin logging in the new channel instead of the old one. At the moment, only deleted messages from public channels (`@everyone` has view access) are logged.
 
 
 
