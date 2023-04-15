@@ -17,7 +17,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Scope**: Global
 
-**Minimum permissions**: Manage stickers and emojis
+**Minimum permissions to use**: Manage stickers and emojis
 
 `url`: Link to the emoji image
 
@@ -34,7 +34,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Scope**: Global
 
-**Minimum permissions**: Ban members
+**Minimum permissions to use**: Ban members
 
 `user`: Username (id) of the person to be banned. The user does not need to be in the server.
 
@@ -59,7 +59,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Scope**: Global
 
-**Minimum permissions**: Manage Guild (Server) & Manage Roles
+**Minimum permissions to use**: Manage Guild (Server) & Manage Roles
 
 `name`: Unique identifier for the command (prefix + name is how you execute it), specified by the user on creation
 
@@ -76,7 +76,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Scope**: Global
 
-**Minimum permissions**: None (usable to everyone)
+**Minimum permissions to use**: None (usable to everyone)
 
 
 
@@ -92,7 +92,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Scope**: Guild
 
-**Minimum permissions**: Admin
+**Minimum permissions to use**: Admin
 
 `user`: Username (id) of the person to ban
 
@@ -128,7 +128,7 @@ This command is only usable in the main Discord server by Senior Staff.
 
 **Scope**: Global
 
-**Minimum permissions**: Manage Threads
+**Minimum permissions to use**: Manage Threads
 
 Prevents the thread/forum post in which it is used from being archived. For this function to work, the bot must have access to the thread/post (i.e. the bot cannot prevent a private thread it does not have view access to from being archived). If the thread is locked (Note: archiving a thread is not the same as locking it; lock is a separate setting), the bot needs the Manage Threads permission in the server to prevent it from archiving.
 
@@ -143,7 +143,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 **Scope**: Global
 
-**Minimum permissions**: Kick members
+**Minimum permissions to use**: Kick members
 
 `user`: Username (id) of the person to be kicked.
 
@@ -166,7 +166,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 **Scope**: Global
 
-**Minimum permissions**: Ban members
+**Minimum permissions to use**: Ban members
 
 Only 1 logging channel is allowed per server. Logged actions are:
 
@@ -191,7 +191,7 @@ Using the `modlog on` subcommand again in a different channel will begin logging
 
 **Scope**: Global
 
-**Minimum permissions**: Ban members
+**Minimum permissions to use**: Ban members
 
 `user`: Username (id) of the person to be looked up.
 
@@ -211,7 +211,7 @@ Logged actions are:
 
 **Scope**: Global
 
-**Minimum permissions**: None (usable to everyone)
+**Minimum permissions to use**: None (usable to everyone)
 
 
 
@@ -228,7 +228,7 @@ Logged actions are:
 
 **Scope**: Guild
 
-**Minimum permissions**: Manage Roles
+**Minimum permissions to use**: Manage Roles
 
 `generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex)
 
@@ -253,7 +253,7 @@ Add and remove are self evident. Listing raters allows you to either list every 
 
 **Scope**: Global
 
-**Minimum permissions**: Manage Roles
+**Minimum permissions to use**: Manage Roles
 
 `message`: ID of the message users react on
 
@@ -278,7 +278,7 @@ Emojis must be available in the server in which the command is used. The same em
 
 **Scope**: Guild
 
-**Minimum permissions**: Ban members
+**Minimum permissions to use**: Ban members
 
 `start`: Beggining timestamp to search over
 
@@ -297,7 +297,7 @@ Linecounts and average character counts are summed across all of the RMT channel
 
 **Scope**: Guild
 
-**Minimum permissions**: Admin
+**Minimum permissions to use**: Admin
 
 `status`: Online status of the user (presence)
 
@@ -319,7 +319,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Scope**: Global
 
-**Minimum permissions**: Manage Roles
+**Minimum permissions to use**: Manage Roles
 
 `role`: Role to add/remove from users
 `user`: Affected users
@@ -338,7 +338,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Scope**: Guild
 
-**Minimum permissions**: Ban members
+**Minimum permissions to use**: Ban members
 
 
 
@@ -352,7 +352,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Scope**: Global
 
-**Minimum permissions**: Moderate/Timeout members
+**Minimum permissions to use**: Moderate/Timeout members
 
 `user`: Username (id) of the person to be kicked.
 
@@ -374,7 +374,7 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 
 **Scope**: Global
 
-**Minimum permissions**: None (usuable by everyone)
+**Minimum permissions to use**: None (usuable by everyone)
 
 `offset`: The UTC/GMT offset of the time you entered. Accepts positive/negative/decimal numbers
 `format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
@@ -390,7 +390,7 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 **Scope**: Global
 
-**Minimum permissions**: None (usuable by everyone)
+**Minimum permissions to use**: None (usuable by everyone)
 
 
 
