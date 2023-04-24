@@ -15,6 +15,8 @@
         * [addemoji](./Commands#addemoji)
         * [ban](./Commands#ban)
         * [custom](./Commands#custom)
+        * [dex](./Commands#dex)
+        * [dexdefault](./Commands#dexdefault)
         * [directory](./Commands#directory)
         * [gban](./Commands#gban)
         * [keepalive](./Commands#keepalive)

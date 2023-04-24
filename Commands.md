@@ -69,6 +69,30 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 
 
+### dex
+`/dex <pokemon> [gen] [format]`
+
+**Desription**: Prints a link to the SmogDex entry for the specified Pokemon.
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+
+
+
+### dexdefault
+`/dexdefault [gen] [format]`
+
+**Desription**: Sets the default gen and/or format to use when printing an analysis with /dex.
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban Members
+
+
+
+
 ### directory
 `/directory`
 
