@@ -146,7 +146,7 @@ This command is only usable in the main Discord server by Senior Staff.
 /keepalive off
 ```
 
-**Additional required permissions**: (Optional) Manage Threads
+**Additional required permissions**: Create Posts, (Optional) Manage Threads
 
 **Description**: Prevents a thread from being archived
 
