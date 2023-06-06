@@ -437,7 +437,7 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 `profile`: URL to the user's Smogon forum profile.
 
-Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag (name#1234) in their Account Details > Identities page. This command is used to remove a new user role specified in `/config verify` to grant themselves access to the server.
+Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag in their Account Details > Identities page. This command is used to remove a new user role specified in `/config verify` to grant themselves access to the server.
 
 
 
