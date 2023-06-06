@@ -47,6 +47,25 @@ If you don't see a command listed when you type '/', you don't have permissions 
 > You have been banned from [guild name] for the following reason: 
 
 
+### config
+```
+/config verify <unverifiedrole> [accountage] [turnoff]
+```
+
+**Description**: Configures server specifications for various commands
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban Members
+
+`unverifiedrole`: Role given to new users if they don't meet the server's verification requirements
+`accountage`: Minimum age of a user's forum account, in days, to be granted access to the server (referring to join date)
+`turnoff`: Boolean to turnoff verification for the server. Default is false. If set to true, verificiation will no longer be used.
+
+`/config verfiy` is used to specify the requirements for a user to be considered "verified." The role unverified users are given and the optional minimum age of their account is specified with this command. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
+
+
+
 ### custom
 ```
 /custom add
@@ -404,6 +423,37 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 `format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
 
 Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
+
+
+
+### verify
+`/verify [profile]`
+
+**Desription**: Links a user's Discord and forum accounts.
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`profile`: URL to the user's Smogon forum profile.
+
+Allows a user to link their Discord profile by providing the URL to their forum profile. Users must have their Discord tag (name#1234) in their Account Details > Identities page. This command is used to remove a new user role specified in `/config verify` to grant themselves access to the server.
+
+
+
+### whois
+`/whois <user>`
+
+**Description**: Returns the pair to a passed Discord or forum account
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban Members
+
+`user`: Discord id or Smogon forum profile URL
+
+Looks up a provided user and returns their associated Discord or forum account. Users should be looked up with their Discord user ids or their forum profile URL.
+
 
 
 
