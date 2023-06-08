@@ -49,7 +49,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 ### config
 ```
-/config verify <unverifiedrole> [accountage] [turnoff]
+/config verify <role> <method> [accountage] [turnoff]
 ```
 
 **Description**: Configures server specifications for various commands
@@ -58,11 +58,12 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Minimum permissions to use**: Ban Members
 
-`unverifiedrole`: Role given to new users if they don't meet the server's verification requirements
+`role`: Role given to/removed from verified users
+`method`: Whether the role is added or removed upon verification
 `accountage`: Minimum age of a user's forum account, in days, to be granted access to the server (referring to join date)
 `turnoff`: Boolean to turnoff verification for the server. Default is false. If set to true, verificiation will no longer be used.
 
-`/config verfiy` is used to specify the requirements for a user to be considered "verified." The role unverified users are given and the optional minimum age of their account is specified with this command. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
+`/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
 
 
 
@@ -437,7 +438,7 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 `profile`: URL to the user's Smogon forum profile.
 
-Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag in their Account Details > Identities page. This command is used to remove a new user role specified in `/config verify` to grant themselves access to the server.
+Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag in their Account Details > Identities page. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server.
 
 
 
