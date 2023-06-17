@@ -60,7 +60,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 **Minimum permissions to use**: Ban Members
 
-#### verify
+#### config verify
 `role`: Role given to/removed from verified users
 
 `method`: Whether the role is added or removed upon verification
@@ -71,7 +71,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 `/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
 
-#### logging
+#### config logging
 `ignore`: Channel in which deletions/edits are not logged
 
 `unignore`: Restores logging of the specified channel
@@ -83,7 +83,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 `/config logging` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, mod deletions are logged and message edits are ignored.
 
 
-#### dex
+#### config dex
 Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`.
 
 ### custom
