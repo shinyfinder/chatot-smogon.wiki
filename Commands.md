@@ -50,7 +50,8 @@ If you don't see a command listed when you type '/', you don't have permissions 
 ### config
 ```
 /config verify <role> <method> [accountage] [turnoff]
-/config logging [ignore] [unignore] [deletions] [edits]
+/config logging scope [ignore] [unignore] [deletions] [edits]
+/config logging chantype <channel> <type>
 /config dex [gen] [format]
 ```
 
@@ -71,7 +72,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 `/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
 
-#### config logging
+#### config logging scope
 `ignore`: Channel in which deletions/edits are not logged
 
 `unignore`: Restores logging of the specified channel
@@ -80,8 +81,29 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 `edits`: Whether to log message edits in the server.
 
-`/config logging` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, mod deletions are logged and message edits are ignored.
+`/config logging scope` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, mod deletions are logged and message edits are ignored.
 
+#### config logging chantype
+`channel`: Channel currently set to receive bot logs
+
+`type`: The types of logs to send to the channel
+
+If desired, logging can be split across several text channels. This subcommand is used to determine what goes where. There are a number of setups provided for selection, which are generally designed to go in pairs. The options are the following:
+
+| Option  | Description | What is Logged | 
+| ------------- | ------------- | ------------- |
+| All | Logs everything | (un)ban, kick, (un)timeout, mod delete, self delete, edit, (un)boost  |
+|     |     |     |
+| Edits | Only logs edits | edit |
+| Non-Edits | Logs everything but edits | (un)ban, kick, (un)timeout, mod delete, self delete, (un)boost |
+|     |     |     |
+| User Executed | Logs actions executed by a regular user | self delete, edit, (un)boost |
+| Mod Executed | Logs actions executed by a mod | (un)ban, kick, (un)timeout, mod delete |
+|     |     |     |
+| User Targeted | Logs actions that target a user | (un)ban, kick, (un)timeout, (un)boost |
+| Message Targeted | Logs actions that target a message | mod delete, self delete, edit |
+
+You are allowed to use any combination and any amount of each log channel type. To ensure you log everything, you should have both kinds of channel types within a pair (you do not need to have multiple pairs). Note that setting a channel type does not mean everything in that category is actually logged; logging preferences on deletions and edits can still be set with `/config logging scope`. In other words, setting the channel type chooses what *can* show up in the channel, not what *will* show up. The default configuration is 'All.'
 
 #### config dex
 Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`.
@@ -208,26 +230,27 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 ### logging
 ```
-/logging on
-/logging off
+/logging enable <channel> [type]
+/logging disable <channel>
 ```
 **Additional required permissions**: Send embeds
 
-**Description**: Toggles logging of moderator actions to the channel in which the command is used.
+**Description**: Enables / disables logging into the specified channel.
 
 **Scope**: Global
 
 **Minimum permissions to use**: Ban members
 
-Only 1 logging channel is allowed per server. Logged actions are:
+Possible logged actions are:
 
 - Ban / Unban
 - Kick
 - Timeout / Untimeout
 - Boost / Unboost
-- Message delete (by mods)
+- Message delete (self and/or mod)
+- Message edit
 
-Using the `modlog on` subcommand again in a different channel will begin logging in the new channel instead of the old one. At the moment, only deleted messages from public channels (`@everyone` has view access) are logged.
+This command is used to toggle logging to a specific text-based channel. Once logging to a channel is enabled, preferences can be set using the [/config logging]((./Commands#config)) subcommands. You are allowed any number of logging channels within a server. When selecting a channel to be used for logging, you may also specify a type to be used (see [/config logging chantype](./Commands#config-logging-chantype) for more details). If no `type` is provided, it defaults to 'All.'
 
 
 
