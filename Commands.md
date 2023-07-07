@@ -317,9 +317,9 @@ Add and remove are self evident. Listing raters allows you to either list every 
 ### reactrole
 ```
 /reactrole init [message]
-/reactrole add <role> <emoji> <description>
+/reactrole add <role> <emoji> <description> [messaage]
 /reactrole remove <emoji>
-/reactrole clear
+/reactrole clear [message]
 ```
 **Additional required permissions**: Send embeds, manage messages, manage roles, add reactions
 
@@ -337,9 +337,9 @@ Add and remove are self evident. Listing raters allows you to either list every 
 
 `description`: Brief description of the role the users receive
 
-First, setup a message using the `init` subcommand. The `init` command should be used in the same channel as the message users need to react on (the remaining subcommands can be used anywhere in the server) and be located in a public channel. If no message ID is provided, the bot will post a new message to the interaction channel that will be used to receive reactions. `add / remove ` manages the database that contains the role/reaction pairs. Adding or removing an emoji will cause the bot to add/remove the specified reaction from the monitored message. Additionally, if the bot is the owner of the message, it will update the emoji list contained in the message's embed automatically. These actions do not remove the role(s) from the users. When specifying the emoji, please use the actual emoji object -- in other words, use the `:name:` syntax to post the emoji into the respective field, as if you were trying to use the emoji in a message. The `clear` subcommand empties the reaction/role pair database for this server, clears the message of its reactions, and, if applicable, resets the embed to its initial values. In short, it provides a clean slate, which means a new react role message will need to be initialized. Note that this subcommand does not remove the roles from the users.
+First, setup a message using the `init` subcommand. The `init` command should be used in the same channel as the message users need to react on (the remaining subcommands can be used anywhere in the server) and be located in a public channel. If no message ID is provided, the bot will post a new message to the interaction channel that will be used to receive reactions. `add / remove ` manages the database that contains the role/reaction pairs. Adding or removing an emoji will cause the bot to add/remove the specified reaction from the monitored message. Additionally, if the bot is the owner of the message, it will update the emoji list contained in the message's embed automatically. These actions do not remove the role(s) from the users. When specifying the emoji, please use the actual emoji object -- in other words, use the `:name:` syntax to post the emoji into the respective field, as if you were trying to use the emoji in a message. The `clear` subcommand, if no message id is provided, empties the reaction/role pair database for this server, clears the message of its reactions, and, if applicable, resets the embed to its initial values. In short, it provides a clean slate, which means a new react role message will need to be initialized. If a message id is provided to `clear`, only that message will be targeted/reinitialized. Note that this subcommand does not remove the roles from the users.
 
-Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles. Only 1 react role message allowed per server.
+Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles.
 
 
 
