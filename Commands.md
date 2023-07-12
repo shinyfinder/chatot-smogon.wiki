@@ -288,6 +288,19 @@ Logged actions are:
 **Minimum permissions to use**: None (usable to everyone)
 
 
+### rater
+`/randrex`
+
+**Additional required permissions**: Add attachments
+
+**Description**: Posts a random picture of the goodest of boys, Rex
+
+**Scope**: Guild
+
+**Minimum permissions to use**: Admin
+
+This command has a 10 second cooldown, per server.
+
 
 ### rater
 ```

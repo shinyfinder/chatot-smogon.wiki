@@ -24,6 +24,7 @@
         * [logging](./Commands#logging)
         * [modlog](./Commands#modlog)
         * [ping](./Commands#ping)
+        * [randrex](./Commands#randrex)
         * [rater](./Commands#rater)
         * [reactrole](./Commands#reactrole)
         * [rmt](./Commands#rmt)
