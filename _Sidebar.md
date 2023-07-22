@@ -31,6 +31,7 @@
         * [rmtpings](./Commands#rmtpings)
         * [role](./Commands#role)
         * [servers](./Commands#servers)
+        * [synccc](./Commands#synccc)
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
         * [verify](./Commands#verify)

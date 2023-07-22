@@ -53,6 +53,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 /config logging scope [ignore] [unignore] [deletions] [edits]
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
+/config cc <channel> <tier> [role]
 ```
 
 **Description**: Configures server specifications for various commands
@@ -107,6 +108,16 @@ You are allowed to use any combination and any amount of each log channel type. 
 
 #### config dex
 Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`.
+
+
+#### config cc
+`channel`: Channel to receive alerts for updated C&C status
+`tier`: The tier associated with the channel that receives updates
+`gen`: The gen associated with the channel that receives updates
+
+This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Upon hitting Enter, the user is prompted to select the gens that should be logged into the passed `channel`. Mutiple gens can be selected (a selected button will change its background color). Once done, click Submit to store your preferences.
+
+To remove a channel from receiving alerts, do not select a gen and click Submit when prompted.
 
 ### custom
 ```
@@ -288,7 +299,7 @@ Logged actions are:
 **Minimum permissions to use**: None (usable to everyone)
 
 
-### rater
+### randrex
 `/randrex`
 
 **Additional required permissions**: Add attachments
@@ -428,6 +439,20 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 **Minimum permissions to use**: Ban members
 
 
+### synccc
+`/synccc`
+
+**Additional required permissions**: None
+
+**Description**: Syncs the ccstatus database
+
+**Scope**: Guild (Dev command)
+
+**Minimum permissions to use**: Admin
+
+Resyncs the C&C status database by doing a full dump of the C&C forums. 
+
+
 
 
 ### timeout
@@ -515,3 +540,9 @@ Looks up a provided user and returns their associated Discord or forum account. 
 ## RMT Monitoring
 
 Although not a command, another primary feature of the bot is to monitor the RMT channels in the main Smogon server and alert raters whenever there is a new team posted. The primary logic for this command is in `/src/helpers/rmt-monitor.ts`. By default, raters are notified every 6 hours, unless they unsubscribed using the `/rmtpings` command.
+
+
+
+## C&C Monitoring
+
+Chatot also tracks the C&C progress of threads posted in the relevant subforums. It does this by monitoring the thread titles and prefixes for changes. The bot will look for text such as `QC/GP #/#` or the thread prefix to determine what stage the thread is in. The exact format is flexible, although the QC/GP indicator should come before the numbers. In the case of OMs or past-gen analyses, the title/prefix is also used to determine the applicable generation or meta, as appropriate. Any of the standard abbrevations for the gen can be used (i.e. ORAS, BW, Gen 5, ss, etc).
