@@ -126,8 +126,9 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 `channel`: Channel to receive alerts for updated C&C status
 `tier`: The tier associated with the channel that receives updates
 `gen`: The gen associated with the channel that receives updates
+`role`: Optional role to ping on update
 
-This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Upon hitting Enter, the user is prompted to select the gens that should be logged into the passed `channel`. Mutiple gens can be selected (a selected button will change its background color). Once done, click Submit to store your preferences.
+This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Upon hitting Enter, the user is prompted to select the gens that should be logged into the passed `channel`. Mutiple gens can be selected (a selected button will change its background color). Once done, click Submit to store your preferences. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update.
 
 To remove a channel from receiving alerts, do not select a gen and click Submit when prompted.
 
