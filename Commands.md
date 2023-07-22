@@ -65,6 +65,8 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 
 **Minimum permissions to use**: Ban Members
 
+--
+
 #### config verify
 `role`: Role given to/removed from verified users
 
