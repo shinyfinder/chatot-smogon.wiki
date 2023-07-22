@@ -6,7 +6,7 @@ Chatot relies on slash commands. If you aren't familiar with them, slash command
 
 If you don't see a command listed when you type '/', you don't have permissions to use it. See the[Command permissions](.//Management#command-permissions) section on instructions on changing permissions for each command.
 
-
+---
 
 ### addemoji
 `/addemoji <url> <name>`
@@ -23,7 +23,9 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 `name`: Name the emoji shows up as
 
+Emoji names must be at least 2 characters long and only contain alphanumeric characters and underscores. When copying a link, make sure you click "Copy Link" and not "Copy Message Link". You'll know you clicked the right one if the URL ends in an image file extension (jpg, png, gif).
 
+---
 
 ### ban
 `/ban <user> [timeframe] [reason] [dm]`
@@ -46,6 +48,7 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 > You have been banned from [guild name] for the following reason: 
 
+---
 
 ### config
 ```
@@ -73,6 +76,8 @@ If you don't see a command listed when you type '/', you don't have permissions 
 
 `/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
 
+-- 
+
 #### config logging scope
 `ignore`: Channel in which deletions/edits are not logged
 
@@ -83,6 +88,8 @@ If you don't see a command listed when you type '/', you don't have permissions 
 `edits`: Whether to log message edits in the server.
 
 `/config logging scope` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, mod deletions are logged and message edits are ignored.
+
+-- 
 
 #### config logging chantype
 `channel`: Channel currently set to receive bot logs
@@ -106,9 +113,12 @@ If desired, logging can be split across several text channels. This subcommand i
 
 You are allowed to use any combination and any amount of each log channel type. To ensure you log everything, you should have both kinds of channel types within a pair (you do not need to have multiple pairs). Note that setting a channel type does not mean everything in that category is actually logged; logging preferences on deletions and edits can still be set with `/config logging scope`. In other words, setting the channel type chooses what *can* show up in the channel, not what *will* show up. The default configuration is 'All.'
 
+-- 
+
 #### config dex
 Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`.
 
+--
 
 #### config cc
 `channel`: Channel to receive alerts for updated C&C status
@@ -118,6 +128,8 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Upon hitting Enter, the user is prompted to select the gens that should be logged into the passed `channel`. Mutiple gens can be selected (a selected button will change its background color). Once done, click Submit to store your preferences.
 
 To remove a channel from receiving alerts, do not select a gen and click Submit when prompted.
+
+---
 
 ### custom
 ```
@@ -139,7 +151,7 @@ Custom commands allow users to create prefix commands for their server. Creation
 
 For customs to work, Chatot must have read and post message permissions in the channel in which the custom command is used.
 
-
+---
 
 ### dex
 `/dex <pokemon> [gen] [format]`
@@ -150,7 +162,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Minimum permissions to use**: None (usable to everyone)
 
-
+---
 
 
 ### directory
@@ -162,7 +174,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Minimum permissions to use**: None (usable to everyone)
 
-
+---
 
 ### gban
 ```
@@ -198,7 +210,7 @@ If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the
 
 This command is only usable in the main Discord server by Senior Staff.
 
-
+---
 
 ### keepalive
 ```
@@ -216,7 +228,7 @@ This command is only usable in the main Discord server by Senior Staff.
 
 Prevents the thread/forum post in which it is used from being archived. For this function to work, the bot must have access to the thread/post (i.e. the bot cannot prevent a private thread it does not have view access to from being archived). If the thread is locked (Note: archiving a thread is not the same as locking it; lock is a separate setting), the bot needs the Manage Threads permission in the server to prevent it from archiving.
 
-
+---
 
 ### kick
 `/kick <user> [reason] [dm]`
@@ -237,7 +249,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 > You have been kicked from [guild name] for the following reason: 
 
-
+---
 
 ### logging
 ```
@@ -264,7 +276,7 @@ Possible logged actions are:
 This command is used to toggle logging to a specific text-based channel. Once logging to a channel is enabled, preferences can be set using the [/config logging]((./Commands#config)) subcommands. You are allowed any number of logging channels within a server. When selecting a channel to be used for logging, you may also specify a type to be used (see [/config logging chantype](./Commands#config-logging-chantype) for more details). If no `type` is provided, it defaults to 'All.'
 
 
-
+---
 
 
 ### modlog
@@ -286,7 +298,7 @@ Logged actions are:
 - Kick
 - Timeout / Untimeout
 
-
+---
 
 
 ### ping
@@ -298,6 +310,7 @@ Logged actions are:
 
 **Minimum permissions to use**: None (usable to everyone)
 
+---
 
 ### randrex
 `/randrex`
@@ -312,6 +325,7 @@ Logged actions are:
 
 This command has a 10 second cooldown, per server.
 
+---
 
 ### rater
 ```
@@ -336,7 +350,7 @@ This command has a 10 second cooldown, per server.
 
 Add and remove are self evident. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
 
-
+---
 
 ### reactrole
 ```
@@ -365,7 +379,7 @@ First, setup a message using the `init` subcommand. The `init` command should be
 
 Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles.
 
-
+---
 
 ### rmt
 `/rmt <start> <end>`
@@ -385,7 +399,7 @@ Emojis must be available in the server in which the command is used. The same em
 Linecounts and average character counts are summed across all of the RMT channels over the time period specified. A varity of (US) date formats are accepted , but something like `Jan 1 2022` will always work. The provided days are inclusive: the range searched is 00:00:00 on `start` through 23:59:59 on `end` using the timezone of the server the bot is hosted on (EST/EDT).
 
 
-
+---
 
 
 ### rmtpings
@@ -402,7 +416,7 @@ Linecounts and average character counts are summed across all of the RMT channel
 By default, users will be pinged whenever a new RMT is posted to the RMT channels regardless of their online status. This command gives raters the ability to subscribe to the pings depending on their online status. For example, they can be pinged only when they are idle, offline, or even not at all.
 
 
-
+---
 
 ### role
 ```
@@ -425,7 +439,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 `/role` provides a way to manage the roles asigned to a group of users. If only a few members need to be modified, the add/remove subcommands can be used. At this time, 1-6 users can be specified using this subcommand. If a larger set of users need to be targeted, the mass add/remove subcommands are provided. These subcommands prompt the user with a modal (popup) in which they can enter any number of user IDs, each on their own line. To quickly remember a role from all members, the `role clear` subcommand is provided.
 
 
-
+---
 
 ### servers
 `/servers`
@@ -438,6 +452,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Minimum permissions to use**: Ban members
 
+---
 
 ### synccc
 `/synccc`
@@ -453,7 +468,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 Resyncs the C&C status database by doing a full dump of the C&C forums. 
 
 
-
+---
 
 ### timeout
 `/timeout <user> <timeframe> [reason] [dm]`
@@ -478,6 +493,7 @@ Resyncs the C&C status database by doing a full dump of the C&C forums.
 
 Durations span 1 min - 1 week. The same default times as Discord are used and add 6, 12, and 18 hour options. This command also grants the ability to DM the user when timing them out.
 
+---
 
 ### timestamp
 `/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>`
@@ -493,7 +509,7 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 
 Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
 
-
+---
 
 ### verify
 `/verify [profile]`
@@ -508,7 +524,7 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag in their Account Details > Identities page. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server.
 
-
+---
 
 ### whois
 `/whois <user>`
@@ -524,7 +540,7 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 Looks up a provided user and returns their associated Discord or forum account. Users should be looked up with their Discord user ids or their forum profile URL/exact username. Note that usernames are case sensitive.
 
 
-
+---
 
 ### wiki
 `/wiki`
