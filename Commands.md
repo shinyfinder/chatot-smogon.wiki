@@ -56,7 +56,7 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 /config logging scope [ignore] [unignore] [deletions] [edits]
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
-/config cc <channel> <tier> [role]
+/config cc <channel> <tier> <gen> [role] [stage] [remove]
 ```
 
 **Description**: Configures server specifications for various commands
@@ -124,13 +124,20 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 
 #### config cc
 `channel`: Channel to receive alerts for updated C&C status
+
 `tier`: The tier associated with the channel that receives updates
-`gen`: The gen associated with the channel that receives updates
+
+`gen`: The gen associated with the channel that receives updates. Expects an integer.
+
 `role`: Optional role to ping on update
 
-This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Upon hitting Enter, the user is prompted to select the gens that should be logged into the passed `channel`. Mutiple gens can be selected (a selected button will change its background color). Once done, click Submit to store your preferences. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update.
+`stage`: The C&C stage(s) the provided role is used to ping for. Options are QC Ready/Progress, Done, and All (QC ready, QC progress, and done). Default is 'All' if none provided.
 
-To remove a channel from receiving alerts, do not select a gen and click Submit when prompted.
+`remove`: Removes tracking of the provided info. Default 'False'.
+
+This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update in the provided stage. No pings are made when a thread progresses to GP ready.
+
+To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True.
 
 ---
 
