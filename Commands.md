@@ -56,7 +56,7 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 /config logging scope [ignore] [unignore] [deletions] [edits]
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
-/config cc <channel> <tier> <gen> [role] [stage] [remove]
+/config cc <channel> <tier> <gen> [role] [stage] [cooldown] [remove] [removeall]
 ```
 
 **Description**: Configures server specifications for various commands
@@ -133,11 +133,15 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 
 `stage`: The C&C stage(s) the provided role is used to ping for. Options are QC Ready/Progress, Done, and All (QC ready, QC progress, and done). Default is 'All' if none provided.
 
+`cooldown`: Minimum time between alerts for QC progress.
+
 `remove`: Removes tracking of the provided info. Default 'False'.
 
-This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update in the provided stage. No pings are made when a thread progresses to GP ready.
+`removeall`: Removes tracking of all C&C within the server.
 
-To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True.
+This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update in the provided stage. No pings are made when a thread progresses to GP ready. The minimum time between QC progress pings can be set by passing an integer value to `cooldown`. The allowable values range from 0-12 hours; the default is 0, meaning there is no cooldown between alerts.
+
+To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True. Similarly, all tracking can be removed from the server by setting the `removeall` flag to true.
 
 ---
 
