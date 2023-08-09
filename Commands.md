@@ -50,6 +50,21 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 
 ---
 
+### caniban
+`/caniban <user>`
+
+**Additional required permissions**: None
+
+**Description**: Checks whether the provided user can be banned from every guild the bot is in.
+
+**Scope**: Guild
+
+**Minimum permissions to use**: Admin
+
+When selecting a user, the client will prompt with a selection of users within the current guild. If the user is not present, you'll need to provide their user id.
+
+---
+
 ### config
 ```
 /config verify <role> <method> [accountage] [turnoff]
@@ -187,6 +202,19 @@ For customs to work, Chatot must have read and post message permissions in the c
 **Scope**: Global
 
 **Minimum permissions to use**: None (usable to everyone)
+
+---
+
+### find
+`/find <name>`
+
+**Desription**: Links a user's profile given their Discord display name, nickname, or username.
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban Members
+
+The bot attempts to find every unique user matching the provided name, searching across all of the servers the bot is in. The bot supports searching against their display name (the default name shown across Discord for their account), their nickname (the server-specific name a user can set), or username (the unique name associated with their account). Only at most 1 result is shown per user; the current guild is searched first. Output is formatted as `display|nickname (username): <@id>`. 
 
 ---
 
