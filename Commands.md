@@ -205,6 +205,30 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 ---
 
+
+### fc
+```
+/fc add <game> <code>
+/fc remove <game> [code]
+/fc list <game> [user]
+```
+
+**Desription**: Manages the friend code database.
+
+**Scope**: Guild
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`game`: The game the FC is for (i.e. HOME, Switch, 3ds)
+
+`code`: The FC
+
+`user`: Discord user to list the FC for. If not provided, the initiator of the command is used.
+
+Adds/removes/lists the friend codes associated with a user. Removing a FC removes all of the stored entries for the specified game, or only the specific code if provided. FCs are listed with `/fc list` for the initiator of the command by default, or for specified user if provided.
+
+---
+
 ### find
 `/find <name>`
 
@@ -495,6 +519,30 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 **Minimum permissions to use**: Ban members
 
 ---
+
+
+### servers
+`/sprite <pokemon> [gen] [shiny]`
+
+**Additional required permissions**: None
+
+**Description**: Retrieves the sprite for the specified Pokemon
+
+**Scope**: Guild
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`pokemon`: The name of the Pokemon
+
+`gen`: The gen number to retrieve the sprite for
+
+`shiny`: Boolean for retrieving shiny sprites
+
+If no gen is provided, the lastest available is used. Regular sprites are pulled from the SmogDex; shiny sprites are pulled from the PS sprite repository.
+
+---
+
+
 
 ### synccc
 `/synccc`
