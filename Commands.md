@@ -50,8 +50,8 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 
 ---
 
-### caniban
-`/caniban <user>`
+### checkgban
+`/checkgban <user>`
 
 **Additional required permissions**: None
 
@@ -159,6 +159,33 @@ This command is used to subscribe to C&C status updates of threads posted on the
 To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True. Similarly, all tracking can be removed from the server by setting the `removeall` flag to true.
 
 ---
+
+### convert
+`/convert <thisnumber> <to>`
+
+**Description**: Unit converter
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`thisnumber`: Value to convert
+
+`to`: Unit to convert `thisnumber` to
+
+Input units are assumed based on the option provided to `to`. The assumed mapping is as follows:
+
+| English  | Metric |
+| ------------- | ------------- |
+| F  | C |
+| in | cm |
+| mi | km |
+
+
+
+---
+
+
 
 ### custom
 ```
