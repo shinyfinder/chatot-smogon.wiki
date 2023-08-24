@@ -31,6 +31,7 @@
         * [randrex](./Commands#randrex)
         * [rater](./Commands#rater)
         * [reactrole](./Commands#reactrole)
+        * [remindme](./Commands#remindme)
         * [rmt](./Commands#rmt)
         * [rmtpings](./Commands#rmtpings)
         * [role](./Commands#role)

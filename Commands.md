@@ -474,6 +474,36 @@ Emojis must be available in the server in which the command is used. The same em
 
 ---
 
+### remindme
+```
+/remindme basic <method> <time> <message>
+/remindme custom <method> <month> <day> <year> <hour> <minute> <second> <offset> <message>
+/remindme manage [delete]
+```
+**Additional required permissions**: None
+
+**Description**: Creates a reminder for the specified time
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`method`: Whether to remind you via DM or post in a channel
+
+`time`: Delay after which to remind you
+
+`message`: Your reminder message
+
+`offset`: The UTC/GMT offset of the datetime entered (positive/negative number)
+
+`delete`: The timer id to cancel
+
+Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. The `basic` subcommand can be used to quickly pick a time from a list of options after which you will be sent your reminder. IF you wish to set a custom time, you can do so with the `custom` subcommand. When entering a number for the hour, please use a 24 HR time format. If you wish to see what reminders you have set for yourself or to obtain the necessary ID for canceling the reminder later on, you can use the `/remindme manage` subcommand and leave the `delete` field blank. Passing an ID to the `delete` field will attempt to cancel your specified reminder.
+
+Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
+
+---
+
 ### rmt
 `/rmt <start> <end>`
 
