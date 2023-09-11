@@ -74,6 +74,8 @@ When selecting a user, the client will prompt with a selection of users within t
 /config cc <channel> <tier> <gen> [role] [stage] [cooldown] [remove] [removeall]
 ```
 
+**Additional required permissions**: None
+
 **Description**: Configures server specifications for various commands
 
 **Scope**: Global
@@ -163,6 +165,8 @@ To stop receiving alerts for a specific combination, enter the relevant info and
 ### convert
 `/convert <thisnumber> <to>`
 
+**Additional required permissions**: None
+
 **Description**: Unit converter
 
 **Scope**: Global
@@ -195,6 +199,8 @@ Input units are assumed based on the option provided to `to`. The assumed mappin
 /custom list
 ```
 
+**Additional required permissions**: None
+
 **Description**: Manages the database of custom prefix commands registered to the server
 
 **Scope**: Global
@@ -212,6 +218,8 @@ For customs to work, Chatot must have read and post message permissions in the c
 ### dex
 `/dex <pokemon> [gen] [format]`
 
+**Additional required permissions**: None
+
 **Desription**: Prints a link to the SmogDex entry for the specified Pokemon.
 
 **Scope**: Global
@@ -223,6 +231,8 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 ### directory
 `/directory`
+
+**Additional required permissions**: None
 
 **Desription**: Prints a link to the Smogon Discord server directory.
 
@@ -239,6 +249,8 @@ For customs to work, Chatot must have read and post message permissions in the c
 /fc remove <game> [code]
 /fc list <game> [user]
 ```
+
+**Additional required permissions**: None
 
 **Desription**: Manages the friend code database.
 
@@ -257,15 +269,26 @@ Adds/removes/lists the friend codes associated with a user. Removing a FC remove
 ---
 
 ### find
-`/find <name>`
+```
+/find user <name>
+/find ban <search>
+```
 
-**Desription**: Links a user's profile given their Discord display name, nickname, or username.
+**Additional required permissions**: None
+
+**Desription**: Finds a user or ban with the provided criteria
 
 **Scope**: Global
 
 **Minimum permissions to use**: Ban Members
 
-The bot attempts to find every unique user matching the provided name, searching across all of the servers the bot is in. The bot supports searching against their display name (the default name shown across Discord for their account), their nickname (the server-specific name a user can set), or username (the unique name associated with their account). Only at most 1 result is shown per user; the current guild is searched first. Output is formatted as `display|nickname (username): <@id>`. 
+`name`: The username, display name, or nickname of the user
+
+`search`: The username, display name, id, or reason of the ban.
+
+The `/find user` subcommand attempts to find every unique user matching the provided name, searching across all of the servers the bot is in. The bot supports searching against their display name (the default name shown across Discord for their account), their nickname (the server-specific name a user can set), or username (the unique name associated with their account). Only at most 1 result is shown per user; the current guild is searched first. Output is formatted as `display|nickname (username): <@id>`. 
+
+The `/find ban` subcommand extends the ban search functionality within Discord. The command allows you to find the bans associated with the provided string. Bans whose username, display name, id, or reason includes the value given in `search` will have the user ids returned so that the associated ban can be found within the Bans submenu of Server Settings.
 
 ---
 
@@ -396,6 +419,8 @@ Logged actions are:
 
 ### ping
 `/ping`
+
+**Additional required permissions**: None
 
 **Description:** Responds with 'pong'. Useful for determining that the bot is live and receiving events.
 
@@ -528,6 +553,8 @@ Linecounts and average character counts are summed across all of the RMT channel
 ### rmtpings
 `/rmtpings <status>`
 
+**Additional required permissions**: None
+
 **Description**: When a new RMT is posted, the initiator of this command will be pinged according to their specified online status.
 
 **Scope**: Guild
@@ -549,6 +576,8 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 /role mass remove <role>
 /role clear <role> [user1-6]
 ```
+
+**Additional required permissions**: Manage Roles
 
 **Description**: Mananges the roles assigned to a member
 
@@ -578,7 +607,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 ---
 
 
-### servers
+### sprite
 `/sprite <pokemon> [gen] [shiny]`
 
 **Additional required permissions**: None
@@ -645,6 +674,8 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 ### timestamp
 `/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>`
 
+**Additional required permissions**: None
+
 **Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
 
 **Scope**: Global
@@ -661,6 +692,8 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 ### verify
 `/verify [profile]`
 
+**Additional required permissions**: Manage Roles
+
 **Desription**: Links a user's Discord and forum accounts.
 
 **Scope**: Global
@@ -675,6 +708,8 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 
 ### whois
 `/whois <user>`
+
+**Additional required permissions**: None
 
 **Description**: Returns the pair to a passed Discord or forum account
 
@@ -691,6 +726,8 @@ Looks up a provided user and returns their associated Discord or forum account. 
 
 ### wiki
 `/wiki`
+
+**Additional required permissions**: None
 
 **Description**: Posts a link to this page
 
@@ -709,3 +746,7 @@ Although not a command, another primary feature of the bot is to monitor the RMT
 ## C&C Monitoring
 
 Chatot also tracks the C&C progress of threads posted in the relevant subforums. It does this by monitoring the thread titles and prefixes for changes. The bot will look for text such as `QC/GP #/#` or the thread prefix to determine what stage the thread is in. The exact format is flexible, although the QC/GP indicator should come before the numbers. In the case of OMs or past-gen analyses, the title/prefix is also used to determine the applicable generation or meta, as appropriate. Any of the standard abbrevations for the gen can be used (i.e. ORAS, BW, Gen 5, ss, etc). Note that the bot periodically checks for updates, so alerts may not be immediate.
+
+## CA Monitoring
+
+Chatot tracks the progress of Custom Avatar (CA) submissions. When a submission moves to the QC stage, the spriters are tagged in the Smeargle Studio discord with a link to the thread and the attached sprite image. This functionality does not have an associated command.
