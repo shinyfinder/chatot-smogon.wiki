@@ -37,6 +37,7 @@
         * [role](./Commands#role)
         * [servers](./Commands#servers)
         * [sprite](./Commands#sprite)
+        * [sticky](./Commands#sticky)
         * [synccc](./Commands#synccc)
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
