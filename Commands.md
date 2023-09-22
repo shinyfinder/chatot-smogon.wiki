@@ -106,7 +106,7 @@ When selecting a user, the client will prompt with a selection of users within t
 
 `edits`: Whether to log message edits in the server.
 
-`/config logging scope` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, mod deletions are logged and message edits are ignored.
+`/config logging scope` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, self deletions and edits are ignored (mod deletions are tracked by default), even if the chantype would allow them to show up. These features are only logged when enabled via this command.
 
 -- 
 
@@ -389,7 +389,7 @@ Possible logged actions are:
 - Message delete (self and/or mod)
 - Message edit
 
-This command is used to toggle logging to a specific text-based channel. Once logging to a channel is enabled, preferences can be set using the [/config logging]((./Commands#config)) subcommands. You are allowed any number of logging channels within a server. When selecting a channel to be used for logging, you may also specify a type to be used (see [/config logging chantype](./Commands#config-logging-chantype) for more details). If no `type` is provided, it defaults to 'All.'
+This command is used to toggle logging to a specific text-based channel. Once logging to a channel is enabled, preferences can be set using the [/config logging scope](./Commands#config-logging-scope) and [/config logging chantype](./Commands#config-logging-chantype) subcommands. You are allowed any number of logging channels within a server. When selecting a channel to be used for logging, you may also specify a type to be used (see [/config logging chantype](./Commands#config-logging-chantype) for more details). If no `type` is provided, it defaults to 'All.' By default, self deletions and edits are not tracked and must be manually turned on with `/config logging scope`.
 
 
 ---
