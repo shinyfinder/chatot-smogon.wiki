@@ -4,7 +4,7 @@ In the following list of commands, <> denote required fields while [] denote opt
 
 Chatot relies on slash commands. If you aren't familiar with them, slash commands are integrated into your Discord clients and can be accessed at any time by using the '/' key. Once you select a command, Discord will prompt you for the required information and give you a list of optional fields. You can either click on them or hit tab/arrow keys to navigate through them (I haven't tried it on mobile, but I imagine it's pretty straightforward). Tab is your friend. It will take a little bit of time to get used to them if you aren't already, but I'm sure you'll find they offer many QoL improvements over the prefix system.
 
-If you don't see a command listed when you type '/', you don't have permissions to use it. See the[Command permissions](.//Management#command-permissions) section on instructions on changing permissions for each command.
+If you don't see a command listed when you type '/', you don't have permissions to use it. See the [Command permissions](.//Management#command-permissions) section for instructions on changing permissions for each command.
 
 ---
 
@@ -47,6 +47,18 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 `dm`: Message to be sent to the user. The assumed syntax is
 
 > You have been banned from [guild name] for the following reason: 
+
+---
+
+
+### bulkdelete
+`/bulkdelete <channel> <number>`
+
+`channel`: The channel to delete messages from
+
+`number`: How many messages to delete
+
+This command deletes the specified number of messages from the specified channel. Messages must be newer than 2 weeks. This is currently a dev-only command, useful in triggering the bulkMessageDelete event.
 
 ---
 
@@ -328,6 +340,25 @@ This command is only usable in the main Discord server by Senior Staff.
 
 ---
 
+### gunban
+`/gunban <user> [reason]`
+
+**Additional required permissions**: Ban user
+
+**Description**: Unbans the specified user from every server the bot is in, keeping in place separate bans
+
+**Scope**: Guild
+
+**Minimum permissions to use**: Admin
+
+`user`: Username (id) of the person to ban
+
+`reason`: Optional reason for the audit log/modlog embed. Defaults to 'Unbanned from forums'
+
+This command essentially undoes a global ban done with the `/gban` subcommands. Bans in servers that were not done with `/gban` are left in place; in other words, if a user was banned in a server before they were gbanned, the ban is not lifted in that server. Note that unlike `/gban`, a confirmation message is not required. The timestamps and reasonings from the modlog are used in determining which bans were global.
+
+---
+
 ### keepalive
 ```
 /keepalive on
@@ -427,6 +458,12 @@ Logged actions are:
 **Scope**: Global
 
 **Minimum permissions to use**: None (usable to everyone)
+
+---
+
+### popgban
+
+Populates the database of global bans by pulling the bans from the dev server. This is currently a dev-only command.
 
 ---
 

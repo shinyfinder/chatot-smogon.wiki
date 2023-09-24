@@ -23,6 +23,7 @@
         * [fc](./Commands#fc)
         * [find](./Commands#find)
         * [gban](./Commands#gban)
+        * [gunban](./Commands#gunban)
         * [keepalive](./Commands#keepalive)
         * [kick](./Commands#kick)
         * [logging](./Commands#logging)
