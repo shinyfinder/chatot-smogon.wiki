@@ -486,6 +486,7 @@ This command has a 10 second cooldown, per server.
 ```
 /rater add <generation> <meta> <user>
 /rater remove <generation> <meta> <user>
+/rater removeall <user>
 /rater list all
 /rater list meta <geeneration> <meta>
 ```
@@ -503,7 +504,7 @@ This command has a 10 second cooldown, per server.
 
 `user`: Username (id) of the rater
 
-Add and remove are self evident. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
+Add and remove are self evident. `removeall` removes a rater from every meta they are listed under. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
 
 ---
 
