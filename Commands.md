@@ -398,6 +398,39 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 ---
 
+
+
+### livetour
+```
+/livetour create <title> <duration>
+/livetour extend <post> <duration>
+/livetour close <post>
+```
+
+**Additional required permissions**: Add Reaction
+
+**Description**: Manages live tour signups
+
+**Scope**: Guild
+
+**Minimum permissions to use**: Admin
+
+`title`: Name for the live tour. Used as the embed title
+
+`duration`: How long (in minutes) signups are open or extended
+
+`post`: Message link to or id of the signup post
+
+This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored.
+
+In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided number of minutes. Users may provide a link to the signup post (right click > Copy Message Link) or the message id of the signup post (requires dev mode to be enabled; right click > Copy Message ID).
+
+Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
+
+---
+
+
+
 ### logging
 ```
 /logging enable <channel> [type]
@@ -490,6 +523,7 @@ This command has a 10 second cooldown, per server.
 /rater list all
 /rater list meta <geeneration> <meta>
 ```
+
 **Additional required permissions**: Send embeds, add reaction, manage messages, send messages in threads
 
 **Description**: Manages the database of RMT raters
@@ -505,6 +539,28 @@ This command has a 10 second cooldown, per server.
 `user`: Username (id) of the rater
 
 Add and remove are self evident. `removeall` removes a rater from every meta they are listed under. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
+
+
+
+---
+
+### reactors
+`Context menu > Apps > reactors`
+
+**Additional required permissions**: None
+
+**Description**: Outputs a list of unique usernames who reacted to the post
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban Members
+
+This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > reactors. A code block containing a list of unique usernames who reacted to the message will be (ephemerally) printed to the chat. Messages that are too long will be truncated, resulting in partial or missing usernames. For a full list of names in those cases, use the Discord client to view the reactions (right click > View Reactions). Reactions from the bot are automatically ignored.
+
+---
+
+
+
 
 ---
 
@@ -666,29 +722,6 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 
 ---
 
-### sticky
-
-**Additional required permissions**: Manage Messages
-
-**Description**: Sets a pin to be kept at the top of the pin list
-
-**Scope**: Global
-
-**Minimum permissions to use**: Manage Messages
-
-This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > (un)sticky. Stickying a message will keep it at the top of the pins list even if other messages are subsequently pinned in the channel. Running the command again on the message will restore the default Discord functionality (newest pins on top). This command operates under the following interactions:
-
-| Message is...  | Action |
-| ------------- | ------------- |
-| Not pinned + not stickied | Pins the message and keeps it at the top |
-| Pinned + not stickied | Moves the pin to the top (if necessary) and keeps it there |
-| Pinned + stickied | No longer keeps the message at the top (restores default functionality) |
-| Manually unpinned + stickied | Message is unpinned and no longer kept at the top if re-pinned (restores default functionality) |
-
-Only 1 message is allowed to be stickied per channel; if a new message is stickied, the functionality will transfer to the new message (the old message will not be unpinned and must be done so manually). The bot will automatically delete the system pinned message alert.
-
----
-
 
 ### synccc
 `/synccc`
@@ -746,6 +779,34 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 `format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
 
 Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
+
+
+
+---
+
+### (un)sticky
+`Context Menu > Apps > (un)sticky`
+
+**Additional required permissions**: Manage Messages
+
+**Description**: Sets a pin to be kept at the top of the pin list
+
+**Scope**: Global
+
+**Minimum permissions to use**: Manage Messages
+
+This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > (un)sticky. Stickying a message will keep it at the top of the pins list even if other messages are subsequently pinned in the channel. Running the command again on the message will restore the default Discord functionality (newest pins on top). This command operates under the following interactions:
+
+| Message is...  | Action |
+| ------------- | ------------- |
+| Not pinned + not stickied | Pins the message and keeps it at the top |
+| Pinned + not stickied | Moves the pin to the top (if necessary) and keeps it there |
+| Pinned + stickied | No longer keeps the message at the top (restores default functionality) |
+| Manually unpinned + stickied | Message is unpinned and no longer kept at the top if re-pinned (restores default functionality) |
+
+Only 1 message is allowed to be stickied per channel; if a new message is stickied, the functionality will transfer to the new message (the old message will not be unpinned and must be done so manually). The bot will automatically delete the system pinned message alert.
+
+
 
 ---
 
