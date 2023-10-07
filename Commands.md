@@ -421,7 +421,9 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 `post`: Message link to or id of the signup post
 
-This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored.
+This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored. Here is an example of the input/output:
+
+![Livetour create example](./images/livetour_create.PNG)
 
 In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided number of minutes. Users may provide a link to the signup post (right click > Copy Message Link) or the message id of the signup post (requires dev mode to be enabled; right click > Copy Message ID).
 
