@@ -690,7 +690,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 ---
 
 ### servers
-`/servers`
+`/servers [name]`
 
 **Additional required permissions**: None
 
@@ -700,11 +700,15 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Minimum permissions to use**: Ban members
 
+`name`: Name (or id) of the server to query. Bot must be in it
+
+Lists the names of the servers in alphabetical order and the total server count. If a server name or id is provided to `name`, the server name, id, and owner profile is returned.
+
 ---
 
 
 ### sprite
-`/sprite <pokemon> [gen] [shiny]`
+`/sprite <pokemon> [shiny] [home] [gen]`
 
 **Additional required permissions**: None
 
@@ -716,27 +720,29 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 `pokemon`: The name of the Pokemon
 
+`home`: Boolean to use the HOME sprites. Default false.
+
 `gen`: The gen number to retrieve the sprite for
 
-`shiny`: Boolean for retrieving shiny sprites
+`shiny`: Boolean for retrieving shiny sprites. Default false.
 
-If no gen is provided, the lastest available is used. Regular sprites are pulled from the SmogDex; shiny sprites are pulled from the PS sprite repository.
+If no gen is provided, the lastest available is used. Regular sprites are pulled from the SmogDex; shiny sprites are pulled from the PS sprite or [chatot-assets](https://github.com/shinyfinder/chatot-assets) repositories.
 
 ---
 
 
-### synccc
-`/synccc`
+### syncdb
+`/syncdb <scope>`
 
 **Additional required permissions**: None
 
-**Description**: Syncs the ccstatus database
+**Description**: Rebases the C&C or Custom Avatar caches by polling all threads in the relevant subforums
 
 **Scope**: Guild (Dev command)
 
 **Minimum permissions to use**: Admin
 
-Resyncs the C&C status database by doing a full dump of the C&C forums. 
+`scope`: Which database to resync (options are C&C or Custom Avatar)
 
 
 ---

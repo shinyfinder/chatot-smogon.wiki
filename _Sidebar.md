@@ -40,7 +40,7 @@
         * [role](./Commands#role)
         * [servers](./Commands#servers)
         * [sprite](./Commands#sprite)
-        * [synccc](./Commands#synccc)
+        * [syncdb](./Commands#syncdb)
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
         * [(un)sticky](./Commands#(un)sticky)
