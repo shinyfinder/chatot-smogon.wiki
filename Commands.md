@@ -417,7 +417,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 `gen`: Generation number to check. Default: latest
 
-Checks whether a move is in a Pokemon's learnset and returns the methods by which it learns it in the provided gen. If no gen is provided
+Checks whether a move is in a Pokemon's learnset and returns the methods by which it learns it in the provided gen. If no gen is provided, the latest generation is used. By default, NatDex is supported, meaning learnsets may be returned for Pokemon not currently available in the gen. 
 
 ---
 
