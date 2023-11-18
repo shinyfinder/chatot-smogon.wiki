@@ -26,6 +26,7 @@
         * [gunban](./Commands#gunban)
         * [keepalive](./Commands#keepalive)
         * [kick](./Commands#kick)
+        * [learn](./Commands#learn)
         * [livetour](./Commands#livetour)
         * [logging](./Commands#logging)
         * [modlog](./Commands#modlog)

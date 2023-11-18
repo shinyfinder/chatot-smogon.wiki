@@ -398,6 +398,29 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 ---
 
+---
+
+### learn
+`/learn <pokemon> <move> [gen]`
+
+**Additional required permissions**: None
+
+**Description**: Checks whether and how a Pokemon learns a move
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`pokemon`: Name of the pokemon
+
+`move`: Name of the move
+
+`gen`: Generation number to check. Default: latest
+
+Checks whether a move is in a Pokemon's learnset and returns the methods by which it learns it in the provided gen. If no gen is provided
+
+---
+
 
 
 ### livetour
