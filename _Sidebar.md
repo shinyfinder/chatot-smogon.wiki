@@ -20,6 +20,7 @@
         * [custom](./Commands#custom)
         * [dex](./Commands#dex)
         * [directory](./Commands#directory)
+        * [dt](./Commands#dt)
         * [fc](./Commands#fc)
         * [find](./Commands#find)
         * [gban](./Commands#gban)

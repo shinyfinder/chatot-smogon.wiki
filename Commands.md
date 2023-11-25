@@ -254,6 +254,25 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 ---
 
+### dt
+`/dt <name> [gen]`
+
+**Additional required permissions**: None
+
+**Description**: Lists detailed information about the provided Pokemon/nature/item/ability/etc
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+`name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves
+
+`gen`: Generation number to check. Default: latest
+
+Uses the information contained in the SmogDex to give detailed information on the provided query. Additional information is used from the PS GitHub where needed. By default, the latest gen is used if none is provided.
+
+---
+
 
 ### fc
 ```
