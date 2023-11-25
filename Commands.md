@@ -265,7 +265,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Minimum permissions to use**: None (usable to everyone)
 
-`name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves
+`name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves, and types
 
 `gen`: Generation number to check. Default: latest
 
