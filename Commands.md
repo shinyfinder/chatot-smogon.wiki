@@ -172,6 +172,17 @@ This command is used to subscribe to C&C status updates of threads posted on the
 
 To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True. Similarly, all tracking can be removed from the server by setting the `removeall` flag to true.
 
+--
+
+#### config tickets
+`threadchan`: Parent channel for button and private threads
+
+`staff`: The staff role to be pinged/added to the private thread
+
+This command creates a permanent button that users can click to create a private thread with server mods. An embed + button is posted in the provided channel. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. There is a 10 minute timeout for them to submit their response. Once the form is submitted, a private thread is created off of the provided channel (the channel with the button), accessible only to the user who clicked the button, the bot, and the mods. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!**
+
+If you wish to turn off this feature, simply delete the bot's message containing the button. Only 1 active button is allowed per server; subsequent calls to this command will result in a new embed + button being posted to the provided channel and the original button being rendered innactive. Any innactive buttons can be safely deleted.
+
 ---
 
 ### convert
