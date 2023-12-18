@@ -84,9 +84,10 @@ When selecting a user, the client will prompt with a selection of users within t
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
 /config cc <channel> <tier> <gen> [role] [stage] [cooldown] [remove] [removeall]
+/config tickets <threadchan> <staff>
 ```
 
-**Additional required permissions**: None
+**Additional required permissions**: Create Private Threads (tickets only), Send Messages in Threads (tickets only)
 
 **Description**: Configures server specifications for various commands
 
