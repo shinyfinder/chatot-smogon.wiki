@@ -84,7 +84,7 @@ When selecting a user, the client will prompt with a selection of users within t
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
 /config cc <channel> <tier> <gen> [role] [stage] [cooldown] [remove] [removeall]
-/config tickets <threadchan> <staff> [staff2] [staff3]
+/config tickets <threadchan> [logchan] [staff] [staff2] [staff3]
 ```
 
 **Additional required permissions**: Create Private Threads (tickets only), Send Messages in Threads (tickets only)
@@ -178,13 +178,15 @@ To stop receiving alerts for a specific combination, enter the relevant info and
 #### config tickets
 `threadchan`: Parent channel for button and private threads
 
+`logchan`: Channel for logging new thread creation alerts
+
 `staff`: The staff role to be pinged/added to the private thread
 
 `staff2`: Optional: Additional staff role to be pinged/added to the private thread
 
 `staff3`: Optional: Additional staff role to be pinged/added to the private thread
 
-This command creates a permanent button that users can click to create a private thread with server mods. An embed + button is posted in the provided channel. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. There is a 10 minute timeout for them to submit their response. Once the form is submitted, a private thread is created off of the provided channel (the channel with the button), accessible only to the user who clicked the button, the bot, and the mods. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!**
+This command creates a permanent button that users can click to create a private thread with server mods. An embed + button is posted in the provided channel. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. There is a 10 minute timeout for them to submit their response. Once the form is submitted, a private thread is created off of the provided channel (the channel with the button), accessible only to the user who clicked the button, the bot, and the mods. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!** Providing a channel to the `logchan` field will send an alert to the channel with the username of the submitter and link to the thread when a new thread is opened.
 
 If you wish to turn off this feature, simply delete the bot's message containing the button. Only 1 active button is allowed per server; subsequent calls to this command will result in a new embed + button being posted to the provided channel and the original button being rendered innactive. Any innactive buttons can be safely deleted.
 
