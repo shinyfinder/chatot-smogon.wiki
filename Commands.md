@@ -571,7 +571,7 @@ Populates the database of global bans by pulling the bans from the dev server. T
 
 **Description**: Posts a random picture of the goodest of boys, Rex
 
-**Scope**: Guild
+**Scope**: Global
 
 **Minimum permissions to use**: Admin
 
@@ -581,11 +581,11 @@ This command has a 10 second cooldown, per server.
 
 ### rater
 ```
-/rater add <generation> <meta> <user>
-/rater remove <generation> <meta> <user>
+/rater add <meta> <user> [generation]
+/rater remove <meta> <user> [generation]
 /rater removeall <user>
 /rater list all
-/rater list meta <geeneration> <meta>
+/rater list meta <meta> [generation]
 ```
 
 **Additional required permissions**: Send embeds, add reaction, manage messages, send messages in threads
@@ -596,7 +596,7 @@ This command has a 10 second cooldown, per server.
 
 **Minimum permissions to use**: Manage Roles
 
-`generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex)
+`generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex). If omitted, the latest is used.
 
 `meta`: Tier which the user raters teams for (i.e. OU, UU, NatDex, etc)
 
