@@ -15,7 +15,7 @@ This data, in whole or in part, is collected in the following cases:
 * You store your Friend Codes into the database
 * You verify your Discord account by linking your Smogon profile in select Smogon Discord servers.
 
-Each case requires user action to initiate, whether by initiating a command yourself or server staff taking action on behalf of or against your account, in accordance with normal Discord operations. You can read more about Chatot's commands on [this page](./Commands.md). All data is collected and used via permitted usage of the official Discord API. All user data about your account given to Chatot during operation, even if not stored, is available in the [Discord API documentation](https://discord.com/developers/docs/resources/user#user-object-user-structure). Any personal information sent to Chatot and not outlined above is lost upon command completion.
+Each case requires user action to initiate, whether by initiating a command yourself or server staff taking action on behalf of or against your account, in accordance with normal Discord operations. You can read more about Chatot's commands on [this page](./Commands.md). All data is collected and used via permitted usage of the official Discord API. All user data about your account given to Chatot during operation, even if not stored, is available in the [Discord API documentation](https://discord.com/developers/docs/resources/user#user-object-user-structure). Any personal information sent to Chatot and not outlined above is lost upon command completion; Chatot does not have access to your email information.
 
 ## How your personal information is used
 
