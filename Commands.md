@@ -247,6 +247,25 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 ---
 
+### deletemydata
+`/deletemydata`
+
+**Additional required permissions**: None
+
+**Desription**: Deletes all instances of your personal information from Chatot's databases
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+This action will delete all instances of your data from the databases. Before confirming, please note:
+* Any preferences and information you've previously provided will be lost.
+* Deletion of your data may break some of Chatot's functionality for you and, if you were previously globally banned, may render you unable to be globally unbanned from select Smogon servers using Chatot.
+* This will not lift any existing punishments on your account.
+* Preferences and information can be provided again by running the appropriate commands.
+
+---
+
 ### dex
 `/dex <pokemon> [gen] [format]`
 

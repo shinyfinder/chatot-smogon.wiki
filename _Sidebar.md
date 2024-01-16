@@ -18,6 +18,7 @@
         * [config](./Commands#config)
         * [convert](./Commands#convert)
         * [custom](./Commands#custom)
+        * [deletemydata](./Commands#deletemydata)
         * [dex](./Commands#dex)
         * [directory](./Commands#directory)
         * [dt](./Commands#dt)
