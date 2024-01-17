@@ -60,3 +60,4 @@
     * [Utilizing Chatot](./Working%20with%20Chatot#utilizing-chatot)
     * [TLDR](./Working%20with%20Chatot#tldr)
 1. [Resources](./Resources)
+1. [Privacy Policy](./Privacy%20Policy.md)
