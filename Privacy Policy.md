@@ -18,7 +18,7 @@ This data, in whole or in part, is collected in the following cases:
 
 All data is accessed and used via permitted usage of the official Discord API. All possible user data given to Chatot during operation, even if not stored, is available in the [Discord API documentation](https://discord.com/developers/docs/resources/user#user-object-user-structure). Any personal information sent to Chatot and not outlined above is lost upon command completion. Chatot does not have access to your email information; Chatot does not store any personally identifiable information. 
 
-## How your personal information is used
+## How your data is used
 
 Data is securely stored in a database when required for Chatot to operate. Data storage is minimized and does not unnecessarily store your information. Your information is never shared with or accessible to third parties, and only provided to Discord when required in accordance with their API.
 
