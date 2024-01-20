@@ -3,7 +3,7 @@ Chatot ("bot") operates under accordance with the [Discord Developer Terms of Se
 
 ## Collected data
 
-The following data may be securely saved to a database outside of Discord (henceforth, "stored") when required to carry out its functions, all of which are outlined on the [Commands page](./Commands):
+The following user data may be securely saved to a database outside of Discord (henceforth, "stored") when required to carry out its functions, all of which are outlined on the [Commands page](./Commands):
 
 * Discord User ID (numeric account identifier)
 * Smogon.com forum User ID (numeric account identifier)
@@ -50,7 +50,7 @@ In order to prevent unauthorized access or disclosure, suitable measures and pro
 
 ## Requesting deletion of your data
 
-In most cases of stored information, the commands already provide a way for you to remove your information without requesting a deletion. Please refer to the [command documentation](./Commands.md) before taking any action. Further, as described above, your data may be automatically deleted after a short period if you leave the server or the bot is removed from it, in which case no further action from you is required.
+In most cases of stored information, the commands already provide a way for you to remove your information without requesting a deletion. Please refer to the [command documentation](./Commands.md) before taking any action. Further, as described above, your data may be automatically deleted after a short period if you leave the server or the bot is removed from it, in which case no further action from you may be required.
 
 You may delete your stored data at any time by running the [appropriate command](./Commands#deletemydata), upon completion of which your data is immediately deleted in accordance with these terms. If you do not have access to the command within a server, you may request access to the command from relevant server staff. If you are not in a server with Chatot and cannot gain access to one, you may request data deletion by contacting the owner ([Email](mailto:chris@monsan.to) | [GitHub](https://github.com/monsanto)). By contacting the owner directly, you may be required to provide proof of account ownership. Please allow up to 30 days in those cases.
 
