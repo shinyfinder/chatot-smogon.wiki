@@ -265,6 +265,8 @@ Before confirming, please note:
 * This will not lift any existing punishments on your account.
 * Preferences and information can be provided again by running the appropriate commands.
 
+Users are prompted with a confirmation message before continuing.
+
 ---
 
 ### dex
@@ -909,7 +911,7 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 
 **Minimum permissions to use**: None (usable to everyone)
 
-Removes the link between a user's Discord and Smogon forum profiles. This will also reset their verified status in all servers that use Chatot for verification (i.e. roles that are removed upon verification will be reapplied; roles that are added to verified users will be removed). Upon reverification with `/verify`, your status will be restored within that server only. You will either need to leave any other server that uses verification and rejoin to be granted access, or run the verify command in those servers as well.
+Removes the link between a user's Discord and Smogon forum profiles. This will also reset their verified status in all servers that use Chatot for verification (i.e. roles that are removed upon verification will be reapplied; roles that are added to verified users will be removed). Upon reverification with `/verify`, your status will be restored within that server only. You will either need to leave any other server that uses verification and rejoin to be granted access, or run the verify command in those servers as well. Users are prompted with a confirmation message upon running the command.
 
 ---
 
