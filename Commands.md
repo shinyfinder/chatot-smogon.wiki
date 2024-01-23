@@ -252,15 +252,16 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Additional required permissions**: None
 
-**Desription**: Deletes all instances of your personal information from Chatot's databases
+**Desription**: Deletes all instances of your personal information from Chatot's databases in accordance with the privacy policy
 
 **Scope**: Global
 
 **Minimum permissions to use**: None (usable to everyone)
 
-This action will delete all instances of your data from the databases. Before confirming, please note:
+Before confirming, please note:
 * Any preferences and information you've previously provided will be lost.
-* Deletion of your data may break some of Chatot's functionality for you and, if you were previously globally banned, may render you unable to be globally unbanned from select Smogon servers using Chatot.
+* Deletion of your data may break some of Chatot's functionality for you.
+* You will be rendered unverified in any servers that use Chatot for Smogon verification, meaning you may lose access to your messages and participation in the server until you reverify.
 * This will not lift any existing punishments on your account.
 * Preferences and information can be provided again by running the appropriate commands.
 
@@ -895,7 +896,20 @@ This is a message context menu command. To access, right click (long press on mo
 
 Only 1 message is allowed to be stickied per channel; if a new message is stickied, the functionality will transfer to the new message (the old message will not be unpinned and must be done so manually). The bot will automatically delete the system pinned message alert.
 
+---
 
+### unverify
+`/unverify`
+
+**Additional required permissions**: None
+
+**Desription**: Unlinks a user's Discord and forum accounts.
+
+**Scope**: Global
+
+**Minimum permissions to use**: None (usable to everyone)
+
+Removes the link between a user's Discord and Smogon forum profiles. This will also reset their verified status in all servers that use Chatot for verification (i.e. roles that are removed upon verification will be reapplied; roles that are added to verified users will be removed). Upon reverification with `/verify`, your status will be restored within that server only. You will either need to leave any other server that uses verification and rejoin to be granted access, or run the verify command in those servers as well.
 
 ---
 

@@ -47,6 +47,7 @@
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
         * [(un)sticky](./Commands#(un)sticky)
+        * [unverify](./Commands#unverify)
         * [verify](./Commands#verify)
         * [whois](./Commands#whois)
         * [wiki](./Commands#wiki)
