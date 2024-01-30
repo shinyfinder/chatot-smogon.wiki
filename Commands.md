@@ -369,6 +369,8 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 ```
 /gban user <user> [reason]
 /gban group
+/gban ignore <server>
+/gban unignore <server>
 ```
 
 **Additional required permissions**: Ban user
@@ -383,11 +385,13 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 
 `reason`: Optional reason for the audit log/modlog embed. Defaults to 'Banned from forums'
 
+`server`: Name (case insensitive) or id of the server to no longer/restore logging gban errors 
+
 This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' 
 
 When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs.
 
-For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a sbusequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post
+For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a sbusequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post something along the lines of
 
 > I have banned the user from every server I am in.
 
@@ -396,6 +400,8 @@ in the channel in which the command was initiated. If the bot was unable to ban 
 > I attempted to ban the provided id(s) from every server I am in, but there were some issues in some.
 
 If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted.
+
+Passing a server name or id to the ignore subcommand will hide any errors in that server from being reported; the bot will still try to ban a user from an ignored server. Passing the name/id to the unignore subcommand will restore the error reporting.
 
 This command is only usable in the main Discord server by Senior Staff.
 
