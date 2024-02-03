@@ -17,6 +17,7 @@ This data, in whole or in part, is collected and stored in the following cases:
 * You ask Chatot for a reminder
 * You store your Friend Codes into the database
 * You verify your Discord account by linking your Smogon profile in select Smogon Discord servers
+* You host a live tour
 
 All data, whether provided by you via a command or by Discord, is accessed and used via permitted usage of the official Discord API. All possible user data given to Chatot during operation, even if not stored, is available in the [Discord API documentation](https://discord.com/developers/docs/resources/user#user-object-user-structure). Any information sent to Chatot may be temporarily cached in RAM when required to carry out Chatot's functionality and respond to your commands. This information is lost when the bot is restarted and/or when the garbage collection script is run, and is only accessed when required to successfully complete Chatot's functions. Chatot does not have access to your email information, does not store any personally identifiable information, and does not unneccessarily access or process your data.
 
@@ -41,6 +42,8 @@ Data associated with reminders are stored until you cancel the reminders with th
 Data associated with storing friend codes is stored until no longer desired by you. You can request their removal through the appropriate command, deletion of your data, or upon leaving all servers where the command is available. Data is removed immediately if requested by a command, or removed automatically up to 48 hours after your departure.
 
 IDs provided via the Discord-Smogon verification process are kept until no longer required by the Smogon admin team, server staff where verification is enabled, and the Smogon site owner; or you delete your data via the deletemydata or unverify commands. This link may be required to recheck your verification status at any time or, in extreme cases, envoke cross-site punishements as defined in the Discord servers' and/or Smogon's rules. This information is not automatically removed when you leave a server that requires verification due to the reasons stated previously. If you run the unverify command or request a deletion of your data, your information is immediately removed from the relevant database. However, you will be considered unverified in the servers that require verification and as a result may lose access to your messages and participation in that server until you re-link your accounts.
+
+Your User ID stored for live tours is kept until the tour is manually closed or, once signups have ended for the tour, the bot is restarted or the garbage collection script is run every 48 hours. Storage is required for as long as signups for the tour remain open so that you may be alerted of the signups once the signup period has ended.
 
 Any cached information is lost upon restarting Chatot, the garbage collection script is run, or is overwritten during normal operations.
 

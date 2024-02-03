@@ -492,8 +492,8 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 ### livetour
 ```
-/livetour create <title> <duration>
-/livetour extend <post> <duration>
+/livetour create <title> <duration> <units>
+/livetour extend <post> <duration> <units>
 /livetour close <post>
 ```
 
@@ -507,7 +507,9 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 `title`: Name for the live tour. Used as the embed title
 
-`duration`: How long (in minutes) signups are open or extended
+`duration`: How long signups are open or extended
+
+`units`: The time units of the duration
 
 `post`: Message link to or id of the signup post
 
@@ -515,9 +517,11 @@ This command is used to manage signups for a live tour within the main Smogon Di
 
 ![Livetour create example](./images/livetour_create.PNG)
 
-In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided number of minutes. Users may provide a link to the signup post (right click > Copy Message Link) or the message id of the signup post (requires dev mode to be enabled; right click > Copy Message ID).
+In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided duration, relative to the original close date. Users may provide a link to the signup post (right click > Copy Message Link) or the message id of the signup post (requires dev mode to be enabled; right click > Copy Message ID).
 
 Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
+
+Signups are currently soft limited to 2 weeks.
 
 ---
 
