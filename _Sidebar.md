@@ -62,3 +62,4 @@
     * [TLDR](./Working%20with%20Chatot#tldr)
 1. [Resources](./Resources)
 1. [Privacy Policy](./Privacy%20Policy)
+1. [Terms of Service](./Terms%20of%20Service)
