@@ -62,6 +62,15 @@ This command deletes the specified number of messages from the specified channel
 
 ---
 
+### channels
+`/channels <id>`
+
+`id`: The channel id
+
+Fetches a channel by its id. Currently a dev-only command.
+
+---
+
 ### checkgban
 `/checkgban <user>`
 
@@ -83,7 +92,9 @@ When selecting a user, the client will prompt with a selection of users within t
 /config logging scope [ignore] [unignore] [deletions] [edits]
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
-/config cc <channel> <tier> <gen> [role] [stage] [cooldown] [remove] [removeall]
+/config cc add <channel> <tier> <gen> [role] [stage] [cooldown] [tierprefix]
+/config cc remove <channel> <tier> <gen>
+/config cc removeall
 /config tickets <threadchan> [logchan] [staff] [staff2] [staff3]
 ```
 
@@ -152,12 +163,12 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 
 --
 
-#### config cc
+#### config cc add
 `channel`: Channel to receive alerts for updated C&C status
 
 `tier`: The tier associated with the channel that receives updates
 
-`gen`: The gen associated with the channel that receives updates. Expects an integer.
+`gen`: The gen associated with the channel that receives updates.
 
 `role`: Optional role to ping on update
 
@@ -165,13 +176,40 @@ Sets the default gen and/or format to use when printing an analysis with `/dex`.
 
 `cooldown`: Minimum time between alerts for QC progress.
 
-`remove`: Removes tracking of the provided info. Default 'False'.
-
-`removeall`: Removes tracking of all C&C within the server.
+`tierprefix`: Non-stage Smogon thread prefix used to distinguish between metas or gens.
 
 This command is used to subscribe to C&C status updates of threads posted on the Smogon forums. Because the GP bot handles GP updates, only QC progress and full C&C completion are monitored at this time. Optionally providing a role to the respective field will ping that role in the specified channel whenever there is an update in the provided stage. No pings are made when a thread progresses to GP ready. The minimum time between QC progress pings can be set by passing an integer value to `cooldown`. The allowable values range from 0-12 hours; the default is 0, meaning there is no cooldown between alerts.
 
-To stop receiving alerts for a specific combination, enter the relevant info and set the `remove` flag to True. Similarly, all tracking can be removed from the server by setting the `removeall` flag to true.
+For C&C forums that use a thread prefix to distinguish between different tiers (i.e. AAA, Inheritance, BH, etc in OMs) or gens (i.e. Gen 1, Gen 2, etc in Old Gens), please provide the respective thread prefix to the `tierprefix` field. Standard C&C stage thread prefixes, like QC or GP, are taken into account and do not need to be specified. 
+
+For example, a typical command for tracking Gen 9 AAA threads might look like:
+
+`/config cc add channel: #cc-int-test tier: almost-any-ability gen: sv tierprefix: AAA`
+
+For tracking old gens OU, you might use something like:
+
+`/config cc add channel: #cc-int-test tier: ou gen: xy tierprefix: Gen 6`
+
+And for current gen OU, it something like:
+
+`/config cc add channel: #cc-int-test tier: ou gen: sv`
+
+--
+
+#### config cc remove
+`channel`: Channel receiving alerts for updated C&C status
+
+`tier`: The tier associated with the channel that receives updates
+
+`gen`: The gen associated with the channel that receives updates.
+
+This command is used to stop tracking a specific meta in the specified channel. 
+
+--
+
+#### config cc removeall
+
+This command is used to turn off C&C tracking entirely in the server. 
 
 --
 
@@ -309,7 +347,7 @@ Users are prompted with a confirmation message before continuing.
 
 `name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves, and types
 
-`gen`: Generation number to check. Default: latest
+`gen`: Generation to check. Default: latest
 
 Uses the information contained in the SmogDex to give detailed information on the provided query. Additional information is used from the PS GitHub where needed. By default, the latest gen is used if none is provided.
 
@@ -482,7 +520,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 `move`: Name of the move
 
-`gen`: Generation number to check. Default: latest
+`gen`: Generation to check. Default: latest
 
 Checks whether a move is in a Pokemon's learnset and returns the methods by which it learns it in the provided gen. If no gen is provided, the latest generation is used. By default, NatDex is supported, meaning learnsets may be returned for Pokemon not currently available in the gen. 
 
@@ -628,6 +666,8 @@ This command has a 10 second cooldown, per server.
 
 **Minimum permissions to use**: Manage Roles
 
+#### 
+
 `generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex). If omitted, the latest is used.
 
 `meta`: Tier which the user raters teams for (i.e. OU, UU, NatDex, etc)
@@ -720,15 +760,23 @@ Note that the times sent are the minimum times after which you will be reminded.
 ---
 
 ### rmt
-`/rmt <start> <end>`
+```
+/rmt linecount <start> <end>
+/rmt channel add <channel> <meta>
+/rmt channel remove <channel> [meta]
+```
 
 **Additional required permissions**: Attach files
 
-**Description**: Dumps the linecounts of users with the Competitive Helper role over the specified time period
+**Description**: Dumps the linecounts of users with the Competitive Helper role over the specified time period and manages the channels tracked for new RMTs
 
 **Scope**: Guild
 
 **Minimum permissions to use**: Ban members
+
+--
+
+#### rmt linecount
 
 `start`: Beggining timestamp to search over
 
@@ -736,6 +784,25 @@ Note that the times sent are the minimum times after which you will be reminded.
 
 Linecounts and average character counts are summed across all of the RMT channels over the time period specified. A varity of (US) date formats are accepted , but something like `Jan 1 2022` will always work. The provided days are inclusive: the range searched is 00:00:00 on `start` through 23:59:59 on `end` using the timezone of the server the bot is hosted on (EST/EDT).
 
+--
+
+#### rmt channel add
+
+`channel`: The channel (id) to track RMTs
+
+`meta`: The tier to track new RMTs for within the provided channel
+
+Adds a channel to the database to be tracked for RMTs. Channels must be setup for tracking before raters can be alerted within in or linecounts can be retrieved from it. The syntax for `meta` matches that used by PS.
+
+--
+
+#### rmt channel remove
+
+`channel`: The channel (id) tracking RMTs
+
+`meta`: The being tracked in the provided channel
+
+If a `meta` is provided, new RMTs for that meta will no longer be tracked within the provided channel. If no `meta` is provided, all tracking is turned off in that channel. Note that removing all metas from being tracked in a channel will remove it from the list of channels used to gather linecounts.
 
 ---
 
@@ -816,7 +883,7 @@ Lists the names of the servers in alphabetical order and the total server count.
 
 `home`: Boolean to use the HOME sprites. Default false.
 
-`gen`: The gen number to retrieve the sprite for
+`gen`: The gen to retrieve the sprite for
 
 `shiny`: Boolean for retrieving shiny sprites. Default false.
 
