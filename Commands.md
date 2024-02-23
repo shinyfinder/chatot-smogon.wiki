@@ -1005,12 +1005,15 @@ Removes the link between a user's Discord and Smogon forum profiles. This will a
 
 `profile`: URL to the user's Smogon forum profile.
 
-Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord tag in their Account Details > Identities page. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server.
+Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord username (the all-lowercase-unique-to-them one) in their Account Details > Identities page. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server.
 
 ---
 
 ### whois
-`/whois <user>`
+```
+/whois discord <user>
+/whois forum <user>
+```
 
 **Additional required permissions**: None
 
@@ -1020,9 +1023,13 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 
 **Minimum permissions to use**: Ban Members
 
-`user`: Discord id or Smogon forum profile URL/username
+`user`: Discord profile/id or Smogon forum profile URL/username
 
-Looks up a provided user and returns their associated Discord or forum account. Users should be looked up with their Discord user ids or their forum profile URL/exact username. Note that usernames are case sensitive.
+The `discord` subcommand is used to get a user's forum information given their discord profile or user id. Selecting a user's profile from the suggested options is only available if the user is in the server. Looking up the profile of users who are not currently in the server should be done via their Discord user id (ids can also be used if they are in the server). 
+
+The `forum` subcommand is used to get a user's Discord(s) given a link to their forum profile or their forum username. Note that username queries are case sensitive. Discord users do not need to be in the server for this command to work.
+
+To return data, users who are looked up with this command must first have linked their accounts with the `/verify` command.
 
 
 ---
