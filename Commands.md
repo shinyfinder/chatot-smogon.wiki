@@ -345,7 +345,7 @@ Users are prompted with a confirmation message before continuing.
 
 **Minimum permissions to use**: None (usable to everyone)
 
-`name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves, and types
+`name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves, formats, and types
 
 `gen`: Generation to check. Default: latest
 
