@@ -44,6 +44,7 @@
         * [servers](./Commands#servers)
         * [sprite](./Commands#sprite)
         * [syncdb](./Commands#syncdb)
+        * [tier](./Commands#tier)
         * [timeout](./Commands#timeout)
         * [timestamp](./Commands#timestamp)
         * [(un)sticky](./Commands#(un)sticky)
