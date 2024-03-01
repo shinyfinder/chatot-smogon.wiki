@@ -26,7 +26,7 @@ Your changes are automatically saved, so you may now click ESC in the upper righ
 Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
 
 <!-- ![Android open profile](./images/android_cog.png) -->
-<img src="./images/android_cog.png" width="30%" height="30%">
+<img src="./images/android_cog.png" width="50%" height="50%">
 
 In the upper right corner, click the cog to open your Settings.
 
