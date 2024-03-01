@@ -10,36 +10,35 @@ Before proceeding, enable developer mode within Discord. The primary thing this 
 
 ### Desktop
 
-> In the bottom left corner of the client, click the gear icon to open your User Settings
+In the bottom left corner of the client, click the gear icon to open your User Settings
 
 ![Desktop user settings](./images/desktop_cog.PNG)
 
-> Scroll down a bit on the left sidebar and click Advanced. Then click the toggle to enable Developer Mode.
+Scroll down a bit on the left sidebar and click Advanced. Then click the toggle to enable Developer Mode.
 
-<img src="./images/desktop_advanced_settings.png" width = "40%" height="40%">
+![Desktop user settings](./images/desktop_advanced_settings.png)
 
-> Your changes are automatically saved, so you may now click ESC in the upper right to return to chatting.
+Your changes are automatically saved, so you may now click ESC in the upper right to return to chatting.
 
 ### Mobile (Android)
 
-> Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
+Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
 
-<img src="./images/android_cog.png" width = "25%" height="25%">
+![Android open profile](./images/android_cog.png)
 
+In the upper right corner, click the cog to open your Settings.
 
-> In the upper right corner, click the cog to open your Settings.
+![Android user settings](./images/android_user_settings.png)
 
-<img src="./images/android_user_settings.png" width = "10%" height="10%">
+Scroll down a bit until you find Advanced. Click it to open the Advanced settings.
 
-> Scroll down a bit until you find Advanced. Click it to open the Advanced settings.
+![Android advanced settings](./images/android_advanced.png)
 
-<img src="./images/android_advanced.png" width = "10%" height="10%">
+Toggle the option to enable Developer Mode.
 
-> Toggle the option to enable Developer Mode.
+![Android dev toggle](./images/android_toggle.png)
 
-<img src="./images/android_toggle.png" width = "10%" height="10%">
-
-> You may now click the back arrows in the upper left to go back to chatting.
+You may now click the back arrows in the upper left to go back to chatting.
 
 ### Copying IDs
 
@@ -67,7 +66,7 @@ Remember to hoist the Chatot role (drag it further up the list) within the Roles
 
 Command permissions work on an override system. Assuming you have the Manage Server permissions, you may tweak the bot's base permissions on the Server Settings > Integrations > click Manage next to Chatot screen. Henceforth, this screen will be referred to as Integrations > Chatot and is shown below.
 
-<img src="./images/IntegrationChatot.PNG" width = "40%" height="40%">
+![Chatot integration menu](./images/IntegrationChatot.PNG)
 
  
  By default, @everyone can use the commands everywhere. Overrides for these permissions can be set by clicking on the individual command from the Integrations > Chatot menu. The permissions set in the window that appears are applied *on top of* those set on the Integrations > Chatot page. Commands are coded with logical restrictions where possible. They can be viewed within Discord by clicking on the individual command. For example, the following screen appears when you click on the `/ban` command. 

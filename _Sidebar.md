@@ -55,6 +55,7 @@
     * [RMT Monitoring](./Commands#rmt-monitoring)
 1. [Working with Chatot](./Working%20with%20Chatot)
     * [What is Chatot](./Working%20with%20Chatot#what-is-chatot)
+    * [Enabling Developer Mode](./Working%20with%20Chatot.md#enabling-developer-mode)
     * [Inviting it to your server](./Working%20with%20Chatot#inviting-the-bot-to-your-server)
     * [Managing permissions](./Working%20with%20Chatot#managing-permissions)
         * [Bot permissions](./Working%20with%20Chatot#managing-chatots-permissions)
