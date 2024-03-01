@@ -4,6 +4,51 @@ While the other pages in this wiki provide technical insight into the bot, this 
 
 Chatot is a Discord bot created for and managed by the Smogon community. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you've probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added to your server, its commands will show up here as well.
 
+## Enabling Developer Mode
+
+Before proceeding, enable developer mode within Discord. The primary thing this does is enable you to copy IDs from within the client. These IDs will likely be required at some point or another (espically the user ID, which you may need to ban someone who's not currently in the server, for example), so turn it on now before doing anything else. Seriously, please do it.
+
+### Desktop
+
+> In the bottom left corner of the client, click the gear icon to open your User Settings
+
+![Desktop user settings](./images/desktop_cog.PNG)
+
+> Scroll down a bit on the left sidebar and click Advanced. Then click the toggle to enable Developer Mode.
+
+<img src="./images/desktop_advanced_settings.png" width = "40%" height="40%">
+
+> Your changes are automatically saved, so you may now click ESC in the upper right to return to chatting.
+
+### Mobile (Android)
+
+> Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
+
+<img src="./images/android_cog.png" width = "25%" height="25%">
+
+
+> In the upper right corner, click the cog to open your Settings.
+
+<img src="./images/android_user_settings.png" width = "10%" height="10%">
+
+> Scroll down a bit until you find Advanced. Click it to open the Advanced settings.
+
+<img src="./images/android_advanced.png" width = "10%" height="10%">
+
+> Toggle the option to enable Developer Mode.
+
+<img src="./images/android_toggle.png" width = "10%" height="10%">
+
+> You may now click the back arrows in the upper left to go back to chatting.
+
+### Copying IDs
+
+You're now able to copy IDs! On desktop, right click on an object (user, message, server icon, channel, etc) and select the menu option to "Copy [object] ID."
+
+On mobile, to grab the user's ID, open their profile by clicking on their profile picture. Then, press the 3 dots in the upper right corner to open a small menu. Select "Copy User ID." Nessage and channel IDs can be obtained by long pressing on the object to open the menu where you can choose to copy the ID. To get a server ID, long press the server icon then go to More Options. Scroll to the bottom and click "Copy Server ID."
+
+In addition to making your life easier while using Chatot, you can now quickly link to a user's profile even if they aren't in the server. To do so enter `<@id>` into the chat, where 'id' is replaced with the ID you copied (you need the @ symbol still).
+
 ## Inviting the bot to your server
 
 To invite Chatot to a server, you must have the "Manage Server" permission flag in it. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=1375731838150&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server. The invite link comes pre-set with some core permissions, but these can be modified at any time within Discord after the bot has joined. Authorize the bot to join and it'll show up in your userlist. Alternatively, you can open the bot's user profile (left click on username, or right click > Profile) within Discord and click Add to Server. 
@@ -22,7 +67,8 @@ Remember to hoist the Chatot role (drag it further up the list) within the Roles
 
 Command permissions work on an override system. Assuming you have the Manage Server permissions, you may tweak the bot's base permissions on the Server Settings > Integrations > click Manage next to Chatot screen. Henceforth, this screen will be referred to as Integrations > Chatot and is shown below.
 
-![Integrations Chatot screen](./images/IntegrationChatot.PNG)
+<img src="./images/IntegrationChatot.PNG" width = "40%" height="40%">
+
  
  By default, @everyone can use the commands everywhere. Overrides for these permissions can be set by clicking on the individual command from the Integrations > Chatot menu. The permissions set in the window that appears are applied *on top of* those set on the Integrations > Chatot page. Commands are coded with logical restrictions where possible. They can be viewed within Discord by clicking on the individual command. For example, the following screen appears when you click on the `/ban` command. 
 
@@ -64,7 +110,8 @@ To begin, type `/` in the chat. This will bring up a list of commands that you c
 
 ## TLDR
 
+1. Enable developer mode within Discord
 1. Click the [invite link](./Working%20with%20Chatot#inviting-the-bot-to-your-server)
 1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
-1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list.
+1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list
 1. Use via `/`
