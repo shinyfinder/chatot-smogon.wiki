@@ -6,9 +6,9 @@ Chatot relies on slash commands. If you aren't familiar with them, slash command
 
 If you don't see a command listed when you type '/', you don't have permissions to use it. See the [Command permissions](./Management#command-permissions) section for instructions on changing permissions for each command.
 
-If you mod a server, it is highly recommended you [enable developer mode](./Working%20with%20Chatot.md#Enabling$20Developer%20Mode).
+If you mod a server, it is highly recommended you [enable developer mode](./User%20Guide#enabling-developer-mode).
 
----
+## Command list
 
 ### addemoji
 `/addemoji <url> <name>`

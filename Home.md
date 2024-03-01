@@ -6,6 +6,15 @@ Chatot is written in TypeScript (TS), an extension of JavaScript (JS), that allo
 
 At the moment, Chatot is hosted on the Smogon servers, so any changes to the actual bot will likely need to go through chaos. While you will likely never need to host a local copy of this bot, this wiki will guide you through the process of setting up and using Chatot.
 
-If you are just looking to invite it to your server, see [Working with Chatot](./Working%20with%20Chatot).
+## Users
 
-Let's begin.
+If you are just looking to invite it to your server, see the [getting started guide](./User%20Guide). A decription of Chatot's commands, their usage, and required permissions can be found on the [Commands page](./Commands).
+
+## Developers
+
+If you are looking to contribute to development, please checkout the [installation](./Installation) and [runtime](./Runtime%20and%20Code%20Management) pages. A helpful list of resources is also provided on the [respective page](./Resources).
+
+## Feedback
+
+If you notice any issues with the bot or have feedback as to its operation, please contact shinyfinder on Discord. Pull requests and opened issues on this GitHub repository are always welcome as well.
+
