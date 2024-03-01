@@ -26,22 +26,22 @@ Your changes are automatically saved, so you may now click ESC in the upper righ
 Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
 
 <!-- ![Android open profile](./images/android_cog.png) -->
-<img src="./images/android_cog.png" width="50%" height="50%">
+<img src="./images/android_cog.png" width="30%" height="30%">
 
 In the upper right corner, click the cog to open your Settings.
 
 <!-- ![Android user settings](./images/android_user_settings.png) -->
-<img src="./images/android_user_settings.png" width="50%" height="50%">
+<img src="./images/android_user_settings.png" width="30%" height="30%">
 
 Scroll down a bit until you find Advanced. Click it to open the Advanced settings.
 
 <!-- ![Android advanced settings](./images/android_advanced.png) -->
-<img src="./images/android_advanced.png" width="50%" height="50%">
+<img src="./images/android_advanced.png" width="30%" height="30%">
 
 Toggle the option to enable Developer Mode.
 
 <!-- ![Android dev toggle](./images/android_toggle.png) -->
-<img src="./images/android_toggle.png" width="50%" height="50%">
+<img src="./images/android_toggle.png" width="30%" height="30%">
 
 You may now click the back arrows in the upper left to go back to chatting.
 
