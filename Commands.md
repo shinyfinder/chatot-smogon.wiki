@@ -13,7 +13,7 @@ If you mod a server, it is highly recommended you [enable developer mode](./User
 ### addemoji
 `/addemoji <url> <name>`
 
-**Additional required permissions**: Manage emojis
+**Additional required permissions**: Create expressions
 
 **Description**: Adds an image to the server as an emoji under the specified name
 
@@ -923,9 +923,9 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 
 `name`: Name of the tier, using the Smogon Dex shorthand format (i.e. OU, NU, Almost Any Ability)
 
-`gen`: Then gen to retrieve. Default: latest.
+`gen`: Then gen to retrieve. Default: latest available
 
-An embed is posted to the channel in which the interaction is used. The embed contains a link to the requested tier page on the Dex as well as duplicating the resources on the Dex page. If no gen is provided, the current gen is used.
+An embed is posted to the channel in which the interaction is used. The embed contains a link to the requested tier page on the Dex as well as duplicating the resources on the Dex page. If no gen is provided, the latest gen the tier is available is used.
 
 ---
 
