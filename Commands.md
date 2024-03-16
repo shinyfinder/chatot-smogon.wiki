@@ -98,6 +98,12 @@ When selecting a user, the client will prompt with a selection of users within t
 /config cc remove <channel> <tier> <gen>
 /config cc removeall
 /config tickets <threadchan> [logchan] [staff] [staff2] [staff3]
+/config fun roles
+/config fun channels
+/config fun cooldown <seconds>
+/config fun exemptions
+/config fun allowance <flag>
+/config fun reset
 ```
 
 **Additional required permissions**: Create Private Threads (tickets only), Send Messages in Threads (tickets only)
@@ -231,6 +237,55 @@ This command creates a permanent button that users can click to create a private
 If you wish to turn off this feature, simply delete the bot's message containing the button. Only 1 active button is allowed per server; subsequent calls to this command will result in a new embed + button being posted to the provided channel and the original button being rendered innactive. Any innactive buttons can be safely deleted.
 
 If you notice that the thread is made and the bot tags the role, but staff is not getting the notification, ensure that either the staff role is taggable by anyone or the bot is granted the permission to tag any role.
+
+--
+
+#### config fun roles
+
+Sets up which roles are allowed to use Chatot's fun message reply functionality ("ty chatot," "hi chatot," "say hi to," etc functions). Running this command will prompt you with a dropdown where you can select up to 10 roles that are allowed to use these features. Once you select at least 1 role, clicking out side of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
+
+By default, Chatot will reply to all roles (i.e. everyone). 
+
+--
+
+#### config fun channels
+
+Sets up which channels are allowed to use Chatot's fun message reply functionality ("ty chatot," "hi chatot," "say hi to," etc functions). Running this command will prompt you with a dropdown where you can select up to 20 channels or channel groups that are allowed to use these features. Selecting a channel group will apply the settings to all channels within it. A channel group is the "folder" in your Discord server that can be used to group your channels together (i.e. staff, social, TEXT CHANNELS). Once at least 1 channel is selected, clicking outside of the menu will submit your chocies. Running this command multiple times will overwrite your previous selections.
+
+By default, Chatot will reply in all channels it has access.
+
+--
+
+#### config fun cooldown
+`seconds` The cooldown in seconds (integer value) between triggers of the fun message reply features. Range: 0-600 (10 minutes).
+
+This command sets the limit on how often the fun message reply features ("ty chatot," "hi chatot," "say hi to," etc functions) can be triggered. The cooldown is applied on a per-channel basis.
+
+By default, no cooldown is used.
+
+--
+
+#### config fun exemptions
+
+As with `/config fun roles`, running this command will prompt you with a dropdown where you can select up to 10 roles. These roles are exempt to any restrictions placed using the other `/config fun` subcommands. Once at least 1 role is selected, clicking outside of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
+
+By default, no roles are exempt.
+
+--
+
+#### config fun allowance
+`flag` Whether to allow the usage of the fun message reply features ("ty chatot," "hi chatot," "say hi to," etc functions)
+
+This command toggles Chatot's replies to the fun message reply features. Setting the flag to `False` will disable the features on a server-wide level. This setting ignores all other settings and exemptions, so turning it off will turn it off completely in the server.
+
+By default, the features are on.
+
+--
+
+#### config fun reset
+
+This command resets the fun configuration to its default values for the server. See the other `/config fun` subcommand descriptions for these values.
+
 
 ---
 
