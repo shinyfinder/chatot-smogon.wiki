@@ -242,7 +242,7 @@ If you notice that the thread is made and the bot tags the role, but staff is no
 
 #### config fun roles
 
-Sets up which roles are allowed to use Chatot's fun message reply functionality ("ty chatot," "hi chatot," "say hi to," etc functions). Running this command will prompt you with a dropdown where you can select up to 10 roles that are allowed to use these features. Once you select at least 1 role, clicking out side of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
+Sets up which roles are allowed to use Chatot's fun message reply functionality ("hi chatot" etc functions). Running this command will prompt you with a dropdown where you can select up to 10 roles that are allowed to use these features. Once you select at least 1 role, clicking out side of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
 
 By default, Chatot will reply to all roles (i.e. everyone). 
 
@@ -250,7 +250,7 @@ By default, Chatot will reply to all roles (i.e. everyone).
 
 #### config fun channels
 
-Sets up which channels are allowed to use Chatot's fun message reply functionality ("ty chatot," "hi chatot," "say hi to," etc functions). Running this command will prompt you with a dropdown where you can select up to 20 channels or channel groups that are allowed to use these features. Selecting a channel group will apply the settings to all channels within it. A channel group is the "folder" in your Discord server that can be used to group your channels together (i.e. staff, social, TEXT CHANNELS). Once at least 1 channel is selected, clicking outside of the menu will submit your chocies. Running this command multiple times will overwrite your previous selections.
+Sets up which channels are allowed to use Chatot's fun message reply functionality ("hi chatot" etc functions). Running this command will prompt you with a dropdown where you can select up to 20 channels or channel groups that are allowed to use these features. Selecting a channel group will apply the settings to all channels within it. A channel group is the "folder" in your Discord server that can be used to group your channels together (i.e. staff, social, TEXT CHANNELS). Once at least 1 channel is selected, clicking outside of the menu will submit your chocies. Running this command multiple times will overwrite your previous selections.
 
 By default, Chatot will reply in all channels it has access.
 
@@ -259,7 +259,7 @@ By default, Chatot will reply in all channels it has access.
 #### config fun cooldown
 `seconds` The cooldown in seconds (integer value) between triggers of the fun message reply features. Range: 0-600 (10 minutes).
 
-This command sets the limit on how often the fun message reply features ("ty chatot," "hi chatot," "say hi to," etc functions) can be triggered. The cooldown is applied on a per-channel basis.
+This command sets the limit on how often the fun message reply features ("hi chatot" etc functions) can be triggered. The cooldown is applied on a per-channel basis.
 
 By default, no cooldown is used.
 
@@ -274,7 +274,7 @@ By default, no roles are exempt.
 --
 
 #### config fun allowance
-`flag` Whether to allow the usage of the fun message reply features ("ty chatot," "hi chatot," "say hi to," etc functions)
+`flag` Whether to allow the usage of the fun message reply features ("hi chatot" etc functions)
 
 This command toggles Chatot's replies to the fun message reply features. Setting the flag to `False` will disable the features on a server-wide level. This setting ignores all other settings and exemptions, so turning it off will turn it off completely in the server.
 
@@ -494,9 +494,18 @@ in the channel in which the command was initiated. If the bot was unable to ban 
 
 > I attempted to ban the provided id(s) from every server I am in, but there were some issues in some.
 
-If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted.
+Note that errors are only relayed for official servers, which ignore the opt-in state and always have gban support enabled. The table below summarizes the gban behavior for different combinations of official and opted-in servers.
 
-Passing a server name or id to the ignore subcommand will hide any errors in that server from being reported; the bot will still try to ban a user from an ignored server. Passing the name/id to the unignore subcommand will restore the error reporting.
+| Official  | Opted In | Tries to Ban | Alerts SS on Error
+| --------- | -------- | ------------ | ---------------- |
+| Y | Y | Y | Y |
+| Y | N | Y | Y |
+| N | Y | Y | N |
+| N | N | N | N |
+
+If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted. Similarly, an embed will be posted to the logging channel where the ban failed.
+
+Passing a server name or id to the ignore subcommand will hide any errors in that server from being reported and unmark it as being official; unless the server opts in, the bot will not try to ban from an unofficial server. Passing the name/id to the unignore subcommand will restore the error reporting and mark it as official.
 
 This command is only usable in the main Discord server by Senior Staff.
 
@@ -671,6 +680,23 @@ Logged actions are:
 
 ---
 
+### opt
+```
+/opt in
+/opt out
+```
+
+**Additional required permissions**: None
+
+**Description**: Opts in the server into/out of gbans.
+
+**Scope**: Global
+
+**Minimum permissions to use**: Ban members
+
+Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/logging enable` so that you may be alerted of any bans or errors during the process. 
+
+---
 
 ### ping
 `/ping`
@@ -920,7 +946,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 `name`: Name (or id) of the server to query. Bot must be in it
 
-Lists the names of the servers in alphabetical order and the total server count. If a server name or id is provided to `name`, the server name, id, and owner profile is returned.
+Lists the names of the servers in alphabetical order and the total server count. If a server name or id is provided to `name`, the server name, id, owner profile, official status, and gban support is returned.
 
 ---
 
@@ -1136,3 +1162,7 @@ Chatot also tracks the C&C progress of threads posted in the relevant subforums.
 ## CA Monitoring
 
 Chatot tracks the progress of Custom Avatar (CA) submissions. When a submission moves to the QC stage, the spriters are tagged in the Smeargle Studio discord with a link to the thread and the attached sprite image. This functionality does not have an associated command.
+
+## Just For Fun
+
+Chatot may also respond to some text in the chat even without a slash command. Staff can configure this functionality with the `/config fun` group of commands. These features may change at any time (or removed if abused) and are meant to be Easter eggs, so they will remain undocumented. If you're nice to the bot you might just find some!
