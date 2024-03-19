@@ -464,8 +464,8 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 ```
 /gban user <user> [reason]
 /gban group
-/gban ignore <server>
-/gban unignore <server>
+/gban enforce <server>
+/gban unenforce <server>
 ```
 
 **Additional required permissions**: Ban user
@@ -480,7 +480,7 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 
 `reason`: Optional reason for the audit log/modlog embed. Defaults to 'Banned from forums'
 
-`server`: Name (case insensitive) or id of the server to no longer/restore logging gban errors 
+`server`: Name (case insensitive) or id of the server to no longer/restore gban enforcement
 
 This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' 
 
@@ -498,14 +498,16 @@ Note that errors are only relayed for official servers, which ignore the opt-in 
 
 | Official  | Opted In | Tries to Ban | Alerts SS on Error
 | --------- | -------- | ------------ | ---------------- |
-| Y | Y | Y | Y |
-| Y | N | Y | Y |
+| Y | - | Y | Y |
+| Y | - | Y | Y |
 | N | Y | Y | N |
 | N | N | N | N |
 
 If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted. Similarly, an embed will be posted to the logging channel where the ban failed.
 
-Passing a server name or id to the ignore subcommand will hide any errors in that server from being reported and unmark it as being official; unless the server opts in, the bot will not try to ban from an unofficial server. Passing the name/id to the unignore subcommand will restore the error reporting and mark it as official.
+When a bot joins a new server, Senoir Staff is given a prompt to mark it as official. The default state is unofficial opted out.
+
+Passing a server name/id to the enforce subcommand will mark it as official. Gban errors are reported only for official servers and these servers cannot opt out of gbans. Passing a server name or id to the unenforce subcommand will unmark it as being official; in this case, the server is automatically opted in so that there is no interruption in gban service. However, the server is now able to opt out if they desire.
 
 This command is only usable in the main Discord server by Senior Staff.
 
@@ -526,7 +528,7 @@ This command is only usable in the main Discord server by Senior Staff.
 
 `reason`: Optional reason for the audit log/modlog embed. Defaults to 'Unbanned from forums'
 
-This command essentially undoes a global ban done with the `/gban` subcommands. Bans in servers that were not done with `/gban` are left in place; in other words, if a user was banned in a server before they were gbanned, the ban is not lifted in that server. Note that unlike `/gban`, a confirmation message is not required. The timestamps and reasonings from the modlog are used in determining which bans were global.
+This command essentially undoes a global ban done with the `/gban` subcommands. Bans in servers that were not done with `/gban` are left in place; in other words, if a user was banned in a server before they were gbanned, the ban is not lifted in that server. Note that unlike `/gban`, a confirmation message is not required. The timestamps and reasonings from the modlog are used in determining which bans were global. This feature only applies to servers that are currently opted into gbans or official.
 
 ---
 
