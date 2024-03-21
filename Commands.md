@@ -13,13 +13,13 @@ If you mod a server, it is highly recommended you [enable developer mode](./User
 ### addemoji
 `/addemoji <url> <name>`
 
-**Additional required permissions**: Create expressions
+**Additional required permissions for Chatot**: Create expressions
 
 **Description**: Adds an image to the server as an emoji under the specified name
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage stickers and emojis
+**Default permissions users must have**: Manage stickers and emojis
 
 `url`: Link to the emoji image
 
@@ -32,13 +32,13 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 ### ban
 `/ban <user> [timeframe] [reason] [dm]`
 
-**Additional required permissions**: Ban user
+**Additional required permissions for Chatot**: Ban user
 
 **Description**: Bans a user from the guild in which the command is used.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 `user`: Username (id) of the person to be banned. The user does not need to be in the server.
 
@@ -76,13 +76,13 @@ Fetches a channel by its id. Currently a dev-only command.
 ### checkgban
 `/checkgban <user>`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Checks whether the provided user can be banned from every guild the bot is in.
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 When selecting a user, the client will prompt with a selection of users within the current guild. If the user is not present, you'll need to provide their user id.
 
@@ -106,13 +106,13 @@ When selecting a user, the client will prompt with a selection of users within t
 /config fun reset
 ```
 
-**Additional required permissions**: Create Private Threads (tickets only), Send Messages in Threads (tickets only)
+**Additional required permissions for Chatot**: Create Private Threads (tickets only), Send Messages in Threads (tickets only)
 
 **Description**: Configures server specifications for various commands
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban Members
+**Default permissions users must have**: Ban Members
 
 --
 
@@ -292,13 +292,13 @@ This command resets the fun configuration to its default values for the server. 
 ### convert
 `/convert <thisnumber> <to>`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Unit converter
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `thisnumber`: Value to convert
 
@@ -326,13 +326,13 @@ Input units are assumed based on the option provided to `to`. The assumed mappin
 /custom list
 ```
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Manages the database of custom prefix commands registered to the server
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage Guild (Server) & Manage Roles
+**Default permissions users must have**: Manage Guild (Server) & Manage Roles
 
 `name`: Unique identifier for the command (prefix + name is how you execute it), specified by the user on creation
 
@@ -345,13 +345,13 @@ For customs to work, Chatot must have read and post message permissions in the c
 ### deletemydata
 `/deletemydata`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Deletes all instances of your personal information from Chatot's databases in accordance with the privacy policy
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 Before confirming, please note:
 * Any preferences and information you've previously provided will be lost.
@@ -367,13 +367,13 @@ Users are prompted with a confirmation message before continuing.
 ### dex
 `/dex <pokemon> [gen] [format]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Prints a link to the SmogDex entry for the specified Pokemon.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 ---
 
@@ -381,26 +381,26 @@ Users are prompted with a confirmation message before continuing.
 ### directory
 `/directory`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Prints a link to the Smogon Discord server directory.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 ---
 
 ### dt
 `/dt <name> [gen]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Lists detailed information about the provided Pokemon/nature/item/ability/etc
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `name`: Name of the search parameter. Includes: Pokemon, natures, abilities, items, moves, formats, and types
 
@@ -418,13 +418,13 @@ Uses the information contained in the SmogDex to give detailed information on th
 /fc list <game> [user]
 ```
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Manages the friend code database.
 
-**Scope**: Guild
+**Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `game`: The game the FC is for (i.e. HOME, Switch, 3ds)
 
@@ -442,13 +442,13 @@ Adds/removes/lists the friend codes associated with a user. Removing a FC remove
 /find ban <search>
 ```
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Finds a user or ban with the provided criteria
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban Members
+**Default permissions users must have**: Ban Members
 
 `name`: The username, display name, or nickname of the user
 
@@ -468,13 +468,13 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 /gban unenforce <server>
 ```
 
-**Additional required permissions**: Ban user
+**Additional required permissions for Chatot**: Ban user
 
 **Description**: Bans specified user(s) from every server the bot is in
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 `user`: Username (id) of the person to ban
 
@@ -516,13 +516,13 @@ This command is only usable in the main Discord server by Senior Staff.
 ### gunban
 `/gunban <user> [reason]`
 
-**Additional required permissions**: Ban user
+**Additional required permissions for Chatot**: Ban user
 
 **Description**: Unbans the specified user from every server the bot is in, keeping in place separate bans
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 `user`: Username (id) of the person to ban
 
@@ -538,13 +538,13 @@ This command essentially undoes a global ban done with the `/gban` subcommands. 
 /keepalive off
 ```
 
-**Additional required permissions**: Create Posts, (Optional) Manage Threads
+**Additional required permissions for Chatot**: Create Posts, (Optional) Manage Threads
 
 **Description**: Prevents a thread from being archived
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage Threads
+**Default permissions users must have**: Manage Threads
 
 Prevents the thread/forum post in which it is used from being archived. For this function to work, the bot must have access to the thread/post (i.e. the bot cannot prevent a private thread it does not have view access to from being archived). If the thread is locked (Note: archiving a thread is not the same as locking it; lock is a separate setting), the bot needs the Manage Threads permission in the server to prevent it from archiving.
 
@@ -553,13 +553,13 @@ Prevents the thread/forum post in which it is used from being archived. For this
 ### kick
 `/kick <user> [reason] [dm]`
 
-**Additional required permissions**: Kick user
+**Additional required permissions for Chatot**: Kick user
 
 **Description**: Kicks a user from the guild in which the command is used.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Kick members
+**Default permissions users must have**: Kick members
 
 `user`: Username (id) of the person to be kicked.
 
@@ -576,13 +576,13 @@ Prevents the thread/forum post in which it is used from being archived. For this
 ### learn
 `/learn <pokemon> <move> [gen]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Checks whether and how a Pokemon learns a move
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `pokemon`: Name of the pokemon
 
@@ -603,13 +603,13 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 /livetour close <post>
 ```
 
-**Additional required permissions**: Add Reaction
+**Additional required permissions for Chatot**: Add Reaction
 
 **Description**: Manages live tour signups
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 `title`: Name for the live tour. Used as the embed title
 
@@ -638,13 +638,13 @@ Signups are currently soft limited to 2 weeks.
 /logging enable <channel> [type]
 /logging disable <channel>
 ```
-**Additional required permissions**: Send embeds
+**Additional required permissions for Chatot**: Send embeds
 
 **Description**: Enables / disables logging into the specified channel.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 Possible logged actions are:
 
@@ -664,13 +664,13 @@ This command is used to toggle logging to a specific text-based channel. Once lo
 ### modlog
 `/modlog <user>`
 
-**Additional required permissions**: Send embeds
+**Additional required permissions for Chatot**: Send embeds
 
 **Description**: Posts a list of guild-level actions against a specified user.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 `user`: Username (id) of the person to be looked up.
 
@@ -682,19 +682,45 @@ Logged actions are:
 
 ---
 
+### modpost
+```
+/modpost create <channel>
+/modpost edit <url>
+```
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Has Chatot post/edit the post you specify
+
+**Scope**: Global
+
+**Default permissions users must have**: Ban members
+
+`channel`: The channel where you want the post to go
+
+`url`: The link to the message
+
+The `create` subcommand will tell Chatot to post a message in the specified channel. Running this command will then prompt you with a popup where you can enter the message text. Standard Discord formatting options apply. A footer is automatically applied to the message which indicates when and by whom the last edit was made.
+
+The `edit` subcommand allows mods+ to later edit the post. Only posts that are made by Chatot with the `/modpost create` command can be edited. *Please provide the URL to the message (right click/long press on the message > Copy Message Link), and not just the ID.* The entire link is needed in order to quickly determine the location of the post. When running this command, the current message text is prefilled.
+
+The modal is only valid for 5 minutes, so it is recommended to craft your post elsewhere before using this command if that timeframe is insufficient. Posts are limited to 1925 characters, which represents the standard Discord message length limit wtih some characters reserved for the footer. The modal automatically shows you the number of characters remaining. Bot posts are immune to AutoMod.
+
+---
+
 ### opt
 ```
 /opt in
 /opt out
 ```
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Opts in the server into/out of gbans.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/logging enable` so that you may be alerted of any bans or errors during the process. 
 
@@ -703,13 +729,13 @@ Unofficial Smogon servers can run this command in order to opt into or out of gl
 ### ping
 `/ping`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description:** Responds with 'pong'. Useful for determining that the bot is live and receiving events.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 ---
 
@@ -722,13 +748,13 @@ Populates the database of global bans by pulling the bans from the dev server. T
 ### randrex
 `/randrex`
 
-**Additional required permissions**: Add attachments
+**Additional required permissions for Chatot**: Add attachments
 
 **Description**: Posts a random picture of the goodest of boys, Rex
 
 **Scope**: Global
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 This command has a 10 second cooldown, per server.
 
@@ -743,13 +769,13 @@ This command has a 10 second cooldown, per server.
 /rater list meta <meta> [generation]
 ```
 
-**Additional required permissions**: Send embeds, add reaction, manage messages, send messages in threads
+**Additional required permissions for Chatot**: Send embeds, add reaction, manage messages, send messages in threads
 
 **Description**: Manages the database of RMT raters
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Manage Roles
+**Default permissions users must have**: Manage Roles
 
 #### 
 
@@ -768,13 +794,13 @@ Add and remove are self evident. `removeall` removes a rater from every meta the
 ### reactors
 `Context menu > Apps > reactors`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Outputs a list of unique usernames who reacted to the post
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban Members
+**Default permissions users must have**: Ban Members
 
 This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > reactors. A code block containing a list of unique usernames who reacted to the message will be (ephemerally) printed to the chat. Messages that are too long will be truncated, resulting in partial or missing usernames. For a full list of names in those cases, use the Discord client to view the reactions (right click > View Reactions). Reactions from the bot are automatically ignored.
 
@@ -792,13 +818,13 @@ This is a message context menu command. To access, right click (long press on mo
 /reactrole remove <emoji>
 /reactrole clear [message]
 ```
-**Additional required permissions**: Send embeds, manage messages, manage roles, add reactions
+**Additional required permissions for Chatot**: Send embeds, manage messages, manage roles, add reactions
 
 **Description**: Allows users to react to a message to receive a role
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage Roles
+**Default permissions users must have**: Manage Roles
 
 `message`: ID of the message users react on
 
@@ -820,13 +846,13 @@ Emojis must be available in the server in which the command is used. The same em
 /remindme custom <method> <month> <day> <year> <hour> <minute> <second> <offset> <message>
 /remindme manage [delete]
 ```
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Creates a reminder for the specified time
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `method`: Whether to remind you via DM or post in a channel
 
@@ -851,13 +877,13 @@ Note that the times sent are the minimum times after which you will be reminded.
 /rmt channel remove <channel> [meta]
 ```
 
-**Additional required permissions**: Attach files
+**Additional required permissions for Chatot**: Attach files
 
 **Description**: Dumps the linecounts of users with the Competitive Helper role over the specified time period and manages the channels tracked for new RMTs
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 --
 
@@ -895,13 +921,13 @@ If a `meta` is provided, new RMTs for that meta will no longer be tracked within
 ### rmtpings
 `/rmtpings <status>`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: When a new RMT is posted, the initiator of this command will be pinged according to their specified online status.
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 `status`: Online status of the user (presence)
 
@@ -919,13 +945,13 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 /role clear <role> [user1-6]
 ```
 
-**Additional required permissions**: Manage Roles
+**Additional required permissions for Chatot**: Manage Roles
 
 **Description**: Mananges the roles assigned to a member
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage Roles
+**Default permissions users must have**: Manage Roles
 
 `role`: Role to add/remove from users
 `user`: Affected users
@@ -938,13 +964,13 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 ### servers
 `/servers [name]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Lists the servers the bot is in
 
 **Scope**: Guild
 
-**Minimum permissions to use**: Ban members
+**Default permissions users must have**: Ban members
 
 `name`: Name (or id) of the server to query. Bot must be in it
 
@@ -956,13 +982,13 @@ Lists the names of the servers in alphabetical order and the total server count.
 ### sprite
 `/sprite <pokemon> [shiny] [home] [gen]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Retrieves the sprite for the specified Pokemon
 
-**Scope**: Guild
+**Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `pokemon`: The name of the Pokemon
 
@@ -980,13 +1006,13 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 ### syncdb
 `/syncdb <scope>`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Rebases the C&C or Custom Avatar caches by polling all threads in the relevant subforums
 
 **Scope**: Guild (Dev command)
 
-**Minimum permissions to use**: Admin
+**Default permissions users must have**: Admin
 
 `scope`: Which database to resync (options are C&C or Custom Avatar)
 
@@ -996,13 +1022,13 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 ### tier
 `/tier <name> [gen]`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Retrieves the Dex resources for the given tier
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `name`: Name of the tier, using the Smogon Dex shorthand format (i.e. OU, NU, Almost Any Ability)
 
@@ -1015,13 +1041,13 @@ An embed is posted to the channel in which the interaction is used. The embed co
 ### timeout
 `/timeout <user> <timeframe> [reason] [dm]`
 
-**Additional required permissions**: Timeout (moderate) members
+**Additional required permissions for Chatot**: Timeout (moderate) members
 
 **Description**: Times out a user from the guild in which the command is used.
 
 **Scope**: Global
 
-**Minimum permissions to use**: Moderate/Timeout members
+**Default permissions users must have**: Moderate/Timeout members
 
 `user`: Username (id) of the person to be kicked.
 
@@ -1040,13 +1066,13 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 ### timestamp
 `/timestamp <month> <day> <year> <hour> <minute> <second> <offset> <format>`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usuable by everyone)
+**Default permissions users must have**: None (usuable by everyone)
 
 `offset`: The UTC/GMT offset of the time you entered. Accepts positive/negative/decimal numbers
 `format`: The format the date shows up as. For a full list of options, see the [API docs](https://discord.com/developers/docs/reference#message-formatting-timestamp-styles)
@@ -1060,13 +1086,13 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 ### (un)sticky
 `Context Menu > Apps > (un)sticky`
 
-**Additional required permissions**: Manage Messages
+**Additional required permissions for Chatot**: Manage Messages
 
 **Description**: Sets a pin to be kept at the top of the pin list
 
 **Scope**: Global
 
-**Minimum permissions to use**: Manage Messages
+**Default permissions users must have**: Manage Messages
 
 This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > (un)sticky. Stickying a message will keep it at the top of the pins list even if other messages are subsequently pinned in the channel. Running the command again on the message will restore the default Discord functionality (newest pins on top). This command operates under the following interactions:
 
@@ -1084,13 +1110,13 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 ### unverify
 `/unverify`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Desription**: Unlinks a user's Discord and forum accounts.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 Removes the link between a user's Discord and Smogon forum profiles. This will also reset their verified status in all servers that use Chatot for verification (i.e. roles that are removed upon verification will be reapplied; roles that are added to verified users will be removed). Upon reverification with `/verify`, your status will be restored within that server only. You will either need to leave any other server that uses verification and rejoin to be granted access, or run the verify command in those servers as well. Users are prompted with a confirmation message upon running the command.
 
@@ -1099,13 +1125,13 @@ Removes the link between a user's Discord and Smogon forum profiles. This will a
 ### verify
 `/verify [profile]`
 
-**Additional required permissions**: Manage Roles
+**Additional required permissions for Chatot**: Manage Roles
 
 **Desription**: Links a user's Discord and forum accounts.
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usable to everyone)
+**Default permissions users must have**: None (usable to everyone)
 
 `profile`: URL to the user's Smogon forum profile.
 
@@ -1119,13 +1145,13 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 /whois forum <user>
 ```
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Returns the pair to a passed Discord or forum account
 
 **Scope**: Global
 
-**Minimum permissions to use**: Ban Members
+**Default permissions users must have**: Ban Members
 
 `user`: Discord profile/id or Smogon forum profile URL/username
 
@@ -1141,13 +1167,13 @@ To return data, users who are looked up with this command must first have linked
 ### wiki
 `/wiki`
 
-**Additional required permissions**: None
+**Additional required permissions for Chatot**: None
 
 **Description**: Posts a link to this page
 
 **Scope**: Global
 
-**Minimum permissions to use**: None (usuable by everyone)
+**Default permissions users must have**: None (usuable by everyone)
 
 
 
