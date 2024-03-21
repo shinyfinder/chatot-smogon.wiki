@@ -46,7 +46,7 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 
 `reason`: Reason for the audit log (not sent to the user)
 
-`dm`: Message to be sent to the user. The assumed syntax is
+`dm`: Message to be sent to the user. Your message is prepended with the following:
 
 > You have been banned from [guild name] for the following reason: 
 
@@ -486,7 +486,7 @@ This command allows you to ban a single user (`/gban user`) or a group of users 
 
 When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs.
 
-For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a sbusequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post something along the lines of
+For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a subsequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post something along the lines of
 
 > I have banned the user from every server I am in.
 
@@ -565,7 +565,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 `reason`: Reason for the audit log (not sent to the user)
 
-`dm`: Message to be sent to the user. The assumed syntax is
+`dm`: Message to be sent to the user. Your message with prepended with
 
 > You have been kicked from [guild name] for the following reason: 
 
@@ -1055,9 +1055,9 @@ An embed is posted to the channel in which the interaction is used. The embed co
 
 `reason`: Reason for the audit log (not sent to the user)
 
-`dm`: Message to be sent to the user. The assumed syntax is
+`dm`: Message to be sent to the user. Your message is prepended with
 
-> You have been kicked from [guild name] for the following reason: 
+> You have been timed out from [guild name] for the following reason: 
 
 Durations span 1 min - 1 week. The same default times as Discord are used and add 6, 12, and 18 hour options. This command also grants the ability to DM the user when timing them out.
 
