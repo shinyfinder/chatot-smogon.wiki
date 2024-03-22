@@ -1,3 +1,27 @@
+## Overview
+
+Chatot is built to assist in the moderation of servers and to integrate the resources available on Smogon into Discord. Some of these unique features include:
+
+Moderation:
+* Logging mod actions (kick/ban/timeouts) and user actions (boosting, post deletions, etc)
+* Tickets
+* Reaction Roles
+* Inreased utility in banning/kicking/timing out users
+* Mod posts
+* Cross-server security
+
+Resources:
+* Lookup Pokemon info and sprites
+* Quick access to Smogon's strategy dex
+* Access to any resources available for Smogon metagames
+
+Smogon Integrations:
+* Forum monitoring and updates
+* Linking your Discord and forum profiles
+* Rate-My-Team notifications (main Smogon Discord only)
+
+And more. The list of features is ever growing. All commands are described on this page, which is updated whenever new features are released.
+
 ## Command usage
 
 In the following list of commands, <> denote required fields while [] denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
