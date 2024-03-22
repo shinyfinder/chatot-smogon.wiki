@@ -593,7 +593,6 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 > You have been kicked from [guild name] for the following reason: 
 
----
 
 ---
 
