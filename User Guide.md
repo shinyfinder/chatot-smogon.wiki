@@ -21,7 +21,7 @@ Scroll down a bit on the left sidebar and click Advanced. Then click the toggle 
 
 Your changes are automatically saved, so you may now click ESC in the upper right to return to chatting.
 
-### Mobile (Android)
+### Mobile
 
 Swipe all the way to the left (finger moves left-to-right) until you can see the 4 tabs along the bottom. Click You.
 
