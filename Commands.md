@@ -1106,6 +1106,94 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 ---
 
+### tourpings
+```
+/tourpings sub <tour> <role> <channel>
+/tourpings unsub <tour> <role>
+/tourpings host add <tour> <role> [psladder]
+/tourpings host editrole <tour> <role>
+/tourpings host remove <tour>
+```
+
+**Additional required permissions for Chatot**: None (possibly Ping All Roles)
+
+**Description**: Manages the tour ping relay system across servers
+
+**Scope**: Global
+
+**Default permissions users must have**: Ban Members
+
+--
+
+#### tourpings sub
+`tour`: The tour/tournament you want to subscribe to
+
+`role`: The role in your server that should be pinged
+
+`channel`: The channel where you want the ping to go
+
+
+When a role setup for the ping relay network gets pinged, staff can use this command to have Chatot also ping a role in their server. For example, if role `@OU Matches` gets pinged in the OU server when an important game starts, Chatot will ping `role` in `channel` within your server as well. `tour` is name of the matches that are pinged for.
+
+You may want to consider setting up this subscribed role as a [react role](./Commands#reactrole).
+
+--
+
+#### tourpings unsub
+`tour`: The tour/tournament you no longer want to subscribe to
+
+Removes any pings for the given tour. 
+
+--
+
+#### tourpings host add
+
+`tour`: Description of the tour that identifies the games being pinged for
+
+`psladder`: Name of the ladder on PS associated with the tour (i.e. gen9ou, gen8monotype)
+
+`role`: The role you ping to announce games for this tour
+
+Whenever the `role` gets pinged in your server, any servers subscribed to the `tour` will be pinged in their servers as well. When choosing a name for the tour, pick something that makes it clear what you are pinging for, i.e. SV OU SPL, WCOP, SCL, etc. The name you enter for `tour` is how other servers know what they are subscribing to. If you do not specify a `psladder`, subscribers will be notified of all pings of the `role`. Specifying a `psladder` allows for subscribers to have more granular control over what they get alerted for. For example, the Smogon tours server may ping `@SCL Matches` for all matches regarding SCL. By setting running the command with the following
+
+`/tourpings host add tour:SCL role:@SCL Matches`
+
+Servers that subscribe to `SCL` will be notified of all matches regardless of the ladder; i.e. whenever `@SCL Matches` is pinged. Building on the above, if an additional tour `SCL SV OU` is setup with
+
+`/tourpings host add tour:SCL SV OU role:@SCL Matches psladder:gen9ou`
+
+Then other servers will see `SCL` and `SCL SV OU` as `tour` options to subscribe to. The former will notify them anytime the `@SCL Matches` role is pinged. The latter will notify them only when `@SCL Matches` is pinged for `gen9ou` matches.
+
+The setup is subject to the following restrictions:
+
+* The name of the tour must be unique
+* The combination of psladder + role must be unique
+
+The first restriction is self-explanatory: you can't use the same name for multiple tours. The second restriction means that 2 different tours cannot use the same combination of ladder and role. If you are trying to ping for multiple tours within your tier, each tour must be associated with a different role.
+
+For the ping to work, the role and URL must be sent in the same message. At this time, only the `play.pokemonshowdown.com` and `smogtours.psim.us` domains are whitelisted.
+
+Only official Smogon servers are able to manage pings that others can subscribe to.
+
+--
+
+#### tourpings host editrole
+`tour`: The name of the tour
+
+`role`: The new role whose pings are relayed to other servers
+
+This subcommand allows staff to edit the role that gets pinged for a tour. This command does not alert the subscriber list, so any servers that are subscribed to the tour will still receive alerts with the new role. Note that the restrictions apply as set forth in the `/host add` subcommand.
+
+--
+
+#### tourpings host remove
+`tour`: The name of the tour to no longer propagate pings for
+
+This subcommand is used to remove a tour from the list of subscribables. Any servers that are subscribed to the tour will be automatically unsubscribed. 
+
+
+---
+
 ### (un)sticky
 `Context Menu > Apps > (un)sticky`
 
