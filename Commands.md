@@ -464,6 +464,7 @@ Adds/removes/lists the friend codes associated with a user. Removing a FC remove
 ```
 /find user <name>
 /find ban <search>
+/find alts <discord>
 ```
 
 **Additional required permissions for Chatot**: None
@@ -474,13 +475,30 @@ Adds/removes/lists the friend codes associated with a user. Removing a FC remove
 
 **Default permissions users must have**: Ban Members
 
-`name`: The username, display name, or nickname of the user
 
-`search`: The username, display name, id, or reason of the ban.
+--
+
+#### find user
+
+`name`: The username, display name, or nickname of the user
 
 The `/find user` subcommand attempts to find every unique user matching the provided name, searching across all of the servers the bot is in. The bot supports searching against their display name (the default name shown across Discord for their account), their nickname (the server-specific name a user can set), or username (the unique name associated with their account). Only at most 1 result is shown per user; the current guild is searched first. Output is formatted as `display|nickname (username): <@id>`. 
 
+--
+
+#### find ban
+
+`search`: The username, display name, id, or reason of the ban.
+
 The `/find ban` subcommand extends the ban search functionality within Discord. The command allows you to find the bans associated with the provided string. Bans whose username, display name, id, or reason includes the value given in `search` will have the user ids returned so that the associated ban can be found within the Bans submenu of Server Settings.
+
+--
+
+#### find alts
+
+`discord`: The profile or user ID of the user's Discord
+
+This subcommand combines the `/whois forum` and `/whois discord` features to find verified Discord accounts that share a common Smogon forum account. Links to the user profiles are returned if any alts are found.
 
 ---
 
@@ -506,11 +524,11 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 
 `server`: Name (case insensitive) or id of the server to no longer/restore gban enforcement
 
-This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' 
+This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
 
-When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs.
+When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user(s) are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
 
-For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a subsequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 mintue to respond. Upon total success, the bot will post something along the lines of
+For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a subsequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 minute to respond. Upon total success, the bot will post something along the lines of
 
 > I have banned the user from every server I am in.
 
