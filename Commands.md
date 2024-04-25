@@ -786,6 +786,29 @@ Populates the database of global bans by pulling the bans from the dev server. T
 
 ---
 
+### randbats
+`/randbats <pokemon> [gen] [mod]`
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Posts a Pokemon's randbats sets
+
+**Scope**: Guild
+
+**Default permissions users must have**: None (usable to everyone)
+
+`pokemon`: The name of the Pokemon to query
+
+`gen`: The gen number or abbreviation. Default: latest
+
+`mod`: Any randbats modifiers (i.e. LGPE, doubles, no Dynamax)
+
+If no gen is specified, the latest is used. The `mod` option is used to select a specific meta in the case of LGPE or BDSP, or to query against Randbats Doubles sets or the No Dynamax clause.
+
+This command is experimental. It is a port of the PS `/randbats` command and may stop working or be missing data at any time.
+
+---
+
 ### randrex
 `/randrex`
 
