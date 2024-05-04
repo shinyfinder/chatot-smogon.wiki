@@ -1094,7 +1094,7 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 
 **Default permissions users must have**: Ban Members
 
-This command ensures that any active gbans are enforced in the server, without overwriting any bans you have in place. If any missing bans are found, they are banned. If any bans fail, they will be reported. To prevent error spamming, please ensure that Chatot can reasonably ban any users in question (i.e. its role is high enough in the roles list) before running this command.
+This command ensures that any active gbans are enforced in the server, without overwriting any bans you have in place. If any missing bans are found, they are banned. If any bans fail, they will be reported. To prevent error spamming, please ensure that Chatot can reasonably ban any users in question (i.e. its role is high enough in the roles list) before running this command. Users who are banned with this command are subject to being unbanned if/when the `gunban` command is run by Senior Staff.
 
 If you have logging enabled, Chatot will report if it has trouble banning a user during the global ban process in the logging channel. If you did not receive an error message and were not contacted by Senior Staff, then you can reasonably assume that the list of gbans is up to date. However, if you added Chatot recently, recently opted into gbans, or just want to make sure, feel free to run this command.
 
