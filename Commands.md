@@ -141,6 +141,8 @@ When selecting a user, the client will prompt with a selection of users within t
 --
 
 #### config verify
+`/config verify <role> <method> [accountage] [turnoff]`
+
 `role`: Role given to/removed from verified users
 
 `method`: Whether the role is added or removed upon verification
@@ -154,6 +156,8 @@ When selecting a user, the client will prompt with a selection of users within t
 -- 
 
 #### config logging scope
+`/config logging scope [ignore] [unignore] [deletions] [edits]`
+
 `ignore`: Channel in which deletions/edits are not logged
 
 `unignore`: Restores logging of the specified channel
@@ -167,6 +171,8 @@ When selecting a user, the client will prompt with a selection of users within t
 -- 
 
 #### config logging chantype
+`/config logging chantype <channel> <type>`
+
 `channel`: Channel currently set to receive bot logs
 
 `type`: The types of logs to send to the channel
@@ -191,11 +197,15 @@ You are allowed to use any combination and any amount of each log channel type. 
 -- 
 
 #### config dex
-Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`.
+`/config dex [gen] [format]`
+
+Sets the default gen and/or format to use when printing an analysis with `/dex`. Formerly `/dexdefault`. Passing nothing to either field resets the values to nothing within the database.
 
 --
 
 #### config cc add
+`/config cc add <channel> <tier> <gen> [role] [stage] [cooldown] [tierprefix]`
+
 `channel`: Channel to receive alerts for updated C&C status
 
 `tier`: The tier associated with the channel that receives updates
@@ -229,6 +239,8 @@ And for current gen OU, it something like:
 --
 
 #### config cc remove
+`/config cc remove <channel> <tier> <gen>`
+
 `channel`: Channel receiving alerts for updated C&C status
 
 `tier`: The tier associated with the channel that receives updates
@@ -240,21 +252,20 @@ This command is used to stop tracking a specific meta in the specified channel.
 --
 
 #### config cc removeall
+`/config cc removeall`
 
 This command is used to turn off C&C tracking entirely in the server. 
 
 --
 
 #### config tickets
+`/config tickets <threadchan> [logchan] [staff] [staff2] [staff3]`
+
 `threadchan`: Parent channel for button and private threads
 
 `logchan`: Channel for logging new thread creation alerts
 
-`staff`: The staff role to be pinged/added to the private thread
-
-`staff2`: Optional: Additional staff role to be pinged/added to the private thread
-
-`staff3`: Optional: Additional staff role to be pinged/added to the private thread
+`staff`: The staff role(s) to be pinged/added to the private thread
 
 This command creates a permanent button that users can click to create a private thread with server mods. An embed + button is posted in the provided channel. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. There is a 10 minute timeout for them to submit their response. Once the form is submitted, a private thread is created off of the provided channel (the channel with the button), accessible only to the user who clicked the button, the bot, and the mods. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!** Providing a channel to the `logchan` field will send an alert to the channel with the username of the submitter and link to the thread when a new thread is opened.
 
@@ -265,6 +276,7 @@ If you notice that the thread is made and the bot tags the role, but staff is no
 --
 
 #### config fun roles
+`/config fun roles`
 
 Sets up which roles are allowed to use Chatot's fun message reply functionality ("hi chatot" etc functions). Running this command will prompt you with a dropdown where you can select up to 10 roles that are allowed to use these features. Once you select at least 1 role, clicking out side of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
 
@@ -273,6 +285,7 @@ By default, Chatot will reply to all roles (i.e. everyone).
 --
 
 #### config fun channels
+`/config fun channels`
 
 Sets up which channels are allowed to use Chatot's fun message reply functionality ("hi chatot" etc functions). Running this command will prompt you with a dropdown where you can select up to 20 channels or channel groups that are allowed to use these features. Selecting a channel group will apply the settings to all channels within it. A channel group is the "folder" in your Discord server that can be used to group your channels together (i.e. staff, social, TEXT CHANNELS). Once at least 1 channel is selected, clicking outside of the menu will submit your chocies. Running this command multiple times will overwrite your previous selections.
 
@@ -281,6 +294,8 @@ By default, Chatot will reply in all channels it has access.
 --
 
 #### config fun cooldown
+`/config fun cooldown <seconds>`
+
 `seconds` The cooldown in seconds (integer value) between triggers of the fun message reply features. Range: 0-600 (10 minutes).
 
 This command sets the limit on how often the fun message reply features ("hi chatot" etc functions) can be triggered. The cooldown is applied on a per-channel basis.
@@ -290,6 +305,7 @@ By default, no cooldown is used.
 --
 
 #### config fun exemptions
+`/config fun exemptions`
 
 As with `/config fun roles`, running this command will prompt you with a dropdown where you can select up to 10 roles. These roles are exempt to any restrictions placed using the other `/config fun` subcommands. Once at least 1 role is selected, clicking outside of the menu will submit your choices. Running this command multiple times will overwrite your previous selections.
 
@@ -298,6 +314,8 @@ By default, no roles are exempt.
 --
 
 #### config fun allowance
+`/config fun allowance <flag>`
+
 `flag` Whether to allow the usage of the fun message reply features ("hi chatot" etc functions)
 
 This command toggles Chatot's replies to the fun message reply features. Setting the flag to `False` will disable the features on a server-wide level. This setting ignores all other settings and exemptions, so turning it off will turn it off completely in the server.
@@ -307,7 +325,7 @@ By default, the features are on.
 --
 
 #### config fun reset
-
+`/config fun reset`
 This command resets the fun configuration to its default values for the server. See the other `/config fun` subcommand descriptions for these values.
 
 
