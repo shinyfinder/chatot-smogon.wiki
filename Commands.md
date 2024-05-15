@@ -181,16 +181,16 @@ If desired, logging can be split across several text channels. This subcommand i
 
 | Option  | Description | What is Logged | 
 | ------------- | ------------- | ------------- |
-| All | Logs everything | (un)ban, kick, (un)timeout, mod delete, self delete, edit, (un)boost  |
+| All | Logs everything | (un)ban, kick, (un)timeout, mod delete, self delete, edit, (un)boost, modpost edits  |
 |     |     |     |
-| Edits | Only logs edits | edit |
+| Edits | Only logs edits | edit, modpost edit |
 | Non-Edits | Logs everything but edits | (un)ban, kick, (un)timeout, mod delete, self delete, (un)boost |
 |     |     |     |
 | User Executed | Logs actions executed by a regular user | self delete, edit, (un)boost |
-| Mod Executed | Logs actions executed by a mod | (un)ban, kick, (un)timeout, mod delete |
+| Mod Executed | Logs actions executed by a mod | (un)ban, kick, (un)timeout, mod delete, modpost edit |
 |     |     |     |
 | User Targeted | Logs actions that target a user | (un)ban, kick, (un)timeout, (un)boost |
-| Message Targeted | Logs actions that target a message | mod delete, self delete, edit |
+| Message Targeted | Logs actions that target a message | mod delete, self delete, edit, modpost edit |
 
 You are allowed to use any combination and any amount of each log channel type. To ensure you log everything, you should have both kinds of channel types within a pair (you do not need to have multiple pairs). Note that setting a channel type does not mean everything in that category is actually logged; logging preferences on deletions and edits can still be set with `/config logging scope`. In other words, setting the channel type chooses what *can* show up in the channel, not what *will* show up. The default configuration is 'All.'
 
@@ -449,6 +449,21 @@ Users are prompted with a confirmation message before continuing.
 `gen`: Generation to check. Default: latest
 
 Uses the information contained in the SmogDex to give detailed information on the provided query. Additional information is used from the PS GitHub where needed. By default, the latest gen is used if none is provided.
+
+---
+
+### edit
+`Right click/long press on message > Apps > edit`
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Edits a modpost
+
+**Scope**: Global
+
+**Default permissions users must have**: Ban Members
+
+This command replaces the former `/modpost edit` subcommand. Right click/long press on the message you wish to edit, then expand Apps. Clicking edit will present you with a modal where you can enter the new message text. Only posts created with [/modpost](./Commands#modpost) can be edited. The modal will be populated with the current message text. If logging is enabled in the server, Chatot will also log the old content in the respective logging channel as a form of version control. Desktop users can hover over the code block containing the old message text and click the copy button in the top right corner of the block to quickly copy the old text. The old text is logged to channels of type All, Edits, Mod executed, or Message target.
 
 ---
 
@@ -742,10 +757,7 @@ Logged actions are:
 ---
 
 ### modpost
-```
-/modpost create <channel>
-/modpost edit <url>
-```
+`/modpost <channel>`
 
 **Additional required permissions for Chatot**: None
 
@@ -757,11 +769,9 @@ Logged actions are:
 
 `channel`: The channel where you want the post to go
 
-`url`: The link to the message
+This command will tell Chatot to post a message in the specified channel. Running this command will then prompt you with a popup where you can enter the message text. Standard Discord formatting options apply. A footer is automatically applied to the message which indicates when and by whom the last edit was made.
 
-The `create` subcommand will tell Chatot to post a message in the specified channel. Running this command will then prompt you with a popup where you can enter the message text. Standard Discord formatting options apply. A footer is automatically applied to the message which indicates when and by whom the last edit was made.
-
-The `edit` subcommand allows mods+ to later edit the post. Only posts that are made by Chatot with the `/modpost create` command can be edited. *Please provide the URL to the message (right click/long press on the message > Copy Message Link), and not just the ID.* The entire link is needed in order to quickly determine the location of the post. When running this command, the current message text is prefilled.
+To later edit the message, see the [/edit](./Commands#edit) command.
 
 The modal is only valid for 5 minutes, so it is recommended to craft your post elsewhere before using this command if that timeframe is insufficient. Posts are limited to 1925 characters, which represents the standard Discord message length limit wtih some characters reserved for the footer. The modal automatically shows you the number of characters remaining. Bot posts are immune to AutoMod.
 
