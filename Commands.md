@@ -854,14 +854,12 @@ This command has a 10 second cooldown, per server.
 
 ### rater
 ```
-/rater add <meta> <user> [generation]
-/rater remove <meta> <user> [generation]
+/rater add <format> <user>
+/rater remove <format> <user>
 /rater removeall <user>
-/rater list all
-/rater list meta <meta> [generation]
 ```
 
-**Additional required permissions for Chatot**: Send embeds, add reaction, manage messages, send messages in threads
+**Additional required permissions for Chatot**: Send messages in threads
 
 **Description**: Manages the database of RMT raters
 
@@ -869,16 +867,30 @@ This command has a 10 second cooldown, per server.
 
 **Default permissions users must have**: Manage Roles
 
-#### 
+`format`: Tier which the user raters teams for (i.e. OU, UU, NatDex, etc)
 
-`generation`: Two-letter acronym used to designate the gen (follows the syntax used in the dex). If omitted, the latest is used.
+`user`: Username (or id) of the rater
 
-`meta`: Tier which the user raters teams for (i.e. OU, UU, NatDex, etc)
+Add and remove are self evident. `removeall` removes a rater from every format they are listed under.
 
-`user`: Username (id) of the rater
+---
 
-Add and remove are self evident. `removeall` removes a rater from every meta they are listed under. Listing raters allows you to either list every rater for every meta (utilizing paginated embeds) in the case of `rater list all`, or for just the specified meta in the case of `rater list meta`. Adding or removing a rater automatically updates a public list of every rater for quick reference. Allowed metas are defined in the `/src/helpers/constants.ts` file.
+### raters
+`/raters [format] [user]`
 
+**Additional required permissions for Chatot**: None
+
+**Description**: Lists the the registered team raters
+
+**Scope**: Guild
+
+**Default permissions users must have**: None (usable to everyone)
+
+`format`: Tier which the user raters teams for (i.e. OU, UU, NatDex, etc)
+
+`user`: Username (or id) of the rater
+
+If a format is provided, all of the raters for that format are provided. Providing a user lists the formats they rate for. If a user provides both a format and a user, Chatot will confirm whether they rate for that format. All responses are ephemeral.
 
 
 ---
