@@ -1,3 +1,9 @@
+## Deprication Warning
+
+The source code for Chatot has been moved to the main Smogon repo and does not pull from this repository anymore. Much of this information remains the same and is kept for informational purposes; however, the exact steps to start the bot may now be different if you wish to contribute to development.
+
+-----
+
 Note that the bot is hosted on a Linux system. While the code and be run on any OS, ultimately that is the one used in production on the Smogon servers.  While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
 
 Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.16.9.0 or later installed of [NodeJs](https://nodejs.org/en/). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
@@ -6,7 +12,7 @@ Whether you are planning on running a local copy or contributing to development,
 
 Once you have installed Node and pnpm, you'll want to obtain a copy of the code from this repo. Obtain a copy of the source code by downloading the [zip](https://github.com/shinyfinder/chatot-smogon/archive/refs/heads/main.zip) of the repository or, if you have git installed, via the command line in your desired destination folder:
 
-`git clone https://github.com/shinyfinder/chatot.git`
+`git clone https://github.com/shinyfinder/chatot-smogon.git`
 
 If you download the zip, extract the file into your desired directory. 
 

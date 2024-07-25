@@ -16,6 +16,6 @@ If you are looking to contribute to development, please checkout the [installati
 
 ## Feedback
 
-If you notice any issues with the bot or have feedback as to its operation, please contact shinyfinder on Discord. Pull requests and opened issues on this GitHub repository are always welcome as well.
+If you notice any issues with the bot or have feedback as to its operation, please contact shinyfinder on Discord.
 
 You can also contribute to the documentation by opening an issue or pull request. Wikis are treated like a separate repository, which you can clone using the link in the right sidebar.
