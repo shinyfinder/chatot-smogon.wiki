@@ -1,20 +1,15 @@
-## Deprication Warning
+## Note
+The source code for Chatot has been moved to the main Smogon repo and does not pull from this repository anymore.
 
-The source code for Chatot has been moved to the main Smogon repo and does not pull from this repository anymore. Much of this information remains the same and is kept for informational purposes; however, the exact steps to start the bot may now be different if you wish to contribute to development.
+## General comments
 
------
-
-Note that the bot is hosted on a Linux system. While the code and be run on any OS, ultimately that is the one used in production on the Smogon servers.  While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
+Note that the bot is hosted on a Linux system. Although the code can be run on any OS, ultimately that is the one used in production on the Smogon servers. While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
 
 Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.16.9.0 or later installed of [NodeJs](https://nodejs.org/en/). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
 
 `npm install -g pnpm`
 
-Once you have installed Node and pnpm, you'll want to obtain a copy of the code from this repo. Obtain a copy of the source code by downloading the [zip](https://github.com/shinyfinder/chatot-smogon/archive/refs/heads/main.zip) of the repository or, if you have git installed, via the command line in your desired destination folder:
-
-`git clone https://github.com/shinyfinder/chatot-smogon.git`
-
-If you download the zip, extract the file into your desired directory. 
+Once you have installed Node and pnpm, you'll want to obtain a copy of the code. Please confer with chaos for access.
 
 ## Installation of dependencies
 
@@ -27,11 +22,12 @@ The program will automatically install all of the required packages.
 ## Setting up the bot environment
 
 ### Environment Variables
-Make a copy of the provided file `.sample-env` and rename the copy to `.env`. Thie file contains the environment variables required for the bot to run. **Never give out the values in this file!** Please refer to the discord.js documentation for [setting up your bot application](https://discordjs.guide/preparations/setting-up-a-bot-application.html) and [adding the bot to your server(s)](https://discordjs.guide/preparations/adding-your-bot-to-servers.html) to obtain these values.
+
+In the directory that contains the `package.json`, create a file called `.env`. The keys needed in this file can be found in the `README`(https://github.com/smogon/smogon.com/tree/master/chatot). Thie file contains the environment variables required for the bot to run. **Never give out the values in this file!** Please refer to the discord.js documentation for [setting up your bot application](https://discordjs.guide/preparations/setting-up-a-bot-application.html) and [adding the bot to your server(s)](https://discordjs.guide/preparations/adding-your-bot-to-servers.html) to obtain your values.
 
 For full functionality, the bot needs access to all 3 privileged intents (guild pressences, guild members, and message content).
 
-Additions to the environment variables will need to be reflected in [config.ts](https://github.com/shinyfinder/chatot-smogon/blob/main/src/config.ts). These values are accessed within the bot as `botConfig.VARIABLE_NAME`.
+Additions to the environment variables will need to be reflected in [config.ts](https://github.com/smogon/smogon.com/blob/master/chatot/src/config.ts). These values are accessed within the bot as `botConfig.VARIABLE_NAME`.
 
 ### Databases
 Many of the functions of the bot rely on access to a PostgreSQL (PG/Postgres) database, and when interacting with the Smogon forums, a MySQL database. Postgres is an open source database system that extends the usage of SQL. If you aren't sure what that means, don't worry about it. If you're familiar with JS, you've likely come across JSON files, which are files commonly used to store data locally. Postgres is an alternative storage method in which data is stored in tables. Think of it like a big spreadsheet. The tables in this database are how the bot stores data between command executions and startups. As you work with it, you'll quickly find it a superior method to managing large datasets and filtering data.
@@ -54,7 +50,7 @@ Both databases are required to fully run Chatot. If you wish to contribute to de
 
 
 
-By this point it is assumed you have already made a development server and bot application within the Discord developer portal, as linked above. If you are just trying to run a local copy, you can proceed to the Utilizing the Bot section. If you plan on contributing to development, read on.
+By this point it is assumed you have already made a development server and bot application within the Discord developer portal, as linked above. If you are just trying to run a local copy, you can proceed to the [Runtime and Code Management](./Runtime%20and%20Code%20Management) section. If you plan on contributing to development, read on.
 
 ## Setting up a developer environment
 

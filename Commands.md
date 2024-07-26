@@ -236,6 +236,8 @@ And for current gen OU, it something like:
 
 `/config cc add channel: #cc-int-test tier: ou gen: sv`
 
+The forums that Chatot's tracks for C&C status updates are defined within the CMS's Formats page. If a new C&C forum is created (i.e. at the start of a gen), this CMS page will need to be updated as well to point Chatot to it. **If it's a new subforum, setting Chatot to track it via the above command is not enough to receive alerts**. However, for any established subforums, this step is unnecessary. If you have any issues, questions, or doubts, contact shiny finder. Editing of the Formats page is restricted to Smogon badgeholders.
+
 --
 
 #### config cc remove
@@ -1395,6 +1397,8 @@ Although not a command, another primary feature of the bot is to monitor the RMT
 ## C&C Monitoring
 
 Chatot also tracks the C&C progress of threads posted in the relevant subforums. It does this by monitoring the thread titles and prefixes for changes. The bot will look for text such as `QC/GP #/#` or the thread prefix to determine what stage the thread is in. The exact format is flexible, although the QC/GP indicator should come before the numbers. In the case of OMs or past-gen analyses, the title/prefix is also used to determine the applicable generation or meta, as appropriate. Any of the standard abbrevations for the gen can be used (i.e. ORAS, BW, Gen 5, ss, etc). Note that the bot periodically checks for updates, so alerts may not be immediate.
+
+Setting up a subforum to be tracked by Chatot is done within the Formats tab of the dex, available to be edited by anyone with a forum badge.
 
 ## CA Monitoring
 

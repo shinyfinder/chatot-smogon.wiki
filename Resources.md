@@ -20,6 +20,5 @@ This page serves as a compendium of resources you may find helpful.
 
 
 ## Source
-* [Chatot](https://github.com/shinyfinder/chatot-smogon)
+* [Main Smogon repo (Private)](https://github.com/smogon/smogon.com)
 * [Chatot-assets](https://github.com/shinyfinder/chatot-assets)
-* [Main Smogon repo](https://github.com/smogon)

@@ -6,11 +6,11 @@ Chatot is a Discord bot created for and managed by the Smogon community. The bot
 
 ## Enabling Developer Mode
 
-Before proceeding, enable developer mode within Discord. The primary thing this does is enable you to copy IDs from within the client. These IDs will likely be required at some point or another (espically the user ID, which you may need to ban someone who's not currently in the server, for example), so turn it on now before doing anything else. Seriously, please do it.
+Before proceeding, enable developer mode within Discord. The primary thing this does is enable you to copy IDs from within the client. These IDs will likely be required at some point or another (espically the user ID, which you may need to ban someone who's not currently in the server, for example), so turn it on now before doing anything else. Seriously, please do it. Here's how:
 
 ### Desktop
 
-In the bottom left corner of the client, click the gear icon to open your User Settings
+In the bottom left corner of the client, click the gear icon to open your User Settings.
 
 ![Desktop user settings](./images/desktop_cog.PNG)
 
