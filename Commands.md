@@ -1404,6 +1404,10 @@ Setting up a subforum to be tracked by Chatot is done within the Formats tab of 
 
 Chatot tracks the progress of Custom Avatar (CA) submissions. When a submission moves to the QC stage, the spriters are tagged in the Smeargle Studio discord with a link to the thread and the attached sprite image. This functionality does not have an associated command.
 
+## Draft League Ad Monitoring
+
+Chatot relays approved Draft leagues from the forums into the Smogon Draft Discord server, along with relevant info like the title, format, and signup close date. The checks for new posts are roughly every 30 seconds, subject to change. This functionality does not have an associated command.
+
 ## Just For Fun
 
 Chatot may also respond to some text in the chat even without a slash command. Staff can configure this functionality with the `/config fun` group of commands. These features may change at any time (or removed if abused) and are meant to be Easter eggs, so they will remain undocumented. If you're nice to the bot you might just find some!
