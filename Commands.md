@@ -454,6 +454,23 @@ Uses the information contained in the SmogDex to give detailed information on th
 
 ---
 
+### dumpunverified
+`/dumpunverified <guild>`
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Finds the users in a server not verified with Chatot
+
+**Scope**: Guild
+
+**Default permissions users must have**: Admin (dev-only command)
+
+`guild`: Name/id of the server
+
+Returns the list of users in a server that do not have a connected forum account. Presumably, these are all the users who were manually verified without Chatot. This is currently a dev-only command. If you need this information, contact shiny finder for the list or alternatives.
+
+---
+
 ### edit
 `Right click/long press on message > Apps > edit`
 
