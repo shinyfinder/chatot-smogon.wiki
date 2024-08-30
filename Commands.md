@@ -558,6 +558,38 @@ This subcommand combines the `/whois forum` and `/whois discord` features to fin
 
 ---
 
+### games
+```
+/games hilo
+/games kunc
+/games wooloo
+```
+
+**Additional required permissions for Chatot**: React to Messages (hilo), Attach Files (wooloo)
+
+**Description**: Starts a game in the chat
+
+**Scope**: Global
+
+**Default permissions users must have**: Admin
+
+At present, Chatot comes with the following 3 games. All games have a set time limit, ranging from 1-10 minutes, and only the current gen is used. One game per channel is allowed to be running at a time. This is a standard command and not influenced by the "fun" settings.
+
+#### hilo
+
+Also known as "over-under," the goal of the game is to guess whether the Pokemon's stat is higher or lower than the provided value. Users guess by reacting to the post.
+
+#### kunc
+
+Players are given 4 moves from a random SmogDex set in the current gen. Players then try to be the first one to guess the name of the Pokemon in the chat.
+
+#### wooloo
+
+Also known as "sheep," players are given 5 random questions. The goal is for each player to guess the answer to the questions they think everyone else will put. Whoever gets the most matches wins. At the end of the round, Chatot posts the top 3 scores and a file containing everyone's guesses.
+
+---
+
+
 ### gban
 ```
 /gban user <user> [reason]
