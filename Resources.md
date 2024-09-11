@@ -17,6 +17,7 @@ This page serves as a compendium of resources you may find helpful.
 * [Node](https://nodejs.org/en/)
 * [TypeScript Tutorial](https://www.typescripttutorial.net/) | [W3Schools TS](https://www.w3schools.com/typescript/)
 * [JavaScript Tutorial](https://www.w3schools.com/js/default.asp)
+* [Docker](https://www.docker.com/products/docker-desktop/)
 
 
 ## Source
