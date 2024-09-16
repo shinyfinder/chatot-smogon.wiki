@@ -12,7 +12,7 @@ Setting the global flag to `true` will cause the command to be deployed globally
 
 With Docker running on your system, open a new terminal and navigate to the root project directory. Establish a live connection to the production server with `pnpm tunnel`.
 
-Then, open a new terminal, navigate to the project's root directory, and start the bot from the terminal with ` pnpm chatot`.
+Then, open a new terminal, navigate to the project's root directory, and start the bot from the terminal with `pnpm chatot`.
 
 You should see that the bot is now online in Discord. To confirm it is responding to commands, post the following within Discord:
 

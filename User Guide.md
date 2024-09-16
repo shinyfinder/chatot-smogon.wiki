@@ -2,7 +2,7 @@ While the other pages in this wiki provide technical insight into the bot, this 
 
 ## What is Chatot
 
-Chatot is a Discord bot created for and managed by the Smogon community. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you've probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added to your server, its commands will show up here as well.
+Chatot is a Discord bot created for and managed by the Smogon community. The bot utilizes a hybrid approach to commands, offering users the ease of slash commands and, at times, the speed of prefix commands. If you've been around Discord for a while, you've probably come arcoss prefix commands, which are invoked by starting your message with some special character. Slash commands are all the rage nowadays, for various reasons, but they are invoked by starting your message with `/`. Discord already has a few built in if you'd like to try them out. Simply type `/` and you can scroll through the list of available commands. Once Chatot is added, its commands will show up here as well.
 
 ## Enabling Developer Mode
 
@@ -53,9 +53,17 @@ On mobile, to grab the user's ID, open their profile by clicking on their profil
 
 In addition to making your life easier while using Chatot, you can now quickly link to a user's profile even if they aren't in the server. To do so enter `<@id>` into the chat, where 'id' is replaced with the ID you copied (you need the @ symbol still).
 
-## Inviting the bot to your server
+## Adding Chatot
 
-To invite Chatot to a server, you must have the "Manage Server" permission flag in it. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=1375731838150&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server. The invite link comes pre-set with some core permissions, but these can be modified at any time within Discord after the bot has joined. Authorize the bot to join and it'll show up in your userlist. Alternatively, you can open the bot's user profile (left click on username, or right click > Profile) within Discord and click Add to Server. 
+Chatot supports both guild (server) and User Application installation contexts. That means that by clicking Chatot's invite link or the Add App button on its profile, you are presented a choice of where to install it--either a server or your Discord account. Your choice determines where Chatot can be used, by whom, and which commands you will have available. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=1375731838150&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server.
+
+To invite Chatot to a server, you must have the "Manage Server" permission in that server. Click the invite link and choose "Add to Server." The invite link comes pre-set with some core permissions, but these can be modified at any time within Discord after the bot has joined. Authorize the bot to join the server you select in the next menu and it'll show up in the server's userlist. Alternatively, you can open the bot's user profile (left click on username, or right click > Profile) within Discord and click "+ Add App." Adding it to a server means full access to the list of [commands](./Commands), and anyone can use Chatot, subject to any permissions. By default, regular users only have access to a few commands, and as you go up the staff hierarchy, more commands are available to use (i.e. banning, logging, etc). Some commands are also available by DMing Chatot as you would a normal user. To use a command in a DM to Chatot, you must share a server with Chatot and have DMs enabled; having this permission disabled in your user settings will result in a error like "Unknown Integration" when you try to use a command in DMs.
+
+To install Chatot to your personal Discord account, click the invite link or the "Add App" button on Chatot's profile and select the option to "Try It Now." This option allows you to use select commands anywhere on Discord, not just in servers that have added Chatot! Anywhere includes DMs with Chatot (even if you have DMs disabled), DMs with other users, and group DMs. Your usage of these commands in a server is subject to your permissions within the server. For example, you can't use a command in a channel where you don't have posting access. Further, if staff has disabled your ability to use the command (or any command), the command response within that server will only be visible to you. Meaning, you may still be able to use the command, but responses that would normally show up for everyone will only show up for you in servers where the command is disabled. If you wish, you can later revoke Chatot's link to your account by going to your Discord user settings > Authorized Apps. Chatot does not monitor regular messages or events in your DMs; it just replies to used slash command.
+
+One quick side note: the wording on Discord is a bit confusing when you agree to add Chatot to your account. You're granting access for Chatot to DM you, not me. I suppose I'm vicariously DMing you via Chatot, but...yeah. Don't think too hard on it.
+
+The rest of this guide assumes a full server installation.
 
 ## Managing permissions
 
@@ -115,7 +123,8 @@ To begin, type `/` in the chat. This will bring up a list of commands that you c
 ## TLDR
 
 1. Enable developer mode within Discord
-1. Click the invite link [above](./User%20Guide#inviting-the-bot-to-your-server)
+1. Click the invite link [above](./User%20Guide#Adding%20Chatot)
+1. Choose to install to your account or a server. If a server...
 1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
 1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list
 1. Use via `/`

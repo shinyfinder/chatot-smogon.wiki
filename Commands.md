@@ -20,11 +20,21 @@ Smogon Integrations:
 * Linking your Discord and forum profiles
 * Rate-My-Team notifications (main Smogon Discord only)
 
+Fun!:
+* Response to regular text (configurable)
+* Games, like kunc and sheep.
+
 And more. The list of features is ever growing. All commands are described on this page, which is updated whenever new features are released.
 
 ## Command usage
 
 In the following list of commands, <> denote required fields while [] denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
+
+Some commands are available in DMs or anywhere on Discord via a [user installation](./User%20Guide#Adding%20Chatot).These are defined in the `scope` fields below, using the following syntax:
+* All guilds - command is available in any guild (server) that has added Chatot.
+* Select guilds - command is available only in certain Chatot guilds.
+* DMs with Chatot - command is usable in DMs with Chatot (subject to your DM perms).
+* DMs with others - command is usable in DMs with 1+ users other than Chatot (requires User install).
 
 Chatot relies on slash commands. If you aren't familiar with them, slash commands are integrated into your Discord clients and can be accessed at any time by using the '/' key. Once you select a command, Discord will prompt you for the required information and give you a list of optional fields. You can either click on them or hit tab/arrow keys to navigate through them (I haven't tried it on mobile, but I imagine it's pretty straightforward). Tab is your friend. It will take a little bit of time to get used to them if you aren't already, but I'm sure you'll find they offer many QoL improvements over the prefix system.
 
@@ -41,7 +51,7 @@ If you mod a server, it is highly recommended you [enable developer mode](./User
 
 **Description**: Adds an image to the server as an emoji under the specified name
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage stickers and emojis
 
@@ -60,7 +70,7 @@ Emoji names must be at least 2 characters long and only contain alphanumeric cha
 
 **Description**: Bans a user from the guild in which the command is used.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban members
 
@@ -104,7 +114,7 @@ Fetches a channel by its id. Currently a dev-only command.
 
 **Description**: Checks whether the provided user can be banned from every guild the bot is in.
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
@@ -134,7 +144,7 @@ When selecting a user, the client will prompt with a selection of users within t
 
 **Description**: Configures server specifications for various commands
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -340,7 +350,7 @@ This command resets the fun configuration to its default values for the server. 
 
 **Description**: Unit converter
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -374,7 +384,7 @@ Input units are assumed based on the option provided to `to`. The assumed mappin
 
 **Description**: Manages the database of custom prefix commands registered to the server
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage Guild (Server) & Manage Roles
 
@@ -393,7 +403,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Desription**: Deletes all instances of your personal information from Chatot's databases in accordance with the privacy policy
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -415,7 +425,7 @@ Users are prompted with a confirmation message before continuing.
 
 **Desription**: Prints a link to the SmogDex entry for the specified Pokemon.
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -429,7 +439,7 @@ Users are prompted with a confirmation message before continuing.
 
 **Desription**: Prints a link to the Smogon Discord server directory.
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -442,7 +452,7 @@ Users are prompted with a confirmation message before continuing.
 
 **Description**: Lists detailed information about the provided Pokemon/nature/item/ability/etc
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -457,14 +467,6 @@ Uses the information contained in the SmogDex to give detailed information on th
 ### dumpunverified
 `/dumpunverified <guild>`
 
-**Additional required permissions for Chatot**: None
-
-**Description**: Finds the users in a server not verified with Chatot
-
-**Scope**: Guild
-
-**Default permissions users must have**: Admin (dev-only command)
-
 `guild`: Name/id of the server
 
 Returns the list of users in a server that do not have a connected forum account. Presumably, these are all the users who were manually verified without Chatot. This is currently a dev-only command. If you need this information, contact shiny finder for the list or alternatives.
@@ -478,7 +480,7 @@ Returns the list of users in a server that do not have a connected forum account
 
 **Description**: Edits a modpost
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -502,7 +504,7 @@ Right click/long press on the message you wish to edit, then expand Apps. Clicki
 
 **Desription**: Manages the friend code database.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -527,7 +529,7 @@ Adds/removes/lists the friend codes associated with a user. Removing a FC remove
 
 **Desription**: Finds a user or ban with the provided criteria
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -569,7 +571,7 @@ This subcommand combines the `/whois forum` and `/whois discord` features to fin
 
 **Description**: Starts a game in the chat
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Admin
 
@@ -602,7 +604,7 @@ Also known as "sheep," players are given 5 random questions. The goal is for eac
 
 **Description**: Bans specified user(s) from every server the bot is in
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
@@ -650,7 +652,7 @@ This command is only usable in the main Discord server by Senior Staff.
 
 **Description**: Unbans the specified user from every server the bot is in, keeping in place separate bans
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
@@ -672,7 +674,7 @@ This command essentially undoes a global ban done with the `/gban` subcommands. 
 
 **Description**: Prevents a thread from being archived
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage Threads
 
@@ -687,7 +689,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 **Description**: Kicks a user from the guild in which the command is used.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Kick members
 
@@ -709,7 +711,7 @@ Prevents the thread/forum post in which it is used from being archived. For this
 
 **Description**: Checks whether and how a Pokemon learns a move
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -736,7 +738,7 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 **Description**: Manages live tour signups
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
@@ -771,7 +773,7 @@ Signups are currently soft limited to 2 weeks.
 
 **Description**: Enables / disables logging into the specified channel.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban members
 
@@ -797,7 +799,7 @@ This command is used to toggle logging to a specific text-based channel. Once lo
 
 **Description**: Posts a list of guild-level actions against a specified user.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban members
 
@@ -818,7 +820,7 @@ Logged actions are:
 
 **Description**: Has Chatot post/edit the post you specify
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban members
 
@@ -842,7 +844,7 @@ The modal is only valid for 5 minutes, so it is recommended to craft your post e
 
 **Description**: Opts in the server into/out of gbans.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban members
 
@@ -857,7 +859,7 @@ Unofficial Smogon servers can run this command in order to opt into or out of gl
 
 **Description:** Responds with 'pong'. Useful for determining that the bot is live and receiving events.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -876,7 +878,7 @@ Populates the database of global bans by pulling the bans from the dev server. T
 
 **Description**: Posts a Pokemon's randbats sets
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -899,7 +901,7 @@ This command is experimental. It is a port of the PS `/randbats` command and may
 
 **Description**: Posts a random picture of the goodest of boys, Rex
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: Admin
 
@@ -918,7 +920,7 @@ This command has a 10 second cooldown, per server.
 
 **Description**: Manages the database of RMT raters
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Manage Roles
 
@@ -937,7 +939,7 @@ Add and remove are self evident. `removeall` removes a rater from every format t
 
 **Description**: Lists the the registered team raters
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -957,7 +959,7 @@ If a format is provided, all of the raters for that format are provided. Providi
 
 **Description**: Outputs a list of unique usernames who reacted to the post
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -981,7 +983,7 @@ This is a message context menu command. To access, right click (long press on mo
 
 **Description**: Allows users to react to a message to receive a role
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage Roles
 
@@ -1009,7 +1011,7 @@ Emojis must be available in the server in which the command is used. The same em
 
 **Description**: Creates a reminder for the specified time
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -1040,7 +1042,7 @@ Note that the times sent are the minimum times after which you will be reminded.
 
 **Description**: Dumps the linecounts of users with the Competitive Helper role over the specified time period and manages the channels tracked for new RMTs
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Ban members
 
@@ -1084,7 +1086,7 @@ If a `meta` is provided, new RMTs for that meta will no longer be tracked within
 
 **Description**: When a new RMT is posted, the initiator of this command will be pinged according to their specified online status.
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
@@ -1108,7 +1110,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Description**: Mananges the roles assigned to a member
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage Roles
 
@@ -1127,7 +1129,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 
 **Description**: Lists the servers the bot is in
 
-**Scope**: Guild
+**Scope**: Select guilds
 
 **Default permissions users must have**: Ban members
 
@@ -1145,7 +1147,7 @@ Lists the names of the servers in alphabetical order and the total server count.
 
 **Description**: Retrieves the sprite for the specified Pokemon
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -1165,16 +1167,9 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 ### syncdb
 `/syncdb <scope>`
 
-**Additional required permissions for Chatot**: None
-
-**Description**: Rebases the C&C or Custom Avatar caches by polling all threads in the relevant subforums; also updates the active list of gbans
-
-**Scope**: Guild (Dev command)
-
-**Default permissions users must have**: Admin
-
 `scope`: Which database to resync (options are C&C, Custom Avatar, or Gbans)
 
+Rebases the C&C or Custom Avatar caches by polling all threads in the relevant subforums; also updates the active list of gbans. Dev command.
 
 ---
 
@@ -1185,7 +1180,7 @@ If no gen is provided, the lastest available is used. Regular sprites are pulled
 
 **Description**: Ensures all gbans are enforced in the current server
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -1202,7 +1197,7 @@ If you have logging enabled, Chatot will report if it has trouble banning a user
 
 **Description**: Retrieves the Dex resources for the given tier
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -1221,7 +1216,7 @@ An embed is posted to the channel in which the interaction is used. The embed co
 
 **Description**: Times out a user from the guild in which the command is used.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Moderate/Timeout members
 
@@ -1246,7 +1241,7 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 
 **Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usuable by everyone)
 
@@ -1272,7 +1267,7 @@ Most options are self evident. When entering the hour, please use a 24 hr format
 
 **Description**: Manages the tour ping relay system across servers
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -1354,7 +1349,7 @@ This subcommand is used to remove a tour from the list of subscribables. Any ser
 
 **Description**: Sets a pin to be kept at the top of the pin list
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Manage Messages
 
@@ -1378,7 +1373,7 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 
 **Desription**: Unlinks a user's Discord and forum accounts.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -1393,7 +1388,7 @@ Removes the link between a user's Discord and Smogon forum profiles. This will a
 
 **Desription**: Links a user's Discord and forum accounts.
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -1413,7 +1408,7 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 
 **Description**: Returns the pair to a passed Discord or forum account
 
-**Scope**: Global
+**Scope**: All guilds
 
 **Default permissions users must have**: Ban Members
 
@@ -1435,7 +1430,7 @@ To return data, users who are looked up with this command must first have linked
 
 **Description**: Posts a link to this page
 
-**Scope**: Global
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usuable by everyone)
 
