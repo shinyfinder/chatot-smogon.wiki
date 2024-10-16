@@ -1393,7 +1393,7 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 ---
 
 ### verify
-`/verify [profile]`
+`/verify`
 
 **Additional required permissions for Chatot**: Manage Roles
 
@@ -1403,9 +1403,7 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 
 **Default permissions users must have**: None (usable to everyone)
 
-`profile`: URL to the user's Smogon forum profile.
-
-Allows a user to link their Discord profile by providing the URL or username (case sensitive) of their forum profile. Users must have their Discord username (the all-lowercase-unique-to-them one) in their Account Details > Identities page. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server.
+Allows a user to associate their Discord profile to their forum account. Running the command will present users with a unique URL to the forums, which will detect their login and associate their accounts (previously, users were required to enter their Discord username into their Identities field; this is no longer required). This association cannot be removed or updated once established, given users are only allowed 1 forum account. However, users may associate any number of Discord accounts to their forum account. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server. Staff can lookup this association at any time with the `/whois` family of commands.
 
 ---
 
@@ -1427,9 +1425,9 @@ Allows a user to link their Discord profile by providing the URL or username (ca
 
 The `discord` subcommand is used to get a user's forum information given their discord profile or user id. Selecting a user's profile from the suggested options is only available if the user is in the server. Looking up the profile of users who are not currently in the server should be done via their Discord user id (ids can also be used if they are in the server). 
 
-The `forum` subcommand is used to get a user's Discord(s) given a link to their forum profile or their forum username. Note that username queries are case sensitive. Discord users do not need to be in the server for this command to work.
+The `forum` subcommand is used to get a user's Discord(s) given a link to their forum profile or their forum username. Note that username queries are case sensitive.
 
-To return data, users who are looked up with this command must first have linked their accounts with the `/verify` command.
+Discord users do not need to be in the server for these commands to work. To return data, users who are looked up with this command must first have linked their accounts with the `/verify` command.
 
 
 ---
