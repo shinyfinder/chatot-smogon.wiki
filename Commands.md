@@ -939,9 +939,10 @@ This command has a 10 second cooldown, per server.
 /rater add <format> <user>
 /rater remove <format> <user>
 /rater removeall <user>
+/rater list
 ```
 
-**Additional required permissions for Chatot**: Send messages in threads
+**Additional required permissions for Chatot**: Add Reactions (`/rater list` only)
 
 **Description**: Manages the database of RMT raters
 
@@ -953,7 +954,7 @@ This command has a 10 second cooldown, per server.
 
 `user`: Username (or id) of the rater
 
-Add and remove are self evident. `removeall` removes a rater from every format they are listed under.
+Add and remove are self evident. `removeall` removes a rater from every format they are listed under. `list` replies with a paginated embed the interaction creator can navigate via reactions. All raters and their respective formats are listed; to list a subset of formats or users, see the `/raters` command.
 
 ---
 
