@@ -729,7 +729,7 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 ### livetour
 ```
-/livetour create <title> <duration> <units>
+/livetour create <title> <channel> <duration> <units>
 /livetour extend <post> <duration> <units>
 /livetour close <post>
 ```
@@ -744,17 +744,19 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 `title`: Name for the live tour. Used as the embed title
 
+`channel`: The channel to which the signup post is sent
+
 `duration`: How long signups are open or extended
 
 `units`: The time units of the duration
 
-`post`: Message link to or id of the signup post
+`post`: Message link to the signup post
 
 This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored. Here is an example of the input/output:
 
 ![Livetour create example](./images/livetour_create.PNG)
 
-In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided duration, relative to the original close date. Users may provide a link to the signup post (right click > Copy Message Link) or the message id of the signup post (requires dev mode to be enabled; right click > Copy Message ID).
+In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided duration, relative to the original close date. Users may provide a link to the signup post (right click > Copy Message Link).
 
 Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
 
