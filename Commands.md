@@ -350,7 +350,7 @@ This command resets the fun configuration to its default values for the server. 
 
 **Description**: Unit converter
 
-**Scope**: All guilds
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -388,11 +388,37 @@ Input units are assumed based on the option provided to `to`. The assumed mappin
 
 **Default permissions users must have**: Manage Guild (Server) & Manage Roles
 
-`name`: Unique identifier for the command (prefix + name is how you execute it), specified by the user on creation
-
-Custom commands allow users to create prefix commands for their server. Creation requires specifying a prefix (most special characters), a name, and the text to print. Users are able to define custom snippets of text they can readily post with the bot. A modal (popup) is used when adding or editing a registered custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Using `custom list` will print the list of registered prefix+identifiers. Custom commands can be used anywhere *and by anyone* in the guild in which they are registered, so try not to create commands that will be abused.
+Custom commands are prefix commands, which users can use by entering the command on its own line in the chat, i.e. `!rule1`. Users are able to define custom snippets of text they can readily post with the bot. Custom commands can be used anywhere *and by anyone* in the guild in which they are registered, so try not to create commands that will be abused.
 
 For customs to work, Chatot must have read and post message permissions in the channel in which the custom command is used.
+
+--
+
+#### custom add
+
+Creation requires specifying a prefix (most special characters), a name, and the text to print. A modal (popup) is used when adding a custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Command names (the text users enter into the chat to invoke it) must be unique, even if different prefixes are used.
+
+--
+
+#### custom remove
+
+`name`: Unique identifier for the command (exclude the prefix), specified by the user on creation
+
+Deletes the provided custom command. For example, if you have a command that users enter `!rule1` into the chat to use, the `name` field is `rule1`. Custom commands registered to the server can be retrieved with `/custom list`. Although `/custom list` provides both the prefix and command name, please exclude the prefix when entering the name in `/custom remove`.
+
+--
+
+#### custom edit
+
+`name`: Unique identifier for the command (exclude the prefix), specified by the user on creation
+
+This subcommand allows you to edit the prefix and output for the provided command name. If you wish to rename the command, you have to delete it and readd it under the new name.
+
+--
+
+#### custom list
+
+Lists all custom commands and their required prefixes registered to the server.
 
 ---
 
@@ -403,7 +429,7 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 **Desription**: Deletes all instances of your personal information from Chatot's databases in accordance with the privacy policy
 
-**Scope**: All guilds
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
@@ -508,13 +534,35 @@ Right click/long press on the message you wish to edit, then expand Apps. Clicki
 
 **Default permissions users must have**: None (usable to everyone)
 
-`game`: The game the FC is for (i.e. HOME, Switch, 3ds)
+--
 
-`code`: The FC
+#### fc add
+
+`game`: The game the friend code is for (i.e. HOME, Switch, 3ds)
+
+`code`: Your friend code
+
+Adds your friend code for the selected platform to the database. Can be retrieved or deleted with the other commands.
+
+--
+
+#### fc remove
+
+`game`: The game the friend code is for (i.e. HOME, Switch, 3ds)
+
+`code`: Your friend code
+
+Removing a friend code removes all of the stored entries for the specified platform, or only the specific code if provided.
+
+--
+
+#### fc list
+
+`game`: The game the friend code is for (i.e. HOME, Switch, 3ds)
 
 `user`: Discord user to list the FC for. If not provided, the initiator of the command is used.
 
-Adds/removes/lists the friend codes associated with a user. Removing a FC removes all of the stored entries for the specified game, or only the specific code if provided. FCs are listed with `/fc list` for the initiator of the command by default, or for specified user if provided.
+Friend codes are listed for the initiator of the command by default, or for specified user if provided.
 
 ---
 
@@ -556,6 +604,8 @@ The `/find ban` subcommand extends the ban search functionality within Discord. 
 
 `discord`: The profile or user ID of the user's Discord
 
+Deprecated as any alts are now provided with all subcommands of `/whois`. 
+
 This subcommand combines the `/whois forum` and `/whois discord` features to find verified Discord accounts that share a common Smogon forum account. Links to the user profiles are returned if any alts are found.
 
 ---
@@ -577,15 +627,20 @@ This subcommand combines the `/whois forum` and `/whois discord` features to fin
 
 At present, Chatot comes with the following 3 games. All games have a set time limit, ranging from 1-10 minutes, and only the current gen is used. One game per channel is allowed to be running at a time. This is a standard command and not influenced by the "fun" settings.
 
-#### hilo
+--
+
+#### games hilo
 
 Also known as "over-under," the goal of the game is to guess whether the Pokemon's stat is higher or lower than the provided value. Users guess by reacting to the post.
 
-#### kunc
+-- 
+#### games kunc
 
 Players are given 4 moves from a random SmogDex set in the current gen. Players then try to be the first one to guess the name of the Pokemon in the chat.
 
-#### wooloo
+--
+
+#### games wooloo
 
 Also known as "sheep," players are given 5 random questions. The goal is for each player to guess the answer to the questions they think everyone else will put. Whoever gets the most matches wins. At the end of the round, Chatot posts the top 3 scores and a file containing everyone's guesses.
 
@@ -608,15 +663,21 @@ Also known as "sheep," players are given 5 random questions. The goal is for eac
 
 **Default permissions users must have**: Admin
 
+This group of commands is only usable in the main Discord server by Senior Staff.
+
+If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Similarly, an embed will be posted to the logging channel where the ban failed. Note that if a user is already banned from the server, no log will be emitted. 
+
+When the bot joins a new server, Senoir Staff is given a prompt to mark the server as official, which enforces gbans and disables the server's ability to opt out of them. The default classification when Chatot joins a new server is unofficial opted out.
+
+--
+
+#### gban user
+
 `user`: Username (id) of the person to ban
 
 `reason`: Optional reason for the audit log/modlog embed. Defaults to 'Banned from forums'
 
-`server`: Name (case insensitive) or id of the server to no longer/restore gban enforcement
-
-This command allows you to ban a single user (`/gban user`) or a group of users (`/gban group`) from every guild the bot is in. When banning a single user, you have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
-
-When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided. When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user(s) are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
+This command allows you to ban a single user from every official Smogon server and any unofficial servers subscribed to the feature with `opt in`. You have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user are returned as well. You may consider running this command again for these accounts; however, Discord bans are inherently IP based.
 
 For this command to work, Chatot must have read message and post permissions in the channel in which the command is used. The user who initiated the command will be prompted with a y/n selection, which they respond with in a subsequent message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 minute to respond. Upon total success, the bot will post something along the lines of
 
@@ -635,13 +696,30 @@ Note that errors are only relayed for official servers, which ignore the opt-in 
 | N | Y | Y | N |
 | N | N | N | N |
 
-If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Note that if a user is already banned from the server, no log will be emitted. Similarly, an embed will be posted to the logging channel where the ban failed.
 
-When a bot joins a new server, Senoir Staff is given a prompt to mark it as official. The default state is unofficial opted out.
+--
 
-Passing a server name/id to the enforce subcommand will mark it as official. Gban errors are reported only for official servers and these servers cannot opt out of gbans. Passing a server name or id to the unenforce subcommand will unmark it as being official; in this case, the server is automatically opted in so that there is no interruption in gban service. However, the server is now able to opt out if they desire.
+#### gban group
 
-This command is only usable in the main Discord server by Senior Staff.
+When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided ("Banned from forums"). When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user(s) are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
+
+The output and behavior of this command is otherwise the same as `/gban user`, which is described above.
+
+--
+
+#### gban enforce
+
+`server`: Name (case insensitive) or id of the server to restore gban enforcement (mark it as official)
+
+Passing a server name/id to the enforce subcommand will mark it as official. Gban errors are reported only for official servers and these servers cannot opt out of gbans.
+
+--
+
+#### gban unenforce
+
+`server`: Name (case insensitive) or id of the server to remove gban enforcement (mark it as unofficial)
+
+Passing a server name or id to the unenforce subcommand will unmark it as being official; in this case, the server is automatically opted in so that there is no interruption in gban service. However, the server is now able to [opt out](./Commands#opt) if they desire.
 
 ---
 
@@ -742,6 +820,10 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 **Default permissions users must have**: Admin
 
+--
+
+#### livetour create
+
 `title`: Name for the live tour. Used as the embed title
 
 `channel`: The channel to which the signup post is sent
@@ -750,17 +832,32 @@ Checks whether a move is in a Pokemon's learnset and returns the methods by whic
 
 `units`: The time units of the duration
 
-`post`: Message link to the signup post
+This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored.
 
-This command is used to manage signups for a live tour within the main Smogon Discord. Running the `create` subcommand will post an embed to the live tour announcement channel containing the provided title, relative timestamp signups will close, and the name of the host (assumed to be the person who ran the command). Users signup for the tour by reacting with a thumbs-up emoji, which the bot seeds on the embed when posted. At the end of the signup period, the bot collects the usernames of the people who reacted and pings the host with the list in the channel where the command was run. Subsequent reactions to this post after the signup period, reactions other than thumbs-up, and any reactions from the bot are ignored. Here is an example of the input/output:
+Signups are currently soft limited to 2 weeks. Here is an example of the input/output:
 
 ![Livetour create example](./images/livetour_create.PNG)
 
+--
+
+#### livetour extend
+
+`post`: Message link to the signup post
+
+`duration`: How long signups are open or extended
+
+`units`: The time units of the duration
+
 In the event signups need to be extended, users may run the `extend` subcommand. This command extends (or reopens) the signup window for the provided duration, relative to the original close date. Users may provide a link to the signup post (right click > Copy Message Link).
+
+--
+
+#### livetour close
+
+`post`: Message link to the signup post
 
 Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
 
-Signups are currently soft limited to 2 weeks.
 
 ---
 
@@ -993,9 +1090,6 @@ If a format is provided, all of the raters for that format are provided. Providi
 
 This is a message context menu command. To access, right click (long press on mobile) on a message, then go to Apps > reactors. A code block containing a list of unique usernames who reacted to the message will be (ephemerally) printed to the chat. Messages that are too long will be truncated, resulting in partial or missing usernames. For a full list of names in those cases, use the Discord client to view the reactions (right click > View Reactions). Reactions from the bot are automatically ignored.
 
----
-
-
 
 
 ---
@@ -1003,7 +1097,7 @@ This is a message context menu command. To access, right click (long press on mo
 ### reactrole
 ```
 /reactrole init [message]
-/reactrole add <role> <emoji> <description> [messaage]
+/reactrole add <role> <emoji> <description> [message]
 /reactrole remove <emoji>
 /reactrole clear [message]
 ```
@@ -1015,7 +1109,19 @@ This is a message context menu command. To access, right click (long press on mo
 
 **Default permissions users must have**: Manage Roles
 
+--
+
+#### reactrole init
+
 `message`: ID of the message users react on
+
+Initializes a post--whether to have Chatot post a new one or to use one of your own--that allows users to react to gain a role. The `init` subcommand should be used in the same channel as the message users need to react on (the remaining subcommands can be used anywhere in the server) and be located in a public channel. If no message ID is provided, the bot will post a new message to the interaction channel that will be used to receive reactions. Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles.
+
+This command must be used first before the other subcommands become active.
+
+--
+
+#### reactrole add
 
 `role`: Role the user receives upon reaction
 
@@ -1023,9 +1129,29 @@ This is a message context menu command. To access, right click (long press on mo
 
 `description`: Brief description of the role the users receive
 
-First, setup a message using the `init` subcommand. The `init` command should be used in the same channel as the message users need to react on (the remaining subcommands can be used anywhere in the server) and be located in a public channel. If no message ID is provided, the bot will post a new message to the interaction channel that will be used to receive reactions. `add / remove ` manages the database that contains the role/reaction pairs. Adding or removing an emoji will cause the bot to add/remove the specified reaction from the monitored message. Additionally, if the bot is the owner of the message, it will update the emoji list contained in the message's embed automatically. These actions do not remove the role(s) from the users. When specifying the emoji, please use the actual emoji object -- in other words, use the `:name:` syntax to post the emoji into the respective field, as if you were trying to use the emoji in a message. The `clear` subcommand, if no message id is provided, empties the reaction/role pair database for this server, clears the message of its reactions, and, if applicable, resets the embed to its initial values. In short, it provides a clean slate, which means a new react role message will need to be initialized. If a message id is provided to `clear`, only that message will be targeted/reinitialized. Note that this subcommand does not remove the roles from the users.
+`message`: ID of the message users react on
 
-Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles.
+Adds an emoji+role pair to the monitored message. Adding an emoji will cause the bot to add the specified reaction to the monitored message. Additionally, if the bot is the owner of the message, it will update the emoji list contained in the message's embed automatically. When specifying the emoji, please use the actual emoji object -- in other words, use the `:name:` syntax to post the emoji into the respective field, as if you were trying to use the emoji in a message. Emojis must be available in the server in which the command is used. The same emoji cannot be used for multiple roles.
+
+Although a required field, the `description` is only relevant for a react role message owned by the bot. This is the text that shows up in the embed posted by Chatot so users know what the role does. If you (or anyone other than Chatot) own the post, then this field is ignored. 
+
+`message` is required when you have more than 1 react role message in a server.
+
+--
+
+#### reactrole remove
+
+`emoji`: Emoji users must react with to receive their role (does not support Nitro emojis)
+
+Removes the specified emoji from the list of reactions the bot listens for on the post. Removing an emoji will cause the bot to remove the specified reaction from the monitored message. Additionally, if the bot is the owner of the message, it will update the emoji list contained in the message's embed automatically. This action do not remove the role(s) from the users. When specifying the emoji, please use the actual emoji object -- in other words, use the `:name:` syntax to post the emoji into the respective field, as if you were trying to use the emoji in a message. 
+
+--
+
+#### reactrole clear
+
+`message`: ID of the message users react on
+
+The `clear` subcommand, if no message id is provided, empties the reaction/role pair database for this server, clears the message of its reactions, and, if applicable, resets the embed to its initial values. In short, it provides a clean slate, which means a new react role message will need to be initialized. If a message id is provided, only that message will be targeted/reinitialized. Note that this subcommand does not remove the roles from the users.
 
 ---
 
@@ -1039,9 +1165,13 @@ Emojis must be available in the server in which the command is used. The same em
 
 **Description**: Creates a reminder for the specified time
 
-**Scope**: All guilds
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
+
+--
+
+#### remindme basic
 
 `method`: Whether to remind you via DM or post in a channel
 
@@ -1049,13 +1179,38 @@ Emojis must be available in the server in which the command is used. The same em
 
 `message`: Your reminder message
 
+Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. The `basic` subcommand can be used to quickly pick a time from a list of options after which you will be sent your reminder. If you wish to set a custom time, you can do so with the `custom` subcommand.
+
+Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
+
+If this command is used in DMs, only the DM method is supported. Running this command in a server will allow you to select either `method`.
+
+See `/remindme manage` for cancelling the reminder.
+
+--
+
+#### remindme custom
+
+`method`: Whether to remind you via DM or post in a channel
+
 `offset`: The UTC/GMT offset of the datetime entered (positive/negative number)
+
+`message`: Your reminder message
+
+Allows you to have the bot remind you of your `message` at the specified date and time. Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. When entering a number for the hour, please use a 24 HR time format.
+
+Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
+
+If this command is used in DMs, only the DM method is supported. Running this command in a server will allow you to select either `method`.
+
+--
+
+#### remindme manage
 
 `delete`: The timer id to cancel
 
-Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. The `basic` subcommand can be used to quickly pick a time from a list of options after which you will be sent your reminder. IF you wish to set a custom time, you can do so with the `custom` subcommand. When entering a number for the hour, please use a 24 HR time format. If you wish to see what reminders you have set for yourself or to obtain the necessary ID for canceling the reminder later on, you can use the `/remindme manage` subcommand and leave the `delete` field blank. Passing an ID to the `delete` field will attempt to cancel your specified reminder.
+If you wish to see what reminders you have set for yourself or to obtain the necessary ID for canceling the reminder later on, you can use the `/remindme manage` subcommand and leave the `delete` field blank. The output is formatted as `ID: [reminder time] [message]`. Passing an ID to the `delete` field will cancel your specified reminder.
 
-Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
 
 ---
 
@@ -1143,6 +1298,7 @@ By default, users will be pinged whenever a new RMT is posted to the RMT channel
 **Default permissions users must have**: Manage Roles
 
 `role`: Role to add/remove from users
+
 `user`: Affected users
 
 `/role` provides a way to manage the roles asigned to a group of users. If only a few members need to be modified, the add/remove subcommands can be used. At this time, 1-6 users can be specified using this subcommand. If a larger set of users need to be targeted, the mass add/remove subcommands are provided. These subcommands prompt the user with a modal (popup) in which they can enter any number of user IDs, each on their own line. To quickly remember a role from all members, the `role clear` subcommand is provided.
@@ -1269,7 +1425,7 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 
 **Description**: Embeds an entered date/time into Discord in the specified format. These embeds appear in the viewer's local time.
 
-**Scope**: All guilds
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usuable by everyone)
 
@@ -1278,7 +1434,7 @@ Durations span 1 min - 1 week. The same default times as Discord are used and ad
 
 Most options are self evident. When entering the hour, please use a 24 hr format. Although the options are presented using a 12-hour clock, they can show up to others in a 24 hour format depending on their language settings. For example, the default option will show up to others as `November 28, 2018 9:01 AM` if they have a 12 hour clock based on their Discord language settings, or `28 November 2018 09:01` if they natively use a 24 hour clock.
 
-
+Chatot will also post a copy/pastable output if you need to use the timestamp in another message.
 
 ---
 
@@ -1400,13 +1556,15 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 
 **Additional required permissions for Chatot**: Manage Roles
 
-**Desription**: Links a user's Discord and forum accounts.
+**Desription**: Links a user's Discord and forum accounts
 
-**Scope**: All guilds
+**Scope**: All guilds | DMs with Chatot | DMs with others
 
 **Default permissions users must have**: None (usable to everyone)
 
 Allows a user to associate their Discord profile to their forum account. Running the command will present users with a unique URL to the forums, which will detect their login and associate their accounts (previously, users were required to enter their Discord username into their Identities field; this is no longer required). This association cannot be removed or updated once established, given users are only allowed 1 forum account. However, users may associate any number of Discord accounts to their forum account. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server. Staff can lookup this association at any time with the `/whois` family of commands.
+
+Running this command in DMs will allow you to link your forum and Discord profiles, but your roles (server access) will not be updated. To gain access to a server, this command must be run within it.
 
 ---
 
