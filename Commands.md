@@ -518,6 +518,24 @@ Right click/long press on the message you wish to edit, then expand Apps. Clicki
 
 ---
 
+### emojistats
+```
+/emojistats dump
+/emojistats reset
+```
+
+**Additional required permissions for Chatot**: Attach Files
+
+**Desription**: Retrieves and resets the emoji usage counts for the server
+
+**Scope**: Select guilds
+
+**Default permissions users must have**: Manage Roles
+
+The `dump` subcommand is used to retrieve the emoji use counts for the server. Only the server's custom emojis are tracked across message posts and reacts. The output is a CSV file that can be imported into something like Google sheets for processing. The `reset` subcommand is used to reset the counts for the server to 0, in case you wish to track counts over a specific time. Users are presented with a confirmation before any information is deleted. As always, this action cannot be undone.
+
+---
+
 
 ### fc
 ```
