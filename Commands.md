@@ -201,6 +201,8 @@ If desired, logging can be split across several text channels. This subcommand i
 |     |     |     |
 | User Targeted | Logs actions that target a user | (un)ban, kick, (un)timeout, (un)boost |
 | Message Targeted | Logs actions that target a message | mod delete, self delete, edit, modpost edit |
+|     |     |     |
+| Server Boosting | Logs server boosts/unboosts | (un)boost |
 
 You are allowed to use any combination and any amount of each log channel type. To ensure you log everything, you should have both kinds of channel types within a pair (you do not need to have multiple pairs). Note that setting a channel type does not mean everything in that category is actually logged; logging preferences on deletions and edits can still be set with `/config logging scope`. In other words, setting the channel type chooses what *can* show up in the channel, not what *will* show up. The default configuration is 'All.'
 
