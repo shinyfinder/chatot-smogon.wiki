@@ -124,7 +124,7 @@ When selecting a user, the client will prompt with a selection of users within t
 
 ### config
 ```
-/config verify <role> <method> [accountage] [turnoff]
+/config verify <role> <method> [accountage] [approvalchan] [turnoff]
 /config logging scope [ignore] [unignore] [deletions] [edits]
 /config logging chantype <channel> <type>
 /config dex [gen] [format]
@@ -159,9 +159,15 @@ When selecting a user, the client will prompt with a selection of users within t
 
 `accountage`: Minimum age of a user's forum account, in days, to be granted access to the server (referring to join date)
 
+`approvalchan`: Channel to log new joins to grant manual approval
+
 `turnoff`: Boolean to turnoff verification for the server. Default is false. If set to true, verificiation will no longer be used.
 
-`/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
+`/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. 
+
+The `approvalchan` optional field sends a message to the provided channel for server staff to manually grant the user access, rather than Chatot automatically modifying their roles upon checking against verification requirements. The message is sent after checking against the user's banned status and forum account creation date (assuming this requirement is set). The approval message contains the user's Discord profile, linked forum profile, and two buttons -- `Approve`, which modifies the user's roles and grants them access to the server, and `Deny`, which does not modify their roles and leaves them locked out. Users may run the `/verify` command again to request access at a later date if they are denied; however, a user cannot have more than 1 outstanding approval message (i.e. barring rare circumstances, Chatot won't send multiple approval messages for the same user). It is assumed that staff will take any next steps manually if the user's access is denied (i.e. messaging them, banning them, etc). If `approvalchan` is left blank, Chatot will modify roles automatically; this is the default behavior.
+
+By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
 
 -- 
 
@@ -1391,6 +1397,15 @@ Rebases the C&C or Custom Avatar caches by polling all threads in the relevant s
 This command ensures that any active gbans are enforced in the server, without overwriting any bans you have in place. If any missing bans are found, they are banned. If any bans fail, they will be reported. To prevent error spamming, please ensure that Chatot can reasonably ban any users in question (i.e. its role is high enough in the roles list) before running this command. Users who are banned with this command are subject to being unbanned if/when the `gunban` command is run by Senior Staff.
 
 If you have logging enabled, Chatot will report if it has trouble banning a user during the global ban process in the logging channel. If you did not receive an error message and were not contacted by Senior Staff, then you can reasonably assume that the list of gbans is up to date. However, if you added Chatot recently, recently opted into gbans, or just want to make sure, feel free to run this command.
+
+---
+
+### testnotify
+`/testnotify <message>`
+
+`message`: The notification to send
+
+Tests the Discord notification infrastructure by sending a `message` to the interaction channel. Dev command.
 
 ---
 
