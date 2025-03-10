@@ -20,7 +20,7 @@ Upon running `/verify`, Chatot will give you a unqiue link to the forums. The fo
 
 ![click the link to the forums](./images/verify_response.png)
 
-* Click the link that's provided. The link will direct you to the Smogon forums and have the following form: `https://smogon.com/tools/connect-discord-account/{username}/{id}/{stuff}`. The URL will be rather lengthy; that's intended. Discord will warn you that you're leaving it, but this is a subpage of the forums, so it's as safe as those are. Click `Visit Site`.
+* Click the link that's provided. The link will direct you to the Smogon forums and have the following form: `https://smogon.com/tools/connect-discord-account/{...}`. The URL will be rather lengthy; that's intended. Discord will warn you that you're leaving it, but this is a subpage of the forums, so it's as safe as those are. Click `Visit Site`.
 
 * Your browser will open and the page will try to detect your forum login. If you are not logged in, it will tell you to do so and come back to this page. So, do that. Personally, I like to login in another tab and refresh this page if that happens. Once it detects your login, it will ask you to confirm the connection of your accounts.
 
