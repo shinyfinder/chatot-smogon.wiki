@@ -123,7 +123,7 @@ To begin, type `/` in the chat. This will bring up a list of commands that you c
 ## TLDR
 
 1. Enable developer mode within Discord
-1. Click the invite link [above](./User%20Guide#Adding%20Chatot)
+1. Click the invite link [above](./User%20Guide#Adding-Chatot)
 1. Choose to install to your account or a server. If a server...
 1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
 1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list

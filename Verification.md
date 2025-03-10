@@ -4,7 +4,7 @@ This page documents the process of connecting your Discord and Smogon forum prof
 
 Access to a large number of Smogon Discord servers is gated by having a Smogon forum account, often with a minimum forum account registration date. This process helps keep out unwanted Discord accounts (i.e. spambots) and helps staff keep track of who's who across platforms. It would be hard to reward you for your contributions if we didn't know which account you owned! This process is designed to be as simple and painless as possible, in most cases only needing to be done once.
 
-Chatot provides a way for users to connect their profiles and gain access to these servers via the `/verify` command. This page will guide you through the process so you know what to expect. This process can be done in any server with Chatot if you'd like to link your accounts, even if the server in question doesn't require verification for entry. You can even do it in [DMs](./User%20Guide#Adding%20Chatot).
+Chatot provides a way for users to connect their profiles and gain access to these servers via the `/verify` command. This page will guide you through the process so you know what to expect. This process can be done in any server with Chatot if you'd like to link your accounts, even if the server in question doesn't require verification for entry. You can even do it in [DMs](./User%20Guide#Adding-Chatot).
 
 ## How it works
 
