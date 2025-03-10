@@ -1601,6 +1601,8 @@ Allows a user to associate their Discord profile to their forum account. Running
 
 Running this command in DMs will allow you to link your forum and Discord profiles, but your roles (server access) will not be updated. To gain access to a server, this command must be run within it.
 
+A more detailed description can be found on the [Verification page](./Verification).
+
 ---
 
 ### whois
