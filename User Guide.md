@@ -108,9 +108,14 @@ The same logic applies to channel overrides. To summarize, useage of the bot can
 | @botuser (@everyone disabled)  | Ban Members  | None | Members with Ban Members perm **and** @botuser role |
 | Default (@everyone/everywhere) | Ban Members | @botuser | Members with Ban Members perm **or** @botuser role |
 
-It is highly recommended that you use the "View Server as Role" feature under the Roles menu to ensure access is setup properly. Roles which do not have access to the command will not have it appear when you type `/` into the chat. Note that if you disallow @everyone from using the bot on the Integrations > Chatot menu, no one will be able to use any command; you will need to setup explicit exceptions for each command or provide a role for the base permissions. If you wish to remove a custom override that you applied, hover over the entry and click the trashcan that appears next to the checkmark/X toggle.
+It is highly recommended that you use the "View Server as Role" feature under the Roles menu to ensure access is setup properly. Roles which do not access to the command on the permission level will not have it appear when you type `/` into the chat. Note that if you disallow @everyone from using the bot on the Integrations > Chatot menu, no one will be able to use any command; you will need to setup explicit exceptions for each command or provide a role for the base permissions. If you wish to remove a custom override that you applied, hover over the entry and click the trashcan that appears next to the checkmark/X toggle.
 
 At this time, custom commands are usable by everyone and this cannot be configured. This is not to be confused with the `/custom` command, which is restrictable. `/directory`, `/ping`, `/timestamp`, and `/wiki` do not come with pre-coded restrictions, meaning everyone can use them by default.
+
+### Location
+Permitted location is trickier to test for. The client (Discord) only really takes into account whether they have permission to use the command, but it doesn't check for *where* they can use the command. A command can still show up in the menu if they have the base permissions to use it (i.e. Ban Members), even if they don't have the ability to use it within that specific channel....super lame, I know.
+
+The benefit of location perms is that they're a little more straightforward to understand. If the All Channels option of the Integrations > Chatot menu is disabled, then people can't use Chatot commands anywhere in the server. So, you'll need to set channel overrides on the individual commands for where you want people to use them. And vice versa. If it's enabled at the top Integrations > Chatot menu, then people can use the commands in any channel they have access to. So if you want to turn some off, you'll need to set some denying overrides on the individual commands. 
 
 This is confusing, but as you play with it I'm sure it'll start to make sense.
 
