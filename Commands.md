@@ -702,19 +702,21 @@ Also known as "sheep," players are given 5 random questions. The goal is for eac
 /gban unenforce <server>
 ```
 
-**Additional required permissions for Chatot**: Ban user
+**Additional required permissions for Chatot**: Ban Member, Attach Files
 
-**Description**: Bans specified user(s) from every server the bot is in
+**Description**: Bans specified user(s) from every official or opted-in server
 
 **Scope**: Select guilds
 
 **Default permissions users must have**: Admin
 
-This group of commands is only usable in the main Discord server by Senior Staff.
+This group of commands is only usable in the main Discord server by Senior Staff and Upper Staff.
 
 If [modlogging](./Commands#modlog) is enabled, the bot will post an embed to the log channel in each server the user was banned. Similarly, an embed will be posted to the logging channel where the ban failed. Note that if a user is already banned from the server, no log will be emitted. 
 
-When the bot joins a new server, Senoir Staff is given a prompt to mark the server as official, which enforces gbans and disables the server's ability to opt out of them. The default classification when Chatot joins a new server is unofficial opted out.
+When the bot joins a new server, Senior Staff is given a prompt to mark the server as official, which enforces gbans and disables the server's ability to opt out of them. The default classification when Chatot joins a new server is unofficial opted out.
+
+The Attach Files permission is needed in case the output would exceed Discord's post character limit.
 
 --
 
@@ -748,7 +750,7 @@ Note that errors are only relayed for official servers, which ignore the opt-in 
 
 #### gban group
 
-When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided ("Banned from forums"). When entereing IDs, please enter 1 per line. At this time, there is a soft limit of 20 IDs. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user(s) are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
+When banning a group of people with `/gban group`, a popup is opened where you can enter in the IDs of the users and an optional reason for the audit log. The same default message is used if none is provided ("Banned from forums"). When entereing IDs, please enter 1 per line. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user(s) are returned as well. You may consider running this command again for these accounts; however, Discord bans are inheriently IP based.
 
 The output and behavior of this command is otherwise the same as `/gban user`, which is described above.
 
