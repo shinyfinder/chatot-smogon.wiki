@@ -22,7 +22,7 @@ Smogon Integrations:
 
 Fun!:
 * Response to regular text (configurable)
-* Games, like kunc and sheep.
+* Games, like kunc and sheep
 
 And more. The list of features is ever growing. All commands are described on this page, which is updated whenever new features are released.
 
@@ -137,8 +137,8 @@ When selecting a user, the client will prompt with a selection of users within t
 ### config
 ```
 /config verify <role> <method> [accountage] [approvalchan] [turnoff]
-/config logging scope [ignore] [unignore] [deletions] [edits]
-/config logging chantype <channel> <type>
+/config logging channel <channel>
+/config logging ignore
 /config dex [gen] [format]
 /config cc add <channel> <tier> <gen> [role] [stage] [cooldown] [tierprefix]
 /config cc remove <channel> <tier> <gen>
@@ -183,46 +183,24 @@ By passing `true` to the optional parameter turnoff, verificiation will be turne
 
 -- 
 
-#### config logging scope
-`/config logging scope [ignore] [unignore] [deletions] [edits]`
+#### config logging channel
+`/config logging channel <channel>`
 
-`ignore`: Channel in which deletions/edits are not logged
+`channel`: Channel to receive the logs
 
-`unignore`: Restores logging of the specified channel
+Chatot no longer uses the concept of logging channel types; now, all actions can be chosen individually for any channel. This command sets up the provided channel to receive server logs. Running the command presents the user with a dropdown menu where they can select which options they want logged. Once at least one change is made to the items selected in the dropdown, clicking outside of the dropdown will submit your choices. Upon submission, your choices will overwrite the saved configuration for the channel. A server is allowed any number of logging channels. Note that a user's forum profile is only printed for joins if the server uses verification.
 
-`deletions`: Whether to log deletions by `mods` or `everyone`.
-
-`edits`: Whether to log message edits in the server.
-
-`/config logging scope` configures the logging preferences for the server. Message deletions and edits are not logged in channels passed into the `ignore` field; this functionality can be restored later on by passing the channel into `unignore`. This command can also be used to configure your preferences for whether all message deletions are logged or only those by mods, as well as any message edits. By default, self deletions and edits are ignored (mod deletions are tracked by default), even if the chantype would allow them to show up. These features are only logged when enabled via this command.
+Chatot will only log message deletions and edits from channels that it has read access to.
 
 -- 
 
-#### config logging chantype
-`/config logging chantype <channel> <type>`
+#### config logging ignore
+`/config logging ignore`
 
-`channel`: Channel currently set to receive bot logs
+This command presents the user with a dropdown where they can select which channel(s) or channel category(ies) Chatot should not monitor for message deletions and edits. Choosing a channel category will automatically ignore any new channels that are added to that category. Once at least one change is made to the items selected in the dropdown, clicking outside of the dropdown will submit your choices. 
 
-`type`: The types of logs to send to the channel
+Channels (categories) chosen will overwrite the list of any currently ignored channels. To have Chatot resume monitoring of these channels, run this command and uncheck them or click the button. 
 
-If desired, logging can be split across several text channels. This subcommand is used to determine what goes where. There are a number of setups provided for selection, which are generally designed to go in pairs. The options are the following:
-
-| Option  | Description | What is Logged | 
-| ------------- | ------------- | ------------- |
-| All | Logs everything | (un)ban, kick, (un)timeout, mod delete, self delete, edit, (un)boost, modpost edits  |
-|     |     |     |
-| Edits | Only logs edits | edit, modpost edit |
-| Non-Edits | Logs everything but edits | (un)ban, kick, (un)timeout, mod delete, self delete, (un)boost |
-|     |     |     |
-| User Executed | Logs actions executed by a regular user | self delete, edit, (un)boost |
-| Mod Executed | Logs actions executed by a mod | (un)ban, kick, (un)timeout, mod delete, modpost edit |
-|     |     |     |
-| User Targeted | Logs actions that target a user | (un)ban, kick, (un)timeout, (un)boost |
-| Message Targeted | Logs actions that target a message | mod delete, self delete, edit, modpost edit |
-|     |     |     |
-| Server Boosting | Logs server boosts/unboosts | (un)boost |
-
-You are allowed to use any combination and any amount of each log channel type. To ensure you log everything, you should have both kinds of channel types within a pair (you do not need to have multiple pairs). Note that setting a channel type does not mean everything in that category is actually logged; logging preferences on deletions and edits can still be set with `/config logging scope`. In other words, setting the channel type chooses what *can* show up in the channel, not what *will* show up. The default configuration is 'All.'
 
 -- 
 
@@ -907,36 +885,6 @@ In the event signups need to be extended, users may run the `extend` subcommand.
 
 Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
 
-
----
-
-
-
-### logging
-```
-/logging enable <channel> [type]
-/logging disable <channel>
-```
-**Additional required permissions for Chatot**: Send embeds
-
-**Description**: Enables / disables logging into the specified channel.
-
-**Scope**: All guilds
-
-**Default permissions users must have**: Ban members
-
-Possible logged actions are:
-
-- Ban / Unban
-- Kick
-- Timeout / Untimeout
-- Boost / Unboost
-- Message delete (self and/or mod)
-- Message edit
-
-This command is used to toggle logging to a specific text-based channel. Once logging to a channel is enabled, preferences can be set using the [/config logging scope](./Commands#config-logging-scope) and [/config logging chantype](./Commands#config-logging-chantype) subcommands. You are allowed any number of logging channels within a server. When selecting a channel to be used for logging, you may also specify a type to be used (see [/config logging chantype](./Commands#config-logging-chantype) for more details). If no `type` is provided, it defaults to 'All.' By default, self deletions and edits are not tracked and must be manually turned on with `/config logging scope`.
-
-
 ---
 
 
@@ -998,7 +946,7 @@ Chatot will attempt to resolve any tags (user or role) and channel references in
 
 **Default permissions users must have**: Ban members
 
-Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/logging enable` so that you may be alerted of any bans or errors during the process. 
+Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/config logging channel` so that you may be alerted of any bans or errors during the process. 
 
 ---
 
@@ -1670,7 +1618,7 @@ Discord users do not need to be in the server for these commands to work. To ret
 
 ## RMT Monitoring
 
-Although not a command, another primary feature of the bot is to monitor the RMT channels in the main Smogon server and alert raters whenever there is a new team posted. The primary logic for this command is in `/src/helpers/rmt-monitor.ts`. By default, raters are notified every 6 hours, unless they unsubscribed using the `/rmtpings` command.
+Although not a command, another primary feature of the bot is to monitor the RMT channels in the main Smogon server and alert raters whenever there is a new team posted. The primary logic for this command is in `/src/helpers/rmtMonitor.ts`. By default, raters are notified every 6 hours, unless they unsubscribed using the `/rmtpings` command.
 
 
 
