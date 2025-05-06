@@ -136,7 +136,9 @@ When selecting a user, the client will prompt with a selection of users within t
 
 ### config
 ```
-/config verify <role> <method> [accountage] [approvalchan] [turnoff]
+/config verify reqs <role> <method> [accountage] [approvalchan]
+/config verify button <channel>
+/config verify disable
 /config logging channel <channel>
 /config logging ignore
 /config dex [gen] [format]
@@ -162,8 +164,8 @@ When selecting a user, the client will prompt with a selection of users within t
 
 --
 
-#### config verify
-`/config verify <role> <method> [accountage] [turnoff]`
+#### config verify reqs
+`/config verify reqs <role> <method> [accountage] [approvalchan]`
 
 `role`: Role given to/removed from verified users
 
@@ -173,15 +175,26 @@ When selecting a user, the client will prompt with a selection of users within t
 
 `approvalchan`: Channel to log new joins to grant manual approval
 
-`turnoff`: Boolean to turnoff verification for the server. Default is false. If set to true, verificiation will no longer be used.
+`/config verfiy reqs` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command or button. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. 
 
-`/config verfiy` is used to specify the requirements for a user to be considered "verified." If `method` is set to 'Removed', new users who do not meet the verification requirements are given the specified `role` on join; this role is removed once they are verified with the `/verify` command. Alternatively, if `method` is set to 'Added', new users are not granted a role unless they meet the verification requirements on join; otherwise, they are given the role once verified. Optionally, the minimum age, in days, of their forum account with respect to their forum registration date can be specified in the `accountage` field. 
+The `approvalchan` optional field sends a message to the provided channel for server staff to manually grant the user access, rather than Chatot automatically modifying their roles upon checking against verification requirements. The message is sent **after** checking against the user's banned status and forum account creation date (assuming this requirement is set). The approval message contains the user's Discord profile, linked forum profile, and two buttons -- `Approve`, which modifies the user's roles and grants them access to the server, and `Deny`, which does not modify their roles and leaves them locked out. Users may run the `/verify` command again (or push the button again) to request access at a later date if they are denied; however, a user cannot have more than 1 outstanding approval message (i.e. barring rare circumstances, Chatot won't send multiple approval messages for the same user). It is assumed that staff will take any next steps manually if the user's access is denied (i.e. messaging them, banning them, etc). If `approvalchan` is left blank, Chatot will modify roles automatically; this is the default behavior.
 
-The `approvalchan` optional field sends a message to the provided channel for server staff to manually grant the user access, rather than Chatot automatically modifying their roles upon checking against verification requirements. The message is sent after checking against the user's banned status and forum account creation date (assuming this requirement is set). The approval message contains the user's Discord profile, linked forum profile, and two buttons -- `Approve`, which modifies the user's roles and grants them access to the server, and `Deny`, which does not modify their roles and leaves them locked out. Users may run the `/verify` command again to request access at a later date if they are denied; however, a user cannot have more than 1 outstanding approval message (i.e. barring rare circumstances, Chatot won't send multiple approval messages for the same user). It is assumed that staff will take any next steps manually if the user's access is denied (i.e. messaging them, banning them, etc). If `approvalchan` is left blank, Chatot will modify roles automatically; this is the default behavior.
-
-By passing `true` to the optional parameter turnoff, verificiation will be turned off for the server and users will not be given a role.
+Subsequent runs of this command will overwrite all values, so you need to pass all relevant values anytime you run it.
 
 -- 
+
+#### config verify button
+
+`channel`: The text channel to send the verify button to.
+
+This command sends a button to the designated channel that users can press to initiate the verification flow. Pressing this button is equivalent to running the `/verify` command, presenting an alternative interface for users. The button has the benefits of not requiring a slash command (which may not show up depending on their client version) and not requiring users to have the `Send Messages` permission in the channel where the button is sent (Chatot will still need the permission so it can send the button there).
+
+--
+#### config verify disable
+
+Turns off verification in the server.
+
+--
 
 #### config logging channel
 `/config logging channel <channel>`
@@ -1570,11 +1583,19 @@ Only 1 message is allowed to be stickied per channel; if a new message is sticki
 
 **Default permissions users must have**: None (usable to everyone)
 
-Allows a user to associate their Discord profile to their forum account. Running the command will present users with a unique URL to the forums, which will detect their login and associate their accounts (previously, users were required to enter their Discord username into their Identities field; this is no longer required). This association cannot be removed or updated once established, given users are only allowed 1 forum account. However, users may associate any number of Discord accounts to their forum account. This command is used to add/remove the user role specified in `/config verify` to grant themselves access to the server. Staff can lookup this association at any time with the `/whois` family of commands.
+Allows a user to associate their Discord profile to their forum account. Running the command will present users with a unique URL to the forums, which will detect their login and associate their accounts (previously, users were required to enter their Discord username into their Identities field; this is no longer required). This association cannot be removed or updated once established, given users are only allowed 1 forum account. However, users may associate any number of Discord accounts to their forum account. This command is used to add/remove the user role specified in `/config verify reqs` to grant themselves access to the server. Staff can lookup this association at any time with the `/whois` family of commands.
 
 Running this command in DMs will allow you to link your forum and Discord profiles, but your roles (server access) will not be updated. To gain access to a server, this command must be run within it.
 
 A more detailed description can be found on the [Verification page](./Verification).
+
+Users sometimes complain that the command does not show up for them in the chat. Common reasons include:
+* The Discord API is lagging/unavailable.
+* Their client is outdated.
+* Desktop only: They have legacy chat input enabled (User Settings > Accessibility > "Use the legacy chat input").
+* The command is not able to be run by unverified users. See [Managing Command Permissions](./User-Guide#managing-command-permissions).
+
+If you or anyone else can see the command in the server, then it's not a Chatot issue. Address the issues above or consider using `/config verify button` to give users a button to press instead of/in addition to a command to run.
 
 ---
 

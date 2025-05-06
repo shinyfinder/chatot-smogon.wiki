@@ -55,3 +55,14 @@ Running this command in DMs will allow you to link your forum and Discord profil
 ### The forums can't detect my login
 
 If you are on Discord mobile, it may help to open your unique link in an external browser rather than Discord's in-app browser. Using an incognito window or browser settings to automatically delete cookies may also interfere with this process.
+
+
+### I can't see the command
+
+Users sometimes complain that the command does not show up for them in the chat. Common reasons include:
+* The Discord API is lagging/unavailable. Try again later.
+* Your client is outdated. Update to the latest version.
+* You're on desktop and you have legacy chat input enabled. Disable it in User Settings > Accessibility > "Use the legacy chat input".
+* The command is not able to be run by unverified users. It's possible staff made an error in setting permissions.
+
+If possible, try on a different platform (i.e. if on mobile, try desktop. And vice versa).
