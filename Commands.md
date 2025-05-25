@@ -407,29 +407,41 @@ For customs to work, Chatot must have read and post message permissions in the c
 
 #### custom add
 
-Creation requires specifying a prefix (most special characters), a name, and the text to print. A modal (popup) is used when adding a custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Command names (the text users enter into the chat to invoke it) must be unique, even if different prefixes are used.
+`/custom add`
+
+Creation requires specifying a prefix (most special characters), a name, any aliases, and the text to print. A modal (popup) is used when adding a custom command, allowing users to format the text as they'd like (formatting options are the same as a normal Discord text box, except that you are free to enter line breaks). Command names and aliases (the text users enter into the chat to invoke it) must be unique, even if different prefixes are used.
+
+If you wish to add an alias to an existing command, see `/custom edit`.
 
 --
 
 #### custom remove
 
-`name`: Unique identifier for the command (exclude the prefix), specified by the user on creation
+`/custom remove <name>`
 
-Deletes the provided custom command. For example, if you have a command that users enter `!rule1` into the chat to use, the `name` field is `rule1`. Custom commands registered to the server can be retrieved with `/custom list`. Although `/custom list` provides both the prefix and command name, please exclude the prefix when entering the name in `/custom remove`.
+`name`: Unique identifier for the command (exclude the prefix)
+
+Deletes the provided custom command and/or alias(es). For example, if you have a command that users enter `!rule1` into the chat to use, the `name` field is `rule1`. Custom commands registered to the server can be retrieved with `/custom list`. Although `/custom list` provides both the prefix and command name, please exclude the prefix when entering the name in `/custom remove`. For convenience, the `name` field autocompletes with the custom commands registered to the server (type to search).
+
+Removing a command with registered aliases will also remove all of its aliases. Users are prompted to confirm their actions in these scenarios. No confirmation is given when deleting a command without aliases or when deleting an alias. If you wish to rename a command, see `/custom edit`.
 
 --
 
 #### custom edit
 
-`name`: Unique identifier for the command (exclude the prefix), specified by the user on creation
+`/custom edit <name>`
 
-This subcommand allows you to edit the prefix and output for the provided command name. If you wish to rename the command, you have to delete it and readd it under the new name.
+`name`: Unique identifier for the command (exclude the prefix)
+
+This subcommand allows you to edit any registered commands. The same unique restrictions apply to the command name and its aliases. Everything is overwritten when using this command (i.e. removing an alias will be reflected without having to run the remove subcommand). The `name` field supports autocomplete (type to search).
 
 --
 
 #### custom list
 
-Lists all custom commands and their required prefixes registered to the server.
+`/custom list`
+
+Lists all custom commands and their required prefixes registered to the server. Format is: `!name (alias1, alias2, ...)`.
 
 ---
 
@@ -763,12 +775,31 @@ Passing a server name or id to the unenforce subcommand will unmark it as being 
 
 ---
 
+### gkick
+`/gkick <user> [reason]`
+
+**Additional required permissions for Chatot**: Kick user
+
+**Description**: Kicks the specified user from every official and opted-in server
+
+**Scope**: Select guilds
+
+**Default permissions users must have**: Admin
+
+`user`: Discord account (id) of the person to ban
+
+`reason`: Optional reason for the audit log. Defaults to 'Compromised'.
+
+Similar to `/gban` except the user is globally kicked from all official and opted-in servers instead of banned. Responds with any servers the user was not able to be kicked from.
+
+---
+
 ### gunban
 `/gunban <user> [reason]`
 
 **Additional required permissions for Chatot**: Ban user
 
-**Description**: Unbans the specified user from every server the bot is in, keeping in place separate bans
+**Description**: Unbans the specified user from every official and opted-in server, keeping in place manual bans
 
 **Scope**: Select guilds
 
