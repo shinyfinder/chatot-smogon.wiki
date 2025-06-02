@@ -982,7 +982,7 @@ Chatot will attempt to resolve any tags (user or role) and channel references in
 /opt out
 ```
 
-**Additional required permissions for Chatot**: None
+**Additional required permissions for Chatot**: Ban Members, Attach Files
 
 **Description**: Opts in the server into/out of gbans.
 
@@ -990,7 +990,9 @@ Chatot will attempt to resolve any tags (user or role) and channel references in
 
 **Default permissions users must have**: Ban members
 
-Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/config logging channel` so that you may be alerted of any bans or errors during the process. 
+Unofficial Smogon servers can run this command in order to opt into or out of global ban (gban) support, which bans a user from every server where this support is enabled. By default, servers are opted out, unless it is an official server. Gban support is mandatory for official Smogon servers and cannot be opted out of. Opting in will allow Chatot to try to ban a user from your server whenever Senior Staff runs the `/gban` command (similarly for unbanning with `/gunban`). This process respects any bans already in place and will not overwrite nor undo them. It is recommended to also set up logging with `/config logging channel` so that you may be alerted of any bans or errors during the gban process. 
+
+Upon opting in, any missing gbans are automatically applied to the server. This syncing process can be done again at any time with `/syncgban`.
 
 ---
 
@@ -1403,7 +1405,7 @@ Rebases the C&C or Custom Avatar caches by polling all threads in the relevant s
 ### syncgbans
 `/syncgbans`
 
-**Additional required permissions for Chatot**: Ban Members
+**Additional required permissions for Chatot**: Ban Members, Attach Files
 
 **Description**: Ensures all gbans are enforced in the current server
 
@@ -1411,9 +1413,11 @@ Rebases the C&C or Custom Avatar caches by polling all threads in the relevant s
 
 **Default permissions users must have**: Ban Members
 
-This command ensures that any active gbans are enforced in the server, without overwriting any bans you have in place. If any missing bans are found, they are banned. If any bans fail, they will be reported. To prevent error spamming, please ensure that Chatot can reasonably ban any users in question (i.e. its role is high enough in the roles list) before running this command. Users who are banned with this command are subject to being unbanned if/when the `gunban` command is run by Senior Staff.
+This command ensures that any active gbans are enforced in the server, without overwriting any bans you have in place. If any missing bans are found, they are banned. If any bans fail, they will be reported. Please ensure that Chatot can reasonably ban any users in question (i.e. its role is high enough in the roles list) before running this command. Users who are banned with this command are subject to being unbanned if/when the `gunban` command is run by Senior Staff.
 
-If you have logging enabled, Chatot will report if it has trouble banning a user during the global ban process in the logging channel. If you did not receive an error message and were not contacted by Senior Staff, then you can reasonably assume that the list of gbans is up to date. However, if you added Chatot recently, recently opted into gbans, or just want to make sure, feel free to run this command.
+If you have logging enabled, Chatot will report if it has trouble banning a user during the global ban process in the logging channel. If you did not receive an error message and were not contacted by Senior Staff, then you can reasonably assume that the list of gbans is up to date. However, if you just want to make sure, feel free to run this command.
+
+Gbans are automatically synced during the opt-in process.
 
 ---
 
