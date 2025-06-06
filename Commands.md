@@ -282,17 +282,18 @@ This command is used to turn off C&C tracking entirely in the server.
 --
 
 #### config tickets
-`/config tickets <threadchan> [logchan] [staff] [staff2] [staff3]`
+`/config tickets <threadchan> [logchan]`
 
 `threadchan`: Parent channel for button and private threads
 
 `logchan`: Channel for logging new thread creation alerts
 
-`staff`: The staff role(s) to be pinged/added to the private thread
 
 This command creates a permanent button that users can click to create a private thread with server mods. An embed + button is posted in the provided channel. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. There is a 10 minute timeout for them to submit their response. Once the form is submitted, a private thread is created off of the provided channel (the channel with the button), accessible only to the user who clicked the button, the bot, and the mods. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!** Providing a channel to the `logchan` field will send an alert to the channel with the username of the submitter and link to the thread when a new thread is opened.
 
-If you wish to turn off this feature, simply delete the bot's message containing the button. Only 1 active button is allowed per server; subsequent calls to this command will result in a new embed + button being posted to the provided channel and the original button being rendered innactive. Any innactive buttons can be safely deleted.
+After submitting the command, you will be prompted to enter any staff roles you wish to ping whenever a new ticket is opened. Select up to 3 roles from the dropdown menu (you can type to search), or click the buttons to skip this step. Once at least 1 item is selected within the dropdown, clicking outside of it will submit your choices.
+
+Only 1 active button is allowed per server. If a button is already present within the specified `threadchan` (i.e. you one day run this command a second time to update the roles that get notified), Chatot will update your preferences and reuse the existing button. Otherwise, it'll render the old button innactive, try to delete the old button, and create a new one. Any innactive buttons are useless and the parent message can be safely deleted. If you wish to remove tickets from your server, simply delete the bot's message containing the button.
 
 If you notice that the thread is made and the bot tags the role, but staff is not getting the notification, ensure that either the staff role is taggable by anyone or the bot is granted the permission to tag any role.
 
@@ -1624,6 +1625,8 @@ Running this command in DMs will allow you to link your forum and Discord profil
 
 A more detailed description can be found on the [Verification page](./Verification).
 
+For best results, it it recommended to setup a button people can press instead of running this command. See `/config verify button`. However, Chatot will continue to support both methods.
+
 Users sometimes complain that the command does not show up for them in the chat. Common reasons include:
 * The Discord API is lagging/unavailable.
 * Their client is outdated.
@@ -1633,6 +1636,45 @@ Users sometimes complain that the command does not show up for them in the chat.
 If you or anyone else can see the command in the server, then it's not a Chatot issue. Address the issues above or consider using `/config verify button` to give users a button to press instead of/in addition to a command to run.
 
 ---
+
+### weakness
+```
+/weakness pokemon <name> [gen]
+/weakness type [gen]
+```
+
+**Additional required permissions for Chatot**: None
+
+**Desription**: Looks up a Pokemon's or type combo's weaknesses
+
+**Scope**: All guilds | DMs with Chatot | DMs with others
+
+**Default permissions users must have**: None (usable to everyone)
+
+--
+
+#### weakness pokemon
+`/weakness pokemon <name> [gen]`
+
+`name`: The name of the Pokemon to search
+
+`gen`: Gen number/two letter abbreviation. Defaults to latest.
+
+Sends an embed to the interaction channel consisting of the specified Pokemon's notable type strengths and weaknesses. Any neutral (x1) modifiers are omitted. Note that weaknesses only take into account the Pokemon's base typing and not any abilities, items, etc.
+
+--
+
+### weakness type
+`/weakness type [gen]`
+
+`gen`: The gen number/two letter abbreviation. Defaults to latest.
+
+Running this command will prompt the user to select any combination of type(s) from a dropdown menu. Once at least 1 type is selected, clicking outside of the menu will submit your choices. The notable (non-neutral) type strengths and weaknesses of the specified combination are then printed to the chat.
+
+---
+
+
+
 
 ### whois
 ```
