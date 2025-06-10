@@ -5,7 +5,7 @@ The source code for Chatot has been moved to the main Smogon repo and does not p
 
 Note that the bot is hosted on a Linux system. Although the code can be run on any OS, ultimately that is the one used in production on the Smogon servers. While beyond the scope of this wiki, you may find it prudent to use [Docker](https://www.docker.com/) or, for Windows users, installation of [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Windows users are recommended to use WSL if they plan on contributing to development.
 
-Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.20.x.0 or later installed of [NodeJs](https://nodejs.org/en/) (at least the LTS). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
+Whether you are planning on running a local copy or contributing to development, the first thing you'll need to do is install Node. This code assumes you have v.22.x.0 or later installed of [NodeJs](https://nodejs.org/en/) (at least the LTS). Please install or update that first before proceeding. The package manager of choice for this project is pnpm. It can be installed with npm (installed by default with node) with the following, or any of the other methods on their [website](https://pnpm.io/installation).
 
 `npm install -g pnpm`
 
