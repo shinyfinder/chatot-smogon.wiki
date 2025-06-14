@@ -975,6 +975,80 @@ The modal is only valid for 5 minutes, so it is recommended to craft your post e
 
 Chatot will attempt to resolve any tags (user or role) and channel references into a pingable format if it detects you are trying to tag/link to them. For example, `@shinyfinder` will resolve to `<@id>` and ping. This is best effort; be mindful that puncuation may throw it off (i.e. `send a message to @shinyfinder.` will not resolve the user `shinyfinder`, because usernames can include periods. One way to solve this is add a space before the period.) and usernames will only resolve if they are in the server. If it fails, you can always edit it again with `edit`. The most reliable method is to always use IDs when trying to ping or link to a channel, but this is here for convenience.
 
+
+---
+
+### multiban
+```
+/multiban user <profile> [reason]
+/multiban server add <id>
+/multiban server remove <id>
+```
+
+**Additional required permissions for Chatot**: Ban Members
+
+**Description**: Bans a user from multiple servers
+
+**Scope**: Select guilds
+
+**Default permissions users must have**: Ban Members
+
+Users are required to have the Ban Members permission in any Discord to which `multiban` applies to run these commands. This command allows a server's staff to ban a user from multiple Discord servers at once (similar in concept to `gban` but smaller in scope).
+
+--
+
+#### multiban user
+`/multiban user <profile> [reason]`
+
+`profile`: The user's Discord profile or user id
+
+`reason`: The ban reason for the audit log
+
+Bans the selected user from the server this command is run in + any servers set up with `/multiban server add`. Any servers which Chatot is unable to ban the user from are reported at the end, as well as any known alts of the banned user.
+
+--
+
+#### multiban server add
+`/multiban server add <id>`
+
+`id`: The id of the server that Chatot should ban from with `/multiban user`
+
+This command manages the database of servers subject to multiban. Running the `/multiban user` command will ban the user from the server this command is run in + any servers set with this subcommand. In order to add a server to this list, you must have the Ban Members permission within the server you are trying to add. Certain servers are unable to be added.
+
+It is not necessary to add the server the command is run in to the list, as it is included by default.
+
+--
+
+`/multiban server remove <id>`
+
+`id`: The id of the server that Chatot should no longer ban from with `/multiban user`
+
+The reciprocal of `/multiban server add`, removing a server from the list of those subject to `/multiban user`. Useful if a Discord is archived and no longer serviceable.
+
+
+---
+
+### multiunban
+`/multiunban <profile> [reason]`
+
+**Additional required permissions for Chatot**: Ban Members
+
+**Description**: Unbans a user from multiple servers
+
+**Scope**: Select guilds
+
+**Default permissions users must have**: Ban Members
+
+`profile`: The Discord profile or id of the user to unban
+
+`reason`: Optional reason for the audit log
+
+The counterpart to `/multiban`, this command allows a server's staff to unban a user from multiple Discord servers at once. This functionality can be applied to servers with the `/multiban server add` command. 
+
+Users are required to have the Ban Members permission in any Discord to which `multiunban` applies to run this command. 
+
+Users who are currently globally banned cannot be unbanned with this command, even if the inital ban was put in place by server staff.
+
 ---
 
 ### opt
