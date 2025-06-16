@@ -1772,6 +1772,7 @@ The `forum` subcommand is used to get a user's Discord(s) given a link to their 
 
 Discord users do not need to be in the server for these commands to work. To return data, users who are looked up with this command must first have linked their accounts with the `/verify` command.
 
+This command is also available by right clicking (long pressing) on a user. Right click > Apps > Who is this?
 
 ---
 
