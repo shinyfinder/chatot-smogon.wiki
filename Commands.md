@@ -764,7 +764,7 @@ The output and behavior of this command is otherwise the same as `/gban user`, w
 
 `server`: Name (case insensitive) or id of the server to restore gban enforcement (mark it as official)
 
-Passing a server name/id to the enforce subcommand will mark it as official. Gban errors are reported only for official servers and these servers cannot opt out of gbans.
+Passing a server name/id to the enforce subcommand will mark it as official. Gban errors are reported only for official servers and these servers cannot opt out of gbans. Upon running this command, current gbans are synced in the target server.
 
 --
 
