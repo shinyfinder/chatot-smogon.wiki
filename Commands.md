@@ -1754,6 +1754,7 @@ Running this command will prompt the user to select any combination of type(s) f
 ```
 /whois discord <user>
 /whois forum <user>
+Right click/long press on Discord user > Apps > Who is this?
 ```
 
 **Additional required permissions for Chatot**: None
@@ -1770,7 +1771,7 @@ The `discord` subcommand is used to get a user's forum information given their d
 
 The `forum` subcommand is used to get a user's Discord(s) given a link to their forum profile or their forum username. Note that username queries are case sensitive.
 
-Discord users do not need to be in the server for these commands to work. To return data, users who are looked up with this command must first have linked their accounts with the `/verify` command.
+Discord users do not need to be in the server for these commands to work. To return data, users who are looked up with this command must first have linked their accounts with the `/verify` functionality.
 
 This command is also available by right clicking (long pressing) on a user. Right click > Apps > Who is this?
 
