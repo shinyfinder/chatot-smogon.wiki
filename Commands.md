@@ -1,3 +1,24 @@
+## Popular commands
+
+Everyone:
+* `/dt`: Shows the details (stats, abilities, types, etc) of a Pokemon
+* `/weakness`: Type effectiveness against a Pokemon/type combo
+* `/sprite`: Lookup a Pokemon's sprite
+* `/learn`: If and how a Pokemon learns a move
+* `/tier`: Prints a format's resources from the SmogDex
+* `/dex`: Links to an analysis within the SmogDex
+* `/verify`: Link your Smogon forum and Discord accounts
+* `/directory`: Links to the Smogon Discord directory
+* `/wiki`: Links to this page
+
+Staff:
+* `/config logging channel`: Sets up a channel to log server actions
+* `/config verify reqs`: Configures verification requirements
+* `/config verify button`: Adds a button users can press to verify
+* `/config tickets`: Initializes a button for users to submit a help ticket to server staff
+* `/modpost`: Creates a post any server staff can edit (see also: [edit](./Commands#edit))
+* `/whois`: Looks up a user's forum-Discord connections
+
 ## Overview
 
 Chatot is built to assist in the moderation of servers and to integrate the resources available on Smogon into Discord. Some of these unique features include:
@@ -28,7 +49,7 @@ And more. The list of features is ever growing. All commands are described on th
 
 ## Command usage
 
-In the following list of commands, <> denote required fields while [] denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
+In the following list of commands, `<>` denote required fields while `[]` denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
 
 Some commands are available in DMs or anywhere on Discord via a [user installation](./User%20Guide#Adding%20Chatot).These are defined in the `scope` fields below, using the following syntax:
 * All guilds - command is available in any guild (server) that has added Chatot.

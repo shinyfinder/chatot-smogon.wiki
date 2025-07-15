@@ -1,4 +1,15 @@
-While the other pages in this wiki provide technical insight into the bot, this page is a guide for getting Chatot up and running in a Discord server. 
+While the other pages in this wiki provide technical insight into the bot, this page is a more in-depth guide for getting Chatot up and running in a Discord server. For an abbreviated version, see the [Quickstart](./Quickstart) guide.
+
+## Checklist
+
+If you're just getting started with Chatot, here's a list of things that you should double check:
+
+* Enable [developer mode](./User%20Guide#enabling-developer-mode) within Discord
+* Ensure the bot is setup to effectively moderate members by dragging its role further up the [Roles list](./Quickstart#objective-2-role-hierarchy)
+* You've setup a [logging channel](./User%20Guide#logging)
+* You've opted into global bans with `/opt in`
+* Commands are [usable](./User%20Guide#managing-permissions) where and by whom you want (comes with logical defaults)
+
 
 ## What is Chatot
 
@@ -73,7 +84,7 @@ Permissions for Chatot are two-fold: permissions for the bot itself, and permiss
 
 As stated above, the invite link automatically grants the bot the permissions it needs to execute its commands. If you'd like to see why some of these permissions are needed, you can browse through the [commands page](./Commands). If at any time these need to be tweaked (i.e. you don't want it to do something, or the bot gets new features after having joined your server), you can do so from the Discord client. Upon joining, a new role is created for the bot (conveniently called Chatot). As with any other role, you can modify its permission set via Server Settings > Roles. You can also restrict access on a channel basis by modifying the channel permissions to include/exclude Chatot. 
 
-Remember to hoist the Chatot role (drag it further up the list) within the Roles menu to allow Chatot to effectively moderate members. Chatot can only moderate roles that are below it.
+Remember to [hoist the Chatot role](./Quickstart#objective-2-role-hierarchy) (drag it further up the list) within the Roles menu to allow Chatot to effectively moderate members. Chatot can only moderate roles that are below it.
 
 ### Managing command permissions
 
@@ -121,15 +132,38 @@ This is confusing, but as you play with it I'm sure it'll start to make sense.
 
 ## Utilizing Chatot
 
-Once you have the permissions setup, the hard part is done. Chatot comes with a varity of commands, the extent of when you can find on the [commands](./Commands) page. Note that only commands marked with scope: global will be available to you when the bot first joins. If you want additional commands from the list, contact chaos and/or shiny finder.
+Once you have the permissions setup, the hard part is done. Chatot comes with a variety of commands, the extent of when you can find on the [commands](./Commands) page. Note that only commands marked with `scope: All Guilds` will be available to you when the bot first joins. If you want additional commands from the list, contact shiny finder.
 
 To begin, type `/` in the chat. This will bring up a list of commands that you can use (only commands you have the permission to use will be shown to you). You can start typing and hit tab to complete the autocomplete. You'll likely find yourself using tab quite a bit to navigate through the fields. Want to see if it's working? Try `/ping`! 
 
-## TLDR
+#### Logging
 
-1. Enable developer mode within Discord
-1. Click the invite link [above](./User%20Guide#Adding-Chatot)
-1. Choose to install to your account or a server. If a server...
-1. Configure the permissions how you want them via Server Settings > Integrations > Manage (to the right of the bot app)
-1. Ensure the bot is setup to effectively moderate members by dragging its role further up the Roles list
-1. Use via `/`
+Chatot is able to log many different kinds of server actions, such as when a user deletes a message, gets banned, or even leaves the server. All of these can be configured with the `/config logging channel` command. When you run this command, you'll be prompted to select a channel to receive the logs and which actions you want Chatot to log. The dropdown menu supports multiselect, so you may choose any number of actions to send to your channel. Want to split the logs between different channels or threads? No problem! Just run the command again and select the other channel you wish to configure.
+
+Think of Chatot like a regular user: Chatot will only log what it can see. If you want to delete message deletions, it will only log from channels it has access too. If Chatot is not behaving like you'd expect, its access is a good place to start.
+
+Keeping with message deletions (or edits), by default Chatot will log from every channel it has access to. You can configure it to ignore some channels with the `/config logging ignore` subcommand. This can be helpful if, say, you don't want to log deletions in your staff channels, or the logging channel itself.
+
+This function is very much set-and-forget, but you can run these commands at any time if you wish to change things up.
+
+#### Verification
+
+Many Smogon Discord servers require users to have a connected Smogon forums account to gain access, often gated by their forum account's creation date. Chatot supports both removing and granting roles to users who are verified. To set this up in your server, you only need to run the `/config verify reqs` command. The details of this command are outlined on the [Commands](./Commands#config-verify-reqs) page.
+
+If you're setting up verification for an established server, you'll likely want to use the `Removed` method, which will remove your selected role from users who meet your verification requirements. Generally in these cases, users with the, i.e. `Unverified`, role only have access to a single channel where they can run the `/verify` command (this setup would require you to create a channel where `Unverified` has `View Channel` and `Send Messages` permissions and `@everyone` has them denied; all other channels have the opposite, so that `Unverified` users can't see them). 
+
+When running the `/config verify reqs` command, there are a number of fields--some required, some optional--that Chatot will prompt you to fill out. These include which role it should manage and the minimum forum account creation age in days, if any. Optional fields on Discord are a bit hidden, so you'll know they exist by the presence of something like `+X more` in the text input when you go to run the command. They'll also appear in a popup as Optional Fields, which you can click on or Tab through to fill out. A little awkward at first, but this is the nature of slash commands on Discord. You'll get used to it.
+
+These requirements are checked whenever a user joins your server or they run the `/verify` command within it. The end-user process is outlined on the [verification](./Verification) page.  
+
+A newer addition to Chatot is the ability to setup a button that users can press instead of having to run the `/verify` command to gain access. The benefit to the button is that it is more widely supported across Discord versions and it does not require the `Send Messages` permission for users with the unverified role. To setup this button, run the `/config verify button` command.
+
+#### Global Bans
+
+Official Smogon servers are required to subscribe to Chatot's global ban (gban) functionality. While the process of marking as official is performed by SS, any server can allow Chatot to automatically ban users when they are globally banned from Smogon servers.
+
+To subscribe to gbans, run the following command in a channel: `/opt in`
+
+Chatot will then sync your server's list of bans with the list of people who have already been globally banned, and automatically ban future users who are globally banned. If Chatot has trouble banning anyone, it will create an entry in your [log channel](./User%20Guide#logging).
+
+If Chatot had trouble banning someone and you've since fixed the issue (i.e. Chatot's role wasn't [high enough](./Quickstart#objective-2-role-hierarchy) in the role hierarchy), or if you wish to resync the list of gbans to make sure you're caught up, you can run the `/syncgban` command at any time within your server.

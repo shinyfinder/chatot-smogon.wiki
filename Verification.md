@@ -16,6 +16,8 @@ Upon running `/verify`, Chatot will give you a unqiue link to the forums. The fo
 
 ![/verify](./images/verify_input.png)
 
+Alternatively, some servers have have setup a button you can press to link your accounts. If you have that option, you may use that instead of running the `/verify` command.
+
 * Chatot will respond with something along the lines of the following. 
 
 ![click the link to the forums](./images/verify_response.png)
@@ -65,4 +67,4 @@ Users sometimes complain that the command does not show up for them in the chat.
 * You're on desktop and you have legacy chat input enabled. Disable it in User Settings > Accessibility > "Use the legacy chat input".
 * The command is not able to be run by unverified users. It's possible staff made an error in setting permissions.
 
-If possible, try on a different platform (i.e. if on mobile, try desktop. And vice versa).
+If possible, try on a different platform (i.e. if on mobile, try desktop. And vice versa). If your server has configured a verify button, try clicking that instead.
