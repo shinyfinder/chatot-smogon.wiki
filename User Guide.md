@@ -167,3 +167,5 @@ To subscribe to gbans, run the following command in a channel: `/opt in`
 Chatot will then sync your server's list of bans with the list of people who have already been globally banned, and automatically ban future users who are globally banned. If Chatot has trouble banning anyone, it will create an entry in your [log channel](./User%20Guide#logging).
 
 If Chatot had trouble banning someone and you've since fixed the issue (i.e. Chatot's role wasn't [high enough](./Quickstart#objective-2-role-hierarchy) in the role hierarchy), or if you wish to resync the list of gbans to make sure you're caught up, you can run the `/syncgban` command at any time within your server.
+
+Note that in the event someone is globally unbanned, Chatot will only undo bans it put into place. If you ban someone from your server, Chatot will not undo it, even if the person was since globally banned and unbanned. If the gban process fails, it is recommended to fix the issue and run `/syncgban` rather than implementing the ban yourself, so that the user can be globally unbanned later (otherwise, you'll need to manually unban them).

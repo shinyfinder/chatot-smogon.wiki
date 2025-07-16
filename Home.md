@@ -4,11 +4,11 @@ As Smogon's Discord presence grows, there will inevitably be features that the c
 
 Chatot is written in TypeScript (TS), an extension of JavaScript (JS), that allows developers to implement static typing in their code. Practically, this ensures a code that behaves predictably and gives the tools you are using to write the code more insight, allowing you to spot bugs and receive more accurate text predictions. It is fundamentally built upon JS, so if you're familiar with JS, learning TS should be a direct extension of it. Think of it like taking JS to the next level, one that is used in enterprise settings.
 
-At the moment, Chatot is hosted on the Smogon servers, so any changes to the actual bot will likely need to go through chaos. While you will likely never need to host a local copy of this bot, this wiki will guide you through the process of setting up and using Chatot.
+At the moment, Chatot is hosted on the Smogon servers, so any changes to the actual bot will likely need to go through chaos. This wiki will guide you through the process of setting up and using Chatot.
 
 ## Users
 
-If you are just looking to invite it to your server, see the [getting started guide](./User%20Guide). A decription of Chatot's commands, their usage, and required permissions can be found on the [Commands page](./Commands).
+If you are just looking to invite it to your server, see the [getting started guide](./Quickstart). A decription of Chatot's commands, their usage, and required permissions can be found on the [Commands page](./Commands).
 
 ## Developers
 

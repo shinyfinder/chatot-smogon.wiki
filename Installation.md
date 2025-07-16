@@ -1,5 +1,7 @@
 ## Note
-The source code for Chatot has been moved to the main Smogon repo and does not pull from this repository anymore. However, these steps are still maintained. If you're looking to add Chatot to your servers, refer to the [User Guide](./User%20Guide) instead.
+The source code for Chatot has been moved to the main Smogon repo and does not pull from this repository anymore. However, this wiki is still updated to reflect the current codebase. Legacy instructions for working with the code in this repo can be found on the [Legacy](./Legacy) page.
+
+If you're looking to add Chatot to your servers, refer to the [Quickstart guide](./Quickstart) or the more in-depth [User Guide](./User%20Guide) instead.
 
 ## General comments
 
