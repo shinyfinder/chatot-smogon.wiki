@@ -1,24 +1,3 @@
-## Popular commands
-
-Everyone:
-* `/dt`: Shows the details (stats, abilities, types, etc) of a Pokemon
-* `/weakness`: Type effectiveness against a Pokemon/type combo
-* `/sprite`: Lookup a Pokemon's sprite
-* `/learn`: If and how a Pokemon learns a move
-* `/tier`: Prints a format's resources from the SmogDex
-* `/dex`: Links to an analysis within the SmogDex
-* `/verify`: Link your Smogon forum and Discord accounts
-* `/directory`: Links to the Smogon Discord directory
-* `/wiki`: Links to this page
-
-Staff:
-* `/config logging channel`: Sets up a channel to log server actions
-* `/config verify reqs`: Configures verification requirements
-* `/config verify button`: Adds a button users can press to verify
-* `/config tickets`: Initializes a button for users to submit a help ticket to server staff
-* `/modpost`: Creates a post any server staff can edit (see also: [edit](./Commands#edit))
-* `/whois`: Looks up a user's forum-Discord connections
-
 ## Overview
 
 Chatot is built to assist in the moderation of servers and to integrate the resources available on Smogon into Discord. Some of these unique features include:
@@ -47,7 +26,7 @@ Fun!:
 
 And more. The list of features is ever growing. All commands are described on this page, which is updated whenever new features are released.
 
-## Command usage
+## Command Usage
 
 In the following list of commands, `<>` denote required fields while `[]` denote optional fields. At the least, the bot should be able to see previous messages and send them. The command definitions mention any additional permissions that may not be obvious; however, do not assume it is an exhaustive list.
 
@@ -65,8 +44,32 @@ If you mod a server, it is highly recommended you [enable developer mode](./User
 
 **The usage of all commands requires the user to have Send Messages (Send Messages in Threads, where appropriate) permissions in the channel where they use the command. This is true for all types of commands -- slash, context (right click), and user.**
 
-## Command list
+## Command List
 
+Not all commands are available in every server. See the command details for specifics.
+
+### Popular Commands
+
+Everyone:
+* `/dt`: Shows the details of a Pokemon/item/ability/etc
+* `/tier`: Prints a format's resources from the SmogDex
+* `/dex`: Links to an analysis within the SmogDex
+* `/weakness`: Type effectiveness against a Pokemon/type combo
+* `/sprite`: Lookup a Pokemon's sprite
+* `/learn`: If and how a Pokemon learns a move
+* `/verify`: Link your Smogon forum and Discord accounts
+* `/directory`: Links to the Smogon Discord directory
+* `/wiki`: Links to this wiki
+
+Staff:
+* `/config logging channel`: Sets up a channel to log server actions
+* `/config verify reqs`: Configures verification requirements
+* `/config verify button`: Adds a button users can press to verify
+* `/config tickets`: Initializes a button for users to submit a help ticket to server staff
+* `/modpost`: Creates a post any server staff can edit (see also: [edit](./Commands#edit))
+* `/whois`: Looks up a user's forum-Discord connections
+
+### Command Details
 ### addemoji
 `/addemoji <url> <name>`
 
@@ -152,6 +155,23 @@ Fetches a channel by its id. Currently a dev-only command.
 **Default permissions users must have**: Admin
 
 When selecting a user, the client will prompt with a selection of users within the current guild. If the user is not present, you'll need to provide their user id.
+
+---
+
+### commands
+`/commands [name]`
+
+`name`: The base name of the command
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Posts a list of the most popular commands, or a link to the help text on this page
+
+**Scope**: All guilds | DMs with Chatot | DMs with others
+
+**Default permissions users must have**: None (usable to everyone)
+
+This command prints an embed highlighting the more popular Chatot commands along with a brief description. If a command `name` is provided, a link to the respective command on this page is sent instead.
 
 ---
 
@@ -952,6 +972,15 @@ In the event signups need to be extended, users may run the `extend` subcommand.
 Should signups want to be closed early, the `close` subcommand can be used. This command edits the close time in the embed so users are aware and collects the reactions on the post. As with `create`, the bot will post a message tagging the person who ran the command with a list of names in the channel where the command was run.
 
 ---
+### messagefetch
+`/messagefetch`
+
+`id`: The channel id
+
+Fetches a message from the interaction channel. Currently a dev-only command.
+
+
+---
 
 
 ### modlog
@@ -1296,10 +1325,18 @@ The `clear` subcommand, if no message id is provided, empties the reaction/role 
 
 ---
 
+### reload
+
+`module`: Name of the module
+
+Reloads a command/event execution without having to restart the bot. Dev command.
+
+---
+
 ### remindme
 ```
-/remindme basic <method> <time> <message>
-/remindme custom <method> <month> <day> <year> <hour> <minute> <second> <offset> <message>
+/remindme basic <time> <message>
+/remindme custom <month> <day> <year> <hour> <minute> <second> <offset> <message>
 /remindme manage [delete]
 ```
 **Additional required permissions for Chatot**: None
@@ -1314,17 +1351,13 @@ The `clear` subcommand, if no message id is provided, empties the reaction/role 
 
 #### remindme basic
 
-`method`: Whether to remind you via DM or post in a channel
-
 `time`: Delay after which to remind you
 
 `message`: Your reminder message
 
-Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. The `basic` subcommand can be used to quickly pick a time from a list of options after which you will be sent your reminder. If you wish to set a custom time, you can do so with the `custom` subcommand.
+The bot will send a test DM once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. The `basic` subcommand can be used to quickly pick a time from a list of options after which you will be sent your reminder. If you wish to set a custom time, you can do so with the `custom` subcommand.
 
 Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
-
-If this command is used in DMs, only the DM method is supported. Running this command in a server will allow you to select either `method`.
 
 See `/remindme manage` for cancelling the reminder.
 
@@ -1332,17 +1365,13 @@ See `/remindme manage` for cancelling the reminder.
 
 #### remindme custom
 
-`method`: Whether to remind you via DM or post in a channel
-
 `offset`: The UTC/GMT offset of the datetime entered (positive/negative number)
 
 `message`: Your reminder message
 
-Allows you to have the bot remind you of your `message` at the specified date and time. Depending on the `method` selected, the bot will send a test DM or post in the interaction channel once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. When entering a number for the hour, please use a 24 HR time format.
+Allows you to have the bot remind you of your `message` at the specified date and time. The bot will send a test DM once the command is sent. This will ensure the bot has the necessary permissions to send your reminder later on. When entering a number for the hour, please use a 24 HR time format.
 
 Note that the times sent are the minimum times after which you will be reminded. If the bot is busy doing something at the time of your reminder, there may be a slight delay (this should be fairly negligible im most cases). If for some reason the bot is offline at the time of your reminder, no reminder will be sent.
-
-If this command is used in DMs, only the DM method is supported. Running this command in a server will allow you to select either `method`.
 
 --
 
@@ -1498,8 +1527,8 @@ Rebases the C&C or Custom Avatar caches by polling all threads in the relevant s
 
 ---
 
-### syncgbans
-`/syncgbans`
+### syncgban
+`/syncgban`
 
 **Additional required permissions for Chatot**: Ban Members, Attach Files
 
@@ -1775,7 +1804,6 @@ Running this command will prompt the user to select any combination of type(s) f
 ```
 /whois discord <user>
 /whois forum <user>
-Right click/long press on Discord user > Apps > Who is this?
 ```
 
 **Additional required permissions for Chatot**: None
@@ -1798,12 +1826,28 @@ This command is also available by right clicking (long pressing) on a user. Righ
 
 ---
 
+### Who is this?
+```
+Right click/long press on Discord user > Apps > Who is this?
+```
+
+**Additional required permissions for Chatot**: None
+
+**Description**: Returns the pair to a passed Discord or forum account
+
+**Scope**: All guilds
+
+**Default permissions users must have**: Ban Members
+
+Context menu command for [whois](./Commands#whois). Retrieves the Smogon forum/Discord connections for the user this is used on. Accessed via Right click/long press on Discord user > Apps > Who is this?.
+---
+
 ### wiki
 `/wiki`
 
 **Additional required permissions for Chatot**: None
 
-**Description**: Posts a link to this page
+**Description**: Posts a link to this wiki
 
 **Scope**: All guilds | DMs with Chatot | DMs with others
 
