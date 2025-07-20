@@ -1840,6 +1840,7 @@ Right click/long press on Discord user > Apps > Who is this?
 **Default permissions users must have**: Ban Members
 
 Context menu command for [whois](./Commands#whois). Retrieves the Smogon forum/Discord connections for the user this is used on. Accessed via Right click/long press on Discord user > Apps > Who is this?.
+
 ---
 
 ### wiki
