@@ -1031,8 +1031,10 @@ Chatot will attempt to resolve any tags (user or role) and channel references in
 ### multiban
 ```
 /multiban user <profile> [reason]
+/multiban sync
 /multiban server add <id>
 /multiban server remove <id>
+/multiban server list
 ```
 
 **Additional required permissions for Chatot**: Ban Members
@@ -1058,6 +1060,15 @@ Bans the selected user from the server this command is run in + any servers set 
 
 --
 
+#### multiban sync
+`/multiban sync`
+
+Syncs the list of bans from the main hub server (the command where this command is run) to all servers added with the `/multiban server add` command. This syncing process is automatically done whenever a server is added with the `multiban server add` command.
+
+The process of syncing global bans is done separately with the `/syncgban` command. This command only applies to bans put in place by the server's staff. This disctinction exists to ensure that the user can be globally unbanned and that the process of globally unbanning still respects and bans put in place by staff.
+
+--
+
 #### multiban server add
 `/multiban server add <id>`
 
@@ -1067,7 +1078,11 @@ This command manages the database of servers subject to multiban. Running the `/
 
 It is not necessary to add the server the command is run in to the list, as it is included by default.
 
+Upon adding a server with this command, the list of bans (excluding gbans, which are applied when opting into gbans or running `/syncgban`) in the current server is applied to the target `id`. This snycing process can be manually initiated with `/multiban sync`.
+
 --
+
+#### multiban server remove
 
 `/multiban server remove <id>`
 
@@ -1075,6 +1090,11 @@ It is not necessary to add the server the command is run in to the list, as it i
 
 The reciprocal of `/multiban server add`, removing a server from the list of those subject to `/multiban user`. Useful if a Discord is archived and no longer serviceable.
 
+--
+
+#### multiban server list
+
+Prints the server names affected by the `/multiban` subcommands. 
 
 ---
 
