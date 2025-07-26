@@ -62,6 +62,7 @@ Server Management:
 * [role](role): Manages the userlist of a role
 * [tourpings](tourpings): Manages the Discord ping relay system
 * [(un)sticky](unsticky): Keeps a message pinned to the top
+* [updates](updates): Subscribes to Chatot development updates
 
 
 Moderation:
