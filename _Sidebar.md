@@ -1,5 +1,6 @@
 * [Home](./Home)
-* [Commands](./Commands)
+* [Commands](./Commands%20Overview)
+* [Additional Features](./Additional%20Features)
 * Guides
     * [Quickstart](./Quickstart)
     * [User Guide](./User%20Guide)

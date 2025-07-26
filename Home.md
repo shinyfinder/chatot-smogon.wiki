@@ -8,7 +8,7 @@ At the moment, Chatot is hosted on the Smogon servers, so any changes to the act
 
 ## Users
 
-If you are just looking to invite it to your server, see the [getting started guide](./Quickstart). A decription of Chatot's commands, their usage, and required permissions can be found on the [Commands page](./Commands).
+If you are just looking to invite it to your server, see the [getting started guide](./Quickstart). A decription of Chatot's commands, their usage, and required permissions can be found on the [Commands page](./Commands%20Overview).
 
 ## Developers
 
