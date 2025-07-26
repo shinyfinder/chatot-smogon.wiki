@@ -104,6 +104,7 @@ Utilities:
 * [fc](fc): Manages your list of Friend Codes
 * [games](games): Starts a game with Chatot
 * [livetour](livetour): Creates a post users can react to to signup for a live tour
+* [pick](pick): Chooses from your list of options
 * [ping](ping): See if the bot is responding
 * [randrex](randrex): Posts a picture of Rex, the dog.
 * [reactors](reactors): Lists who reacted to a message
