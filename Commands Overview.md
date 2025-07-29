@@ -121,5 +121,6 @@ Dev:
 * [messagefetch](messagefetch): Fetches a message
 * [popgban](popgban): Populates the database of gbans
 * [reload](reload): Reloads a command/event execution
+* [stats](stats): Various Chatot stats
 * [syncdb](syncdb): Ensures the database is up to date
 * [testnotify](testnotify): Tests the Discord notification system
