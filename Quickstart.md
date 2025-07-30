@@ -4,7 +4,7 @@ This page is designed to get you up and running with Chatot quickly. For more de
 * Configured your server to allow for Chatot to ban users
 * Set up a logging channel (`/config logging channel`)
 * Sync'd with the masterlist of user bans from Smogon servers (`/opt in`)
-* Subscribed to features updates
+* Subscribed to features updates (`/updates`)
 
 ## Steps
 
