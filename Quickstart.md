@@ -3,7 +3,8 @@ This page is designed to get you up and running with Chatot quickly. For more de
 * Added Chatot to your server
 * Configured your server to allow for Chatot to ban users
 * Set up a logging channel (`/config logging channel`)
-* Optional: Sync'd with the masterlist of user bans from Smogon servers (`/opt in`)
+* Sync'd with the masterlist of user bans from Smogon servers (`/opt in`)
+* Subscribed to features updates
 
 ## Steps
 
@@ -65,3 +66,7 @@ To subscribe to gbans, run the following command in a channel: `/opt in`
 Chatot will then sync your server's list of bans with the list of people who have already been globally banned, and automatically ban future users who are globally banned. If Chatot has trouble banning anyone, it will create an entry in your log channel.
 
 If Chatot had trouble banning someone and you've since fixed the issue (i.e. Chatot's role wasn't high enough in the role hierarchy), or if you wish to resync the list of gbans to make sure you're caught up, you can run the `/syncgban` command at any time within your server.
+
+### Objective 5: Feature Updates
+
+New features are posted on the [forums](https://www.smogon.com/forums/threads/3718701/) whenever they are released, but it's also possible to have the updates delivered directly to a channel within your server. Simply run the `/updates` command, and select the channel you wish to receive them!
