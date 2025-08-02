@@ -60,6 +60,7 @@ Server Management:
 * [reactrole](reactrole): Setups a post users can react to to receive roles
 * [rmt](rmt): Manages the RMT channels and retrieves post counts
 * [role](role): Manages the userlist of a role
+* [setup](setup): Walkthrough of setting up Chatot and its features
 * [tourpings](tourpings): Manages the Discord ping relay system
 * [(un)sticky](unsticky): Keeps a message pinned to the top
 * [updates](updates): Subscribes to Chatot development updates
