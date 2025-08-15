@@ -105,9 +105,11 @@ Utilities:
 * [fc](fc): Manages your list of Friend Codes
 * [games](games): Starts a game with Chatot
 * [livetour](livetour): Creates a post users can react to to signup for a live tour
+* [petpic](petpic): Manages the /randpet image database
 * [pick](pick): Chooses from your list of options
 * [ping](ping): See if the bot is responding
 * [randrex](randrex): Posts a picture of Rex, the dog.
+* [randpet](randpet): Posts a random picture of a SmogPet.
 * [reactors](reactors): Lists who reacted to a message
 * [remindme](remindme): Creates a reminder message at the specified time
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
