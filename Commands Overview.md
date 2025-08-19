@@ -121,6 +121,7 @@ Dev:
 * [bulkdelete](bulkdelete): Deletes multiple messages
 * [channels](channels): Fetches a channel
 * [dumpunverified](dumpunverified): Retrieves users who were manually verified
+* [managepets](managepets): Commands to modify the randpet database
 * [messagefetch](messagefetch): Fetches a message
 * [popgban](popgban): Populates the database of gbans
 * [reload](reload): Reloads a command/event execution
