@@ -5,6 +5,27 @@ This page serves as a resource for the `chatot-smogon` directory (the parent dir
 
 Dependencies and the Discord API have updated since this code was used. It's possible that it no longer works as is.
 
+## Summary
+
+1. Install dev software, like Node (v.16.9+), Docker, WSL (Windows users only), Git, and VS Code.
+1. `npm install -g pnpm`
+1. Navigate to your desired folder, then `git clone https://github.com/shinyfinder/chatot-smogon.git`
+1. Change directories to the newly created `chatot-smogon` directory
+1. `pnpm install`
+1. Make a file called `.env`. You can copy the fields you need from the `./.sample-env` file.
+1. `pnpm build`
+1. `node .cache/deploy-commands.js -global -guild`
+1. `pnpm start`
+
+If you need database support, see the [Databases](./Legacy#databases) section. Command installation scopes are described in the [Managing Commands](./Legacy#managing-commands) section.
+
+You only need to redeploy commands if you update the command definitions (anything other than the `execute` block) or add a command. If you are just changing how a command works, your usual flow to start the bot will be
+
+```
+pnpm build
+pnpm start
+```
+
 ## Installation
 
 ### General comments
