@@ -72,6 +72,7 @@ Moderation:
 * [find](find): Locates a user's profile/ban/alts
 * [gban](gban): Bans a user from all official and opted-in servers
 * [gkick](gkick): Kicks a user from all official and opted-in servers
+* [gmodlog](gmodlog): Lists punishments against a user across all directory servers
 * [gunban](gunban): Globally unbans a user who was gbanned
 * [kick](kick): Kicks a user
 * [modlog](modlog): Lists punishments against a user
