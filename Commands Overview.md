@@ -125,6 +125,7 @@ Dev:
 * [managepets](managepets): Commands to modify the randpet database
 * [messagefetch](messagefetch): Fetches a message
 * [popgban](popgban): Populates the database of gbans
+* [ps] (ps): Manages functions associated with the PS connection
 * [reload](reload): Reloads a command/event execution
 * [stats](stats): Various Chatot stats
 * [syncdb](syncdb): Ensures the database is up to date

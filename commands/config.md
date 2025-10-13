@@ -27,3 +27,6 @@ Fun:
 * [config fun exemptions](config-fun-exemptions)
 * [config fun allowance](config-fun-allowance)
 * [config fun reset](config-fun-reset)
+
+Replays:
+* [config replays](config-replays)

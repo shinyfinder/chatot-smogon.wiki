@@ -1,4 +1,4 @@
-**STOP: If you are contributing to the current codebase, ignore this page!!! Please refer to the [Installation](./Installation) and [Runtime](./Runtime%20and%20Code%20Management) pages instead.**
+**STOP: If you are contributing to the current codebase, ignore this page!!! Please refer to the [Contributing](./Contributing) page instead.**
 
 
 This page serves as a resource for the `chatot-smogon` directory (the parent directory for this wiki). While this public code is no longer maintained, I realize that some may want to practice playing around with Chatot before contributing to the real thing. The steps here will give you more specific information when interacting with this repo's code. However, when go to contribute to the updated codebase, please refer to the rest of this wiki.

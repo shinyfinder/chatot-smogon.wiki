@@ -26,3 +26,7 @@ Chatot may also respond to some text in the chat even without a slash command. S
 ## Discord Directory
 
 Chatot manages the server icons on the [discord directory](https://smogon.com/tools/discord-directory) page, ensuring they are kept up to date with the live icons. Chatot actively monitors for changes to the icons, so updating the page will be almost immediate.
+
+## Pokemon Showdown
+
+Chatot maintains a custom client connection to PS so that it can talk directly to the PS servers. This functionality is needed for certain features, like automatic posting of replays for linked smogtours games.

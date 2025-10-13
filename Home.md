@@ -12,7 +12,7 @@ If you are just looking to invite it to your server, see the [getting started gu
 
 ## Developers
 
-If you are looking to contribute to development, please checkout the [installation](./Installation) and [runtime](./Runtime%20and%20Code%20Management) pages. A helpful list of resources is also provided on the [respective page](./Resources).
+If you are looking to contribute to development, please checkout the [Contributing](./Contributing) page. A helpful list of resources is also provided on the [respective page](./Resources).
 
 ## Feedback
 
