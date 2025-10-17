@@ -43,6 +43,7 @@ Staff:
 * `/config verify button`: Adds a button users can press to verify
 * `/config tickets`: Initializes a button for users to submit a help ticket to server staff
 * `/modpost`: Creates a post any server staff can edit (see also: [edit](edit))
+* `/modnote`: Adds a note to a user's modlog
 * `/whois discord`: Looks up a user's forum-Discord connections
 
 ### All Commands
@@ -67,6 +68,7 @@ Server Management:
 
 
 Moderation:
+* [Add modnote](add-modnote): Inserts a note into the user's modlog
 * [ban](ban): Bans a user 
 * [checkgban](checkgban): Checks gban servers for ability to ban a user
 * [find](find): Locates a user's profile/ban/alts
@@ -76,6 +78,7 @@ Moderation:
 * [gunban](gunban): Globally unbans a user who was gbanned
 * [kick](kick): Kicks a user
 * [modlog](modlog): Lists punishments against a user
+* [modnote](modnote): Inserts a note into the user's modlog
 * [multiban](multiban): Bans a user from multiple servers
 * [multiunban](multiunban): Unbans a user from multiple servers
 * [opt](opt): Manages gban/gkick subscription
