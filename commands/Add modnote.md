@@ -1,11 +1,12 @@
 ## Usage
 *Availability: All Guilds*
 
-`Right click/long press on Discord user > Apps > Add modnote`
+* desktop: `Right click on Discord user > Apps > Add modnote`
+* mobile: `Long press on username > 3 dots > Apps > Add modnote`
 
 **Example**:
 ```
-Right click/long press on Discord user > Apps > Add modnote
+Right click on Discord user > Apps > Add modnote
 ```
 
 ## Permissions

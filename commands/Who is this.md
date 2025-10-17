@@ -1,11 +1,12 @@
 ## Usage
 *Availability: All Guilds*
 
-`Right click/long press on Discord user > Apps > Who is this?`
+* desktop: `Right click on Discord user > Apps > Who is this?`
+* mobile: `Long press on username > 3 dots > Apps > Who is this?`
 
 **Example**:
 ```
-Right click/long press on Discord user > Apps > Who is this?
+Right click > Apps > Who is this?
 ```
 
 ## Permissions
