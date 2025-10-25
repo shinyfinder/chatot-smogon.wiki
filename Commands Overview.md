@@ -118,6 +118,7 @@ Utilities:
 * [remindme](remindme): Creates a reminder message at the specified time
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
 * [timestamp](timestamp): Posts a datetime as a Discord timestamp that renders in each person's timezone
+* [tourdata](tourdata): A suite of commands for managing tournaments following the workflow of the main Smogon Discord server.
 * [verify](verify): Links your Smogon forum and Discord accounts
 
 
@@ -128,7 +129,7 @@ Dev:
 * [managepets](managepets): Commands to modify the randpet database
 * [messagefetch](messagefetch): Fetches a message
 * [popgban](popgban): Populates the database of gbans
-* [ps] (ps): Manages functions associated with the PS connection
+* [ps](ps): Manages functions associated with the PS connection
 * [reload](reload): Reloads a command/event execution
 * [stats](stats): Various Chatot stats
 * [syncdb](syncdb): Ensures the database is up to date
