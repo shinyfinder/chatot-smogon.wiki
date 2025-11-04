@@ -21,7 +21,7 @@ Chatot relays approved Draft leagues from the forums into the Smogon Draft Disco
 
 ## Just For Fun
 
-Chatot may also respond to some text in the chat even without a slash command. Staff can configure this functionality with the [/config fun](config-fun) group of commands. These features may change at any time (or removed if abused) and are meant to be Easter eggs, so they will remain undocumented. If you're nice to the bot you might just find some!
+Chatot may also respond to some text in the chat even without a slash command. Staff can configure this functionality with the [/config fun](config) group of commands. These features may change at any time (or removed if abused) and are meant to be Easter eggs, so they will remain undocumented. If you're nice to the bot you might just find some!
 
 ## Discord Directory
 
