@@ -1,6 +1,4 @@
-This command has multiple subcommands:
+This suite of commands manages settings related to the RMT-functionality in the main Smogon Discord. This command has multiple subcommands:
 
 * [rmt linecount](rmt-linecount)
-* [rmt channel add](rmt-channel-add)
-* [rmt channel remove](rmt-channel-remove)
-* [rmt channel listmeta](rmt-channel-listmeta)
+* [rmt channel](rmt-channel)

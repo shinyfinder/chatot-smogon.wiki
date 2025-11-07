@@ -1,8 +1,5 @@
-This command has multiple subcommands:
+This suite of commands assists with managing tours within the main Smogon Discord. This command has multiple subcommands:
 
-* [tourdata export signups](tourdata-export-signups)
-* [tourdata export bracketresults](tourdata-export-bracketresults)
-* [tourdata export winposts](tourdata-export-winposts)
-* [tourdata import bracketwinners](tourdata-import-bracketwinners)
-* [tourdata flips players](tourdata-flips-players)
-* [tourdata flips matchup](tourdata-flips-matchup)
+* [tourdata export](tourdata-export) - *Exports a CSV*
+* [tourdata import](tourdata-import) - *Imports data to update the tournament*
+* [tourdata flips](tourdata-flips) - *Decides the provided matchup between two users by coinflip*
