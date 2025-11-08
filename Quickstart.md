@@ -10,7 +10,7 @@ This page is designed to get you up and running with Chatot quickly. For more de
 
 ### Objective 1: Adding Chatot
 
-If you haven't already, add Chatot to your server. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690&permissions=1375731838150&scope=bot%20applications.commands). Opening that link in a browser will present you with a prompt to add the bot to a server. You must have the Manage Server permission in a server to add a bot to it.
+If you haven't already, add Chatot to your server. Here is an [invite link](https://discord.com/api/oauth2/authorize?client_id=1022962688508313690). Opening that link in a browser will present you with a prompt to add the bot to a server. You must have the Manage Server permission in a server to add a bot to it.
 
 ### Objective 2: Role Hierarchy
 
