@@ -1,11 +1,11 @@
 ## Usage
 *Availability: All Guilds*
 
-`/ban <user> [timeframe] [reason] [dm]`
+`/ban <user> <reason> [timeframe] [dm]`
 
 * `user`: Username (id) of the person to be banned. The user does not need to be in the server.
+* `reason` Reason for the audit log (not sent to the user)
 * `timeframe` (Optional): Time over which the users messages are to be deleted. Default: none.
-* `reason` (Optional): Reason for the audit log (not sent to the user)
 * `dm` (Optional): Message to be sent to the user. Does not DM if not provided
 
 **Example**:

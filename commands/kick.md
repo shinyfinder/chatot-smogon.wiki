@@ -1,10 +1,10 @@
 ## Usage
 *Availability: All Guilds*
 
-`/kick <user> [reason] [dm]`
+`/kick <user> <reason> [dm]`
 
 * `user`: Username (id) of the person to be kicked
-* `reason` (Optional): Reason for the audit log (not sent to the user)
+* `reason`: Reason for the audit log (not sent to the user)
 * `dm` (Optional): Message to be sent to the user
 
 **Example**:

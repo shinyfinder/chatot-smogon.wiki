@@ -1,14 +1,14 @@
 ## Usage
 *Availability: Select Guilds*
 
-`/gkick <user> [reason]`
+`/gkick <user> <reason>`
 
 * `user`: Discord account (id) of the person to ban
-* `reason` (Optional): Reason for the audit log. Default: 'Compromised'.
+* `reason`: Reason for the audit log
 
 **Example**:
 ```
-/gkick user:123456
+/gkick user:123456 reason:Compromised
 ```
 
 ## Permissions

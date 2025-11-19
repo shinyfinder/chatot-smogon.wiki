@@ -1,11 +1,11 @@
 ## Usage
 *Availability: All Guilds*
 
-`/timeout <user> <timeframe> [reason] [dm]`
+`/timeout <user> <timeframe> <reason> [dm]`
 
 * `user`: Username (id) of the person to be kicked.
 * `timeframe`: How long to time them out for
-* `reason` (Optional): Reason for the audit log (not sent to the user)
+* `reason`: Reason for the audit log (not sent to the user)
 * `dm` (Optional): Message to be sent to the user
 
 **Example**:

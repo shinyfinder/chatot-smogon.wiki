@@ -1,15 +1,15 @@
 ## Usage
 *Availability: Select Guilds*
 
-`/gban user <user> [reason]`
+`/gban user <user> <reason>`
 
 * `user`: Username (id) of the person to ban
-* `reason` (Optional): Reason for the audit log/modlog embed. Default: 'Banned from forums'
+* `reason`: Reason for the audit log/modlog embed
 
 
 **Example**:
 ```
-/gban user user:123456
+/gban user user:123456 reason:Banned from forums
 ```
 
 ## Permissions
@@ -20,7 +20,7 @@
 
 *Summary: Bans specified `user` from every official and opted-in server.*
 
-This command allows you to ban a single user from every official Smogon server and any unofficial servers subscribed to the feature with [/opt in](opt-in). You have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. If no reason is provided, the message defaults to 'Banned from forums.' Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user are returned as well. You may consider running this command again for these accounts; however, Discord bans are inherently IP based.
+This command allows you to ban a single user from every official Smogon server and any unofficial servers subscribed to the feature with [/opt in](opt-in). You have the option of selecting their username (if they are in the guild in which the command is run) or entereing their user ID. Upon completion, IDs any other Discord accounts that share a common Smogon forum account with the banned user are returned as well. You may consider running this command again for these accounts; however, Discord bans are inherently IP based.
 
 For this command to work, Chatot must have read and post permissions in the channel in which the command is used (the Attach Files permission is needed in case the output would exceed Discord's post character limit). The user who initiated the command will be prompted with a y/n selection, which they respond with in a message. Their followup message must be one of the two choices, otherwise the command will exit. All messages from other users will be ignored before the user has confirmed their intent. The initiator has 1 minute to respond.
 

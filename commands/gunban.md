@@ -1,14 +1,14 @@
 ## Usage
 *Availability: Select Guilds*
 
-`/gunban <user> [reason]`
+`/gunban <user> <reason>`
 
 * `user`: Discord account (id) of the person to ban
-* `reason` (Optional): Reason for the audit log/modlog embed. Default: 'Unbanned from forums'
+* `reason` Reason for the audit log/modlog embed
 
 **Example**:
 ```
-/gunban user:123456
+/gunban user:123456 reason:Appeal accepted
 ```
 
 ## Permissions
