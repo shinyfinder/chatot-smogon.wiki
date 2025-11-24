@@ -20,3 +20,6 @@ Fun:
 
 Replays:
 * [config replays](config-replays)
+
+Temporary channel lockouts:
+* [config templocks](config-templocks)

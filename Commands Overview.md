@@ -118,6 +118,7 @@ Utilities:
 * [reactors](reactors): Lists who reacted to a message
 * [remindme](remindme): Creates a reminder message at the specified time
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
+* [templock](templock): Temporarily removes the specified user(s) from a channel so they cannot view it
 * [timestamp](timestamp): Posts a datetime as a Discord timestamp that renders in each person's timezone
 * [tourdata](tourdata): A suite of commands for managing tournaments following the workflow of the main Smogon Discord server.
 * [verify](verify): Links your Smogon forum and Discord accounts
