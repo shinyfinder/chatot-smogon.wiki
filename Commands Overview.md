@@ -117,6 +117,7 @@ Utilities:
 * [randpet](randpet): Posts a random picture of a SmogPet.
 * [reactors](reactors): Lists who reacted to a message
 * [remindme](remindme): Creates a reminder message at the specified time
+* [repeat](repeat): Periodically sends a message to a channel
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
 * [templock](templock): Temporarily removes the specified user(s) from a channel so they cannot view it
 * [timestamp](timestamp): Posts a datetime as a Discord timestamp that renders in each person's timezone
