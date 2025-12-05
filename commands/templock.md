@@ -23,3 +23,5 @@ This command adds a channel override to prevent the specified user(s) from seein
 Chatot is immune to this command. The command will still function for targeted users with the Admin permission; however, it will have no effect because Admins are immune to being removed from a channel.
 
 Lockouts can be manually removed early in the Permissions menu of the channel's settings. Click on the permission overwrite for the user, then scroll to the bottom and click the Remove button.
+
+Temporary lockouts are a supported logging function; see [config logging channel](config-logging-channel) to set that up. When users are locked out from a channel, Chatot will also repond to that channel with the list of user's who were locked out, so regular users know it's safe. This happens regardless of your configured logging settings.
