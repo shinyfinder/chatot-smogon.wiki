@@ -46,7 +46,7 @@ Yes! A forum account can have any number of Discord accounts linked to it.
 
 ### Can I remove this connection once I do it?
 
-For security reasons, no. Senior Staff requires a record of these connections to ensure user safety across platforms. The only information that is stored is your account IDs, which is inherently anonymous.
+For security reasons, no. Senior Staff requires a record of these connections to ensure user safety across platforms. The only information that is stored is your account IDs, which is inherently anonymous. You may reach out to Senior Staff to reset your connection, at their sole discretion; resetting of the connection may be reserved for certain circumstances and not just for anyone who asks.
 
 ### I linked my account, why didn't my roles update?
 

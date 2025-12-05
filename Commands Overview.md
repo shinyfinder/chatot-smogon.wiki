@@ -84,6 +84,7 @@ Moderation:
 * [opt](opt): Manages gban/gkick subscription
 * [syncgban](syncgban): Ensures all gbans are enforced
 * [timeout](timeout): Times out a user
+* [unverify](unverify): Removes a user's forum-discord connection
 * [whois](whois): Prints a user's forum/Discord connections
 * [Who is this](who-is-this): Prints a user's forum/Discord connections
 
