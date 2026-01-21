@@ -1,9 +1,10 @@
 ## Usage
 *Availability: All Guilds*
 
-`/modlog <user>`
+`/modlog <user> [broadcast]`
 
 * `user`: Username (id) of the person to look up
+* `broadcast`: Whether to make the output public (default: False)
 
 **Example**:
 ```
