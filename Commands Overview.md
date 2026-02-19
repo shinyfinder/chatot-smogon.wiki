@@ -50,6 +50,7 @@ Staff:
 
 Server Management:
 * [addemoji](addemoji): Adds an image to the server as an emoji
+* [autoroles](autoroles): Configures roles to be automatically added to users when they join
 * [config](config): Various subcommands to manage server configurations (verify, tickets, etc)
 * [custom](custom): Manages prefix commands (i.e. !rule1) for the server
 * [edit](edit): Edits a modpost
@@ -62,6 +63,7 @@ Server Management:
 * [rmt](rmt): Manages the RMT channels and retrieves post counts
 * [role](role): Manages the userlist of a role
 * [setup](setup): Walkthrough of setting up Chatot and its features
+* [stickyroles](stickyroles): Automatically readd roles to users who rejoin
 * [tourpings](tourpings): Manages the Discord ping relay system
 * [(un)sticky](unsticky): Keeps a message pinned to the top
 * [updates](updates): Subscribes to Chatot development updates
