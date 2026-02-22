@@ -18,6 +18,6 @@
 
 *Summary: Configures a role to automatically add to a user when they join.*
 
-This command is used to setup a role that will be automatically added to every user when they join. Roles that are above Chatot's within the roles hierarchy, managed by Discord, and any veriification roles for your server are incompatible with this system -- Chatot will check for compatibility when you run this command.
+This command is used to setup a role that will be automatically added to every user when they join. Roles that are above Chatot's within the roles hierarchy or managed by Discord are incompatible with this system -- Chatot will check for compatibility when you run this command.
 
-This process respects verification; it will not add the roles until the user has passed your server's verification requirements. If no requirements are present, Chatot will apply the autorole(s).
+The roles are added before verification is checked. If you auto-add an access role, users may be able to bypass verification. 
