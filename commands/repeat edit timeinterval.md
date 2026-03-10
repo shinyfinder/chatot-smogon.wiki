@@ -1,14 +1,15 @@
 ## Usage
 *Availability: All Guilds*
 
-`/repeat edit interval <id> <minutes>`
+`/repeat edit timeinterval <id> <frequency> <units>`
 
 * `id`: Unique identifier for this repeated message
-* `minutes`: How often to repeat the message (in minutes)
+* `frequency`: Amount of time before repeating
+* `units`: Unit for `frequency` -- minutes, hours, days
 
 **Example**:
 ```
-/repeat edit interval id:ps minutes:10
+/repeat edit timeinterval id:ps frequency:10 units:minutes
 ```
 
 ## Permissions
