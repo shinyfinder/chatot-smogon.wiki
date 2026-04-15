@@ -19,6 +19,7 @@ Right click/long press on message > Apps > edit
 At this time, the following posts may be edited with this command:
 * [Modposts](modpost)
 * [Ticket embeds](config-tickets)
+* [Verify button embeds](config-verify-button)
 
 Right click/long press on the message you wish to edit, then expand Apps. Clicking edit will present you with a modal where you can enter the new message text. The modal will be populated with the current message text. If logging is enabled in the server, Chatot will also log the old content in the respective logging channel as a form of version control. Desktop users can hover over the code block containing the old message text and click the copy button in the top right corner of the block to quickly copy the old text. The old text is logged to channels of type All, Edits, Mod executed, or Message target.
 

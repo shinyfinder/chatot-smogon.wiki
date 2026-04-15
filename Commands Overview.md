@@ -53,7 +53,7 @@ Server Management:
 * [autoroles](autoroles): Configures roles to be automatically added to users when they join
 * [config](config): Various subcommands to manage server configurations (verify, tickets, etc)
 * [custom](custom): Manages prefix commands (i.e. !rule1) for the server
-* [edit](edit): Edits a modpost
+* [edit](edit): Edits various Chatot posts
 * [emojistats](emojistats): Dumps emoji usage in server
 * [keepalive](keepalive): Prevents a thread from archiving
 * [modpost](modpost): Creats a message any server staff can edit
