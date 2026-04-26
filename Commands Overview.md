@@ -84,6 +84,7 @@ Moderation:
 * [multiban](multiban): Bans a user from multiple servers
 * [multiunban](multiunban): Unbans a user from multiple servers
 * [opt](opt): Manages gban/gkick subscription
+* [spam](spam): Configures the response to spam messages
 * [syncgban](syncgban): Ensures all gbans are enforced
 * [timeout](timeout): Times out a user
 * [unverify](unverify): Removes a user's forum-discord connection
