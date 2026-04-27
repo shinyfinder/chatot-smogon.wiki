@@ -21,7 +21,7 @@
 
 Running this command presents the user with a modal. Users are presented with multiple optional fields:
 
-* `Punishment` - The punishment to give to the offending member when they spam. Options are ban, kick, or timeout. The offending messages will be deleted regardless of any selection (or lack thereof) for this field.
+* `Punishment` - The punishment to give to the offending member when they spam. Options are ban, kick, or timeout (1 hour). The offending messages will be deleted regardless of any selection (or lack thereof) for this field.
 * `Immune Roles` - Members who have the selected roles will be ignored by the spam system (i.e. staff roles).
 * `Alert Channel` - When spam is detected, Chatot will send an alert with the message content to the selected channel. This alert is designed to contain minimal info for space concerns, so additional info, like attachments, are handled by the normal logging functionality in your normal logging channel.
     * Due to technical limitations, I can't link you to those logs within these alerts, so you'll need to ctrl+f their user id or look at the timestamps in the logs if you want more info.
