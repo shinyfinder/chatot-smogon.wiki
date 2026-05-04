@@ -20,4 +20,4 @@
 
 *Summary: Prints a link to the SmogDex entry for the specified Pokemon.*
 
-If the analysis does not exist, the Dex will redirect you to one that does. Defaults for `gen` and `format` can be set with [/config dex](config-dex) for the server so that they are automatically populated in the resulting link.
+If the analysis does not exist, the Dex will redirect you to one that does. Defaults for `gen` and `format` can be set with [/config dex](config-dex) for the server so that they are automatically populated in the resulting link. If no `gen` is provided, the latest available analysis for the `pokemon` is linked.
