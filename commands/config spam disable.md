@@ -1,12 +1,12 @@
 ## Usage
-*Availability: Select Guilds*
+*Availability: All Guilds*
 
-`/spam disable`
+`/config spam disable`
 
 
 **Example**:
 ```
-/spam disable
+/config spam disable
 ```
 
 ## Permissions
@@ -17,4 +17,4 @@
 
 *Summary: Chatot will stop deleting spam messages.*
 
-This command turns off the spam monitor for your server if you had previously set it up with [/spam settings](spam-settings).
+This command turns off the spam monitor for your server if you had previously set it up with [/config spam settings](config-spam-settings).

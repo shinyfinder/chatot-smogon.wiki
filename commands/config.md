@@ -6,20 +6,27 @@ Verification:
 Logging:
 * [config logging](config-logging)
 
+Tickets:
+* [config tickets](config-tickets)
+
+Spam detection:
+* [config spam](config-spam)
+
 Dex:
 * [config dex](config-dex)
 
 C&C:
 * [config cc](config-cc)
 
-Tickets:
-* [config tickets](config-tickets)
-
 Fun:
 * [config fun](config-fun)
 
-Replays:
+PS Replays:
 * [config replays](config-replays)
 
 Temporary channel lockouts:
 * [config templocks](config-templocks)
+
+Roles:
+* [config autoroles](config-autoroles)
+* [config stickyroles](config-stickyroles)

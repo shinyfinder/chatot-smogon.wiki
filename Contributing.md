@@ -6,7 +6,7 @@ If you're looking to add Chatot to your servers, refer to the [Quickstart guide]
 ## Software
 
 * [Docker](https://www.docker.com/)
-* `v.22.x LTS`  or later installed of [NodeJs](https://nodejs.org/en/)
+* `v.24.x LTS`  or later installed of [NodeJs](https://nodejs.org/en/)
 * [pnpm](https://pnpm.io/installation) - `npm install -g pnpm`
 * [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 * *Recommended*: [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows users)
@@ -27,20 +27,17 @@ For full functionality, the bot needs access to all 3 privileged intents (guild 
 
 4. Ensure your absolute filepaths for `PG_CACHE` and `SQL_CACHE` will not be committed with changes to this code. If needed, you can do so by ignoring the files in your personal gitignore located at `project_directory/.git/info/exclude`. You can put them wherever; I chose the `chatot/src/sql` folder and added them to my personal gitignore. If the files are not in the `smogon.com` directory, you can skip this step.
 
-5. Ensure Docker is running on your machine. You don't need to have any containers running, it just needs to be open (power saving mode is fine).
+5. Ensure Docker is running on your machine. You don't need to have any containers running, it just needs to be open (resource saving mode is fine).
 
-6. In a terminal in the `./smogon.com/` directory, SSH into production with `pnpm tunnel`. This will create a live connection to the Smogon server, which can be killed with ctrl+c.
+6. In a terminal in the `./smogon.com/` directory, start the bot with `pnpm chatot`.
 
-7. With the terminal from the above step still open, open a new terminal in the `./smogon.com/` directory, and start the bot with `pnpm chatot`.
-
-8. You should see that the bot is now online in Discord. To confirm it is responding to commands, type `/ping` within Discord and send. The bot should respond with "Pong!".
+7. You should see that the bot is now online in Discord. To confirm it is responding to commands, type `/ping` within Discord and send. The bot should respond with "Pong!".
 
 ## Dev Loop
 
 Once you have everything setup, your typical startup procedure will be:
 ```
 <Ensure Docker is running>
-pnpm tunnel
 pnpm chatot
 ```
 

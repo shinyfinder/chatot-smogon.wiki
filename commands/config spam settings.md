@@ -1,12 +1,12 @@
 ## Usage
-*Availability: Select Guilds*
+*Availability: All Guilds*
 
-`/spam settings`
+`/config spam settings`
 
 
 **Example**:
 ```
-/spam settings
+/config spam settings
 ```
 
 ## Permissions

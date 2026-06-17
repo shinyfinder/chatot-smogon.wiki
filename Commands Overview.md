@@ -51,7 +51,7 @@ Staff:
 Server Management:
 * [addemoji](addemoji): Adds an image to the server as an emoji
 * [autoroles](autoroles): Configures roles to be automatically added to users when they join
-* [config](config): Various subcommands to manage server configurations (verify, tickets, etc)
+* [config](config): Various subcommands to manage server configurations
 * [custom](custom): Manages prefix commands (i.e. !rule1) for the server
 * [edit](edit): Edits various Chatot posts
 * [emojistats](emojistats): Dumps emoji usage in server
@@ -84,7 +84,6 @@ Moderation:
 * [multiban](multiban): Bans a user from multiple servers
 * [multiunban](multiunban): Unbans a user from multiple servers
 * [opt](opt): Manages gban/gkick subscription
-* [spam](spam): Configures the response to spam messages
 * [syncgban](syncgban): Ensures all gbans are enforced
 * [timeout](timeout): Times out a user
 * [unverify](unverify): Removes a user's forum-discord connection
