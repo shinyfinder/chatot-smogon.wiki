@@ -30,3 +30,7 @@ Chatot manages the server icons on the [discord directory](https://smogon.com/to
 ## Pokemon Showdown
 
 Chatot maintains a custom client connection to PS so that it can talk directly to the PS servers. This functionality is needed for certain features, like automatic posting of replays for linked smogtours games.
+
+## Spam Detection
+
+Chatot can be [setup](config-spam) to monitor your server for spam content, automatically deleting and punishing the user according to your preferences. 
