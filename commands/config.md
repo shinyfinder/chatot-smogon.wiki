@@ -7,7 +7,7 @@ Logging:
 * [config logging](config-logging)
 
 Tickets:
-* [config tickets](config-tickets)
+* [config ticket](config-ticket)
 
 Spam detection:
 * [config spam](config-spam)
