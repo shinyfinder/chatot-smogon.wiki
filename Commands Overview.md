@@ -120,6 +120,7 @@ Utilities:
 * [reactors](reactors): Lists who reacted to a message
 * [remindme](remindme): Creates a reminder message at the specified time
 * [repeat](repeat): Periodically sends a message to a channel
+* [rmtfeed](rmtfeed): Manages alerts for new RMT threads posted to the Smogon forums
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
 * [templock](templock): Temporarily removes the specified user(s) from a channel so they cannot view it
 * [timestamp](timestamp): Posts a datetime as a Discord timestamp that renders in each person's timezone
@@ -133,6 +134,7 @@ Dev:
 * [dumpunverified](dumpunverified): Retrieves users who were manually verified
 * [managepets](managepets): Commands to modify the randpet database
 * [messagefetch](messagefetch): Fetches a message
+* [migratetickets](migratetickets): Bulk modifies the custom id of ticket buttons
 * [popgban](popgban): Populates the database of gbans
 * [ps](ps): Manages functions associated with the PS connection
 * [reload](reload): Reloads a command/event execution
