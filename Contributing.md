@@ -7,11 +7,11 @@ If you're looking to add Chatot to your servers, refer to the [Quickstart guide]
 
 * [Docker](https://www.docker.com/)
 * `v.24.x LTS`  or later installed of [NodeJs](https://nodejs.org/en/)
-* [pnpm](https://pnpm.io/installation) - `npm install -g pnpm`
+* [pnpm 11.x](https://pnpm.io/installation) - `npm install -g pnpm`
 * [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
 * *Recommended*: [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) (Windows users)
 * *Recommended*: [VS Code](https://code.visualstudio.com/)
-* *Recommended*: `ESLint` (VS Code extension)
+* *Recommended*: `oxlint` (VS Code extension)
 
 Once you have installed these dependencies, you'll want to obtain a copy of the code. Please confer with chaos for access.
 
@@ -25,13 +25,11 @@ Additions to the environment variables will need to be reflected in [config.ts](
 
 For full functionality, the bot needs access to all 3 privileged intents (guild pressences, guild members, and message content).
 
-4. Ensure your absolute filepaths for `PG_CACHE` and `SQL_CACHE` will not be committed with changes to this code. If needed, you can do so by ignoring the files in your personal gitignore located at `project_directory/.git/info/exclude`. You can put them wherever; I chose the `chatot/src/sql` folder and added them to my personal gitignore. If the files are not in the `smogon.com` directory, you can skip this step.
+4. Ensure Docker is running on your machine. You don't need to have any containers running, it just needs to be open (resource saving mode is fine).
 
-5. Ensure Docker is running on your machine. You don't need to have any containers running, it just needs to be open (resource saving mode is fine).
+5. In a terminal in the `./smogon.com/` directory, start the bot with `pnpm chatot`.
 
-6. In a terminal in the `./smogon.com/` directory, start the bot with `pnpm chatot`.
-
-7. You should see that the bot is now online in Discord. To confirm it is responding to commands, type `/ping` within Discord and send. The bot should respond with "Pong!".
+6. You should see that the bot is now online in Discord. To confirm it is responding to commands, type `/ping` within Discord and send. The bot should respond with "Pong!".
 
 ## Dev Loop
 
@@ -41,7 +39,7 @@ Once you have everything setup, your typical startup procedure will be:
 pnpm chatot
 ```
 
-Your running instance of Chatot can be turned off with `Ctrl+C` within the terminal that's running it. This will trigger the shutdown sequence (in reality this sequence is triggered by sending a `SIGTERM` to the program, but we in turn send that automatically on `SIGINT`), backing up any inserts to the databases and logging out of Discord. Please give the program a few moments to finish. When done, the program should return on its own. Keep in mind spamming `Ctrl+C` will cause the program to terminate immediately without backing up your information or shutting down cleanly.
+Your running instance of Chatot can be turned off with `Ctrl+C` within the terminal that's running it. This will trigger the shutdown sequence.
 
 
 ## Commentary
@@ -56,11 +54,9 @@ Note that if the bot is in dev mode (as specified in your `.env`; it should alwa
 
 Chatot primarily uses Postgres for its storage; the schema is defined in the [schema.sql](./src/sql/schema.sql) file. However, certain features (such as /verify and C&C/CA monitoring) require a mySQL connection, as that is the schema used by Xenforo. Please refer to the forum's source code for that [schema](https://github.com/smogon/forum/blob/572af5835637528ba7c49ae8899d85b1def67c4b/forums/src/XF/Install/Data/MySql.php); the specific tables used by Chatot can be found within the respective functions.
 
-Chatot now runs in dev mode under testcontainers, eliminating the need for devs to install and manage their own SQL databases. This requires [Docker](https://www.docker.com/) to at least be installed (you do not need to create a Docker image, but you can if you want for your own purposes). On shutdown, the program will create a database backup file in the directory of your choosing (`PG_CACHE` and `SQL_CACHE` env variables). If your filepath is within the `smogon.com` directory, add the files/path to your personal gitignore file, located under `project_directory/.git/info/exclude` so you don't pollute the commit history. When you restart the bot, it will read from these files to populate the databases.
+Chatot now runs in dev mode under testcontainers, eliminating the need for devs to install and manage their own SQL databases. This requires [Docker](https://www.docker.com/) to at least be installed (you do not need to create a Docker image, but you can if you want for your own purposes). This is done by setting `SMOGON_TUNNEL=docker:chatot` within your `.env`. The data written to these databases persist across bot restarts.
 
-Commands that access the Dex information require SSH access to the production server. Please confer with chaos for your options in obtaining this access.
-
-Thus, there are 3 database connections in use at the moment: (1) postgres container (`pgPool`), (2) postgres ssh (`sshPool`), (3) mysql container (`mysql`). If you are inserting/deleting from tables you'll need to use the container connections. The containers are the ones that read from the backup files. If you want to do a select query from the production information, you can drop in `sshPool` for `pgPool` within the code. At this time there is no ssh support for mysql. Testing of features that rely on a connection to the forum database are pretty much accomplished via tests. Tldr just use `pgPool` and `mysql` for postgres and mysql calls respectively.
+Dex information is seeded into the databases when they are first created, which should suffice for most needs; however, if you wish to query against production, set `SMOGON_TUNNEL=smogon` within your `.env`. Please confer with chaos for your options in obtaining this access.
 
 Usage of Postgres and MySQL is beyond the scope of this guide. However, you can find guides to these tasks across the internet, such as the [official Postgres manual](https://www.postgresql.org/docs/current/). 
 

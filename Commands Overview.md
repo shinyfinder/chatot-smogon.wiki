@@ -139,5 +139,6 @@ Dev:
 * [ps](ps): Manages functions associated with the PS connection
 * [reload](reload): Reloads a command/event execution
 * [stats](stats): Various Chatot stats
+* [synccommands](synccommands): Redeploys Chatot's commands
 * [syncdb](syncdb): Ensures the database is up to date
 * [testnotify](testnotify): Tests the Discord notification system
