@@ -92,6 +92,7 @@ Moderation:
 
 
 Info:
+* [audit](audit): Dumps server setup info for official servers
 * [commands](commands): Prints popular commands list
 * [dex](dex): Links to a SmogDex analysis
 * [directory](directory): Links to the Smogon Discord server directory
