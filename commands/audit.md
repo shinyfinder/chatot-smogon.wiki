@@ -3,7 +3,7 @@
 
 `/audit [name]`
 
-* `name`: Server name or id
+* `name` (Optional): Server name or id
 
 **Example**:
 ```

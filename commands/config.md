@@ -30,3 +30,6 @@ Temporary channel lockouts:
 Roles:
 * [config autoroles](config-autoroles)
 * [config stickyroles](config-stickyroles)
+
+Pings:
+* [config ping](config-ping)

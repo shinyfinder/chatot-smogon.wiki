@@ -115,7 +115,7 @@ Utilities:
 * [livetour](livetour): Creates a post users can react to to signup for a live tour
 * [petpic](petpic): Manages the /randpet image database
 * [pick](pick): Chooses from your list of options
-* [ping](ping): See if the bot is responding
+* [ping](ping): Pings the selected role
 * [randrex](randrex): Posts a picture of Rex, the dog.
 * [randpet](randpet): Posts a random picture of a SmogPet.
 * [reactors](reactors): Lists who reacted to a message
@@ -124,6 +124,7 @@ Utilities:
 * [rmtfeed](rmtfeed): Manages alerts for new RMT threads posted to the Smogon forums
 * [rmtpings](rmtpings): Sets your subscription to the ping system for new RMTs based on your Discord status
 * [templock](templock): Temporarily removes the specified user(s) from a channel so they cannot view it
+* [test](test): See if the bot is responding
 * [timestamp](timestamp): Posts a datetime as a Discord timestamp that renders in each person's timezone
 * [tourdata](tourdata): A suite of commands for managing tournaments following the workflow of the main Smogon Discord server.
 * [verify](verify): Links your Smogon forum and Discord accounts
