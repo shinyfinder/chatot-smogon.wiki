@@ -25,10 +25,11 @@ This command creates a permanent button that users can click to create a private
 * `Ping Staff Roles` (Optional): You may select up to 3 roles for Chatot to ping within each new ticket.
 
 An embed + button is posted in the designated `Button Channel`. When users click the button, they are prompted to provide a short description (250 max characters) about their concern/question/feedback. Once the form is submitted, a private thread is created off of the `Thread Channel`, accessible only to the user who clicked the button, the bot, and the mods. There are important things to keep in mind regarding permissions for your `Thread Channel`.
-1. The person who clicks the button can only see their support ticket if they have the `View Channel` permission in `Thread Channel`. Meaning, if they can't see the channel off of which threads are created, they cannot be added to the thread.
-1. Any member who has the `Manage Threads` permission and `View Channel` in your `Thread Channel` can view all tickets.
-1. Users who are timed out cannot open a ticket -- this is a Discord limitation (timed out users cannot interact with discord, which includes reacting, sending messages, or pushing buttons).
-1. While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!** 
+
+* The person who clicks the button can only see their support ticket if they have the `View Channel` permission in `Thread Channel`. Meaning, if they can't see the channel off of which threads are created, they cannot be added to the thread.
+* Any member who has the `Manage Threads` permission and `View Channel` in your `Thread Channel` can view all tickets.
+* Users who are timed out cannot open a ticket -- this is a Discord limitation (timed out users cannot interact with discord, which includes reacting, sending messages, or pushing buttons).
+* While the user is unable to add people to the thread, **mods can add users/roles to the thread by pinging them with the standard `@username` format within it. Please be mindful of who you ping when dealing with sensitive topics, as they will be automatically added to the private thread!** 
 
 Chatot is able to notify staff of tickets in two ways: Providing a `Log Channel` will send an alert to the designated channel with the username of the submitter and link to the thread when a new thread is opened. Selecting `Staff Roles` will have Chatot ping the roles within the ticket whenever a new ticket is opened.
 
