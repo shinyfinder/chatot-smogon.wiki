@@ -1,14 +1,15 @@
 ## Usage
 *Availability: All Guilds | DMs with Chatot | DMs with Others*
 
-`/convert <thisnumber> <to>`
+`/convert <value> <unit> [inches]`
 
-* `thisnumber`: Value to convert
-* `to`: Unit to convert `thisnumber` to
+* `value`: The number to convert (or feet value, if working with feet + inches)
+* `unit`: Units of entered number
+* `inches` (Optional): Extra inches (only used if the main `unit` is ft)
 
 **Example**:
 ```
-/convert thisnumber:1 to:km
+/convert value:1 unit:mi
 ```
 
 ## Permissions
@@ -19,11 +20,11 @@
 
 *Summary: Unit converter.*
 
-Input units are assumed based on the option provided to `to`. The assumed mapping is as follows:
+Your entered measurement is converted to the standard/metric equivalent as follows:
 
 | English  | Metric |
 | ------------- | ------------- |
 | F  | C |
-| in | cm |
 | mi | km |
-
+| lbs | kg |
+| ft (+inches) | cm |
