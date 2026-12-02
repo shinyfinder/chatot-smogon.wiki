@@ -23,6 +23,10 @@ Chatot relays approved Draft leagues from the forums into the Smogon Draft Disco
 
 Chatot tracks the RMT subforums on the Smogon forums for new threads, pinging the relevant teams in the RMT Discord when the post is created. This is configured with [/rmtfeed](rmtfeed).
 
+## CAP Voting Monitoring
+
+Chatot tracks the CAP voting subforum on the Smogon forums for new threads, alerting in the CAP Discord when the thread is created.
+
 ## Just For Fun
 
 Chatot may also respond to some text in the chat even without a slash command. Staff can configure this functionality with the [/config fun](config-fun) group of commands. These features may change at any time (or removed if abused) and are meant to be Easter eggs, so they will remain undocumented. If you're nice to the bot you might just find some! This functionality only refers to Chatot's non-vital message reply functionality. It does not impact any of the other features listed here or anything required to carry out a command. So if you do not wish to use them, you can turn them off without fear of breaking anything else.
