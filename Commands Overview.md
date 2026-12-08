@@ -111,6 +111,7 @@ Utilities:
 * [convert](convert): Converts popular measurements between units
 * [deletemydata](deletemydata): Removes instances of your user id from the databases
 * [fc](fc): Manages your list of Friend Codes
+* [feedback](feedback): Submit a bug report/feature request
 * [games](games): Starts a game with Chatot
 * [livetour](livetour): Creates a post users can react to to signup for a live tour
 * [petpic](petpic): Manages the /randpet image database
