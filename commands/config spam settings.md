@@ -17,10 +17,11 @@
 
 *Summary: Configures Chatot's response to spam messages.*
 
-This command allows you to configure Chatot's actions when it detects spam. Spam is considered against 2 criteria, depending on your setup:
+This command allows you to configure Chatot's actions when it detects spam. Spam is considered against different criteria, depending on your setup:
 
-* Running this command alone considers spam as messages with the same content being posted in 3+ channels in rapid succession (< 10 seconds). Forwarding a message will set off this system if these criteria are met.
+* Running this command considers spam as messages with the same content being posted in 3+ channels in rapid succession (< 10 seconds). Forwarding a message will set off this system if these criteria are met.
 * If you setup a [honeypot](config-spam-honeypot), message tracking is disabled and only posts in your designated channel will be considered spam, Chatot's behavior determined by these settings.
+* In all configurations, editing attachments onto a post is considered spam and triggers your spam settings the first time it is detected.  This happens even if done outside of your honeypot channel (if applicable).
 
 Running this command presents the user with a modal, which contains multiple fields:
 
